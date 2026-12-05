@@ -4130,6 +4130,7 @@ let cachedUserHistoryLogs = [];
                 syncUserLedgerTracks();
                 syncUserSupportTickets();
                 listenToUserNotifications(user.uid);
+                listenToUserTransactionEvents(user.uid);
                 initializeCountdownClockTicker();
                 updateLivePresenceActivity("Home View");
                 renderSavedPayoutAccountCard();
@@ -4876,6 +4877,60 @@ let cachedUserHistoryLogs = [];
                 }, () => {});
         }
 
+        // Notify users from real Firestore deposit/withdrawal state changes.
+        // The first snapshot is intentionally ignored so historic records do not create false alerts.
+        let vpTransactionNotificationUnsubs = [];
+        function listenToUserTransactionEvents(uid) {
+            vpTransactionNotificationUnsubs.forEach(unsub => { try { unsub(); } catch (_) {} });
+            vpTransactionNotificationUnsubs = [];
+            if (!uid || !db) return;
+
+            const moneyLabel = amount => "PKR " + Number(amount || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+            const watchCollection = (collectionName, kind) => {
+                let firstSnapshot = true;
+                const unsub = db.collection(collectionName).where("userId", "==", uid).onSnapshot(snapshot => {
+                    if (firstSnapshot) {
+                        firstSnapshot = false;
+                        return;
+                    }
+                    snapshot.docChanges().forEach(change => {
+                        const data = change.doc.data() || {};
+                        const amount = moneyLabel(data.amount);
+                        const status = String(data.status || "pending").toLowerCase();
+                        const channel = String(data.gatewayChannel || "");
+                        if (kind === "deposit") {
+                            if (change.type === "added") {
+                                if (status === "pending") {
+                                    pushInAppNotification("Deposit Request Received", "Your deposit request for " + amount + " has been submitted and is awaiting review.", "deposit");
+                                } else if (status === "approved" && /tier\s*[12]\s*commission/i.test(channel)) {
+                                    pushInAppNotification("Referral Commission Credited", "Your referral commission of " + amount + " has been credited to your withdrawable balance.", "referral");
+                                } else if (status === "approved" && /profit/i.test(channel)) {
+                                    pushInAppNotification("Earnings Credited", "Your earnings of " + amount + " have been credited to your account.", "earning");
+                                }
+                            } else if (change.type === "modified") {
+                                if (status === "approved") {
+                                    pushInAppNotification("Deposit Approved", "Your deposit of " + amount + " has been approved and credited to your wallet.", "deposit");
+                                } else if (status === "rejected") {
+                                    pushInAppNotification("Deposit Rejected", "Your deposit request for " + amount + " was rejected. Please review the transaction details or contact support.", "deposit");
+                                }
+                            }
+                        } else {
+                            if (change.type === "added" && status === "pending") {
+                                pushInAppNotification("Withdrawal Request Received", "Your withdrawal request for " + amount + " has been submitted and is being processed.", "withdrawal");
+                            } else if (change.type === "modified" && status === "approved") {
+                                pushInAppNotification("Withdrawal Completed", "Your withdrawal of " + amount + " has been marked as paid.", "withdrawal");
+                            } else if (change.type === "modified" && status === "rejected") {
+                                pushInAppNotification("Withdrawal Rejected", "Your withdrawal request for " + amount + " was rejected. Any applicable refund has been returned to your wallet.", "withdrawal");
+                            }
+                        }
+                    });
+                }, error => console.warn("Transaction notification listener error:", error));
+                vpTransactionNotificationUnsubs.push(unsub);
+            };
+            watchCollection("deposits", "deposit");
+            watchCollection("withdrawals", "withdrawal");
+        }
+
         window.markNotificationRead = function(notifId) {
             if (!currentUserId || !notifId) return;
             db.collection("users").doc(currentUserId).collection("notifications").doc(notifId).update({ read: true }).catch(() => {});
@@ -4935,10 +4990,10 @@ let cachedUserHistoryLogs = [];
                 const msgs = {
                     INVALID_CODE: "Invalid gift code.",
                     INACTIVE_CODE: "This promo code is disabled.",
-                    ALREADY_CLAIMED_BY_USER: "Aap pehle hi yeh promo code apne account par claim kar chuke hain.",
-                    LIMIT_REACHED: "Is promo code ki total user limit poori ho chuki hai."
+                    ALREADY_CLAIMED_BY_USER: "You have already redeemed this promo code.",
+                    LIMIT_REACHED: "This promo code has reached its redemption limit."
                 };
-                triggerToastDisplay(msgs[err.message] || "Could not redeem gift code.");
+                triggerToastDisplay(msgs[err.message] || "Unable to redeem the gift code.");
             });
         };
 
@@ -5678,10 +5733,10 @@ window.authenticateAdminSystemKey = function() {
             if (!titleEl || !msgEl) return;
             if (presetType === "weekend") {
                 titleEl.value = "Weekend 0% Tax-Free Payouts!";
-                msgEl.value = "Saturday aur Sunday ko withdrawals par 0% tax hai. Apna cashout jaldi lagayein!";
+                msgEl.value = "Withdrawals have 0% tax on Saturdays and Sundays. Submit your withdrawal request anytime.";
             } else if (presetType === "promo") {
                 titleEl.value = "Special Play Bonus Live!";
-                msgEl.value = "Naya gift code apply karein aur Nodes ya Games mein extra play bonus hasil karein.";
+                msgEl.value = "Redeem a new gift code to receive extra play bonus for eligible games and nodes.";
             }
             triggerToastDisplay("Broadcast preset loaded.");
         };
@@ -6515,7 +6570,7 @@ window.authenticateAdminSystemKey = function() {
   window.vpTriggerPwaInstall = async function() {
     if (!deferredInstallPrompt) {
       if (typeof window.triggerToastDisplay === "function") {
-        window.triggerToastDisplay("Browser menu se 'Add to Home Screen' select karein.");
+        window.triggerToastDisplay("Select 'Add to Home Screen' from your browser menu.");
       }
       return;
     }
@@ -6864,7 +6919,7 @@ window.authenticateAdminSystemKey = function() {
             .sort((a, b) => Number(b.cost) - Number(a.cost));
         if (!candidates.length) {
             if (typeof window.openDepositModal === "function") window.openDepositModal();
-            if (typeof window.triggerToastDisplay === "function") window.triggerToastDisplay("Balance kam hai — pehle deposit ya bonus claim karein.");
+            if (typeof window.triggerToastDisplay === "function") window.triggerToastDisplay("Insufficient balance. Please deposit funds or claim an available bonus.");
             return;
         }
         const best = candidates[0];
@@ -9710,7 +9765,7 @@ window.authenticateAdminSystemKey = function() {
   window.triggerMoneyComingRound = function () {
     if (mcState.spinning) {
       if (typeof triggerToastDisplay === "function") {
-        triggerToastDisplay("Spin chal raha hai, thoda rukhein...");
+        triggerToastDisplay("Spin in progress. Please wait...");
       }
       return;
     }
@@ -9738,7 +9793,7 @@ window.authenticateAdminSystemKey = function() {
     if (badge) { badge.innerText = "SPINNING"; badge.style.background = "#eab308"; }
     if (btn) { btn.disabled = true; btn.innerText = "SPINNING..."; }
     if (display) { display.innerText = "ROLLING..."; display.style.color = "#facc15"; }
-    if (status) status.innerText = "Reels spin ho rahe hain...";
+    if (status) status.innerText = "Reels are spinning...";
     reelIds.forEach((id) => document.getElementById(id)?.classList.add("mc-spinning"));
 
     const spinTimer = setInterval(() => {
@@ -10176,9 +10231,9 @@ window.authenticateAdminSystemKey = function() {
       <i class="fa-solid fa-note-sticky"></i> My Notes
     </h4>
     <p style="font-size: 11px; color: var(--text-muted, #94a3b8); margin-bottom: 10px;">
-      Apne personal notes, reminders aur referral details yahan save karein.
+      Save your personal notes, reminders, and referral details here.
     </p>
-    <textarea id="vpUserNoteInput" rows="3" placeholder="Apna note ya reminder likhein..." style="width:100%; border-radius:12px; padding:10px; background:rgba(15,23,42,0.85); color:#f8fafc; border:1px solid rgba(148,163,184,0.28); margin-bottom:8px; font-size:12px;"></textarea>
+    <textarea id="vpUserNoteInput" rows="3" placeholder="Write a note or reminder..." style="width:100%; border-radius:12px; padding:10px; background:rgba(15,23,42,0.85); color:#f8fafc; border:1px solid rgba(148,163,184,0.28); margin-bottom:8px; font-size:12px;"></textarea>
     <button type="button" onclick="vpSaveUserNote()" style="width:100%; padding:10px; border:none; border-radius:12px; font-weight:700; background:linear-gradient(135deg,#0ea5e9,#2563eb); color:#fff; cursor:pointer; font-size:12px;">
       Save Note
     </button>
@@ -10205,7 +10260,7 @@ window.authenticateAdminSystemKey = function() {
     if (!inp) return;
     const text = inp.value.trim();
     if (!text) {
-      if (typeof triggerToastDisplay === "function") triggerToastDisplay("Pehle koi note likhein.");
+      if (typeof triggerToastDisplay === "function") triggerToastDisplay("Please enter a note first.");
       return;
     }
     const notes = getNotes();
@@ -10224,7 +10279,7 @@ window.authenticateAdminSystemKey = function() {
     if (!box) return;
     const notes = getNotes();
     if (!notes.length) {
-      box.innerHTML = '<div style="font-size:12px; color:#94a3b8;">Abhi koi note save nahi hai.</div>';
+      box.innerHTML = '<div style="font-size:12px; color:#94a3b8;">No saved notes yet.</div>';
       return;
     }
     box.innerHTML = notes.map(n => `
