@@ -813,6 +813,156 @@
   }
 </style>
 
+
+
+<style id="vp-modern-mobile-experience-v2">
+  /* Compact five-destination navigation: primary journeys stay visible */
+  .bottom-nav {
+    display:grid !important;
+    grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+    align-items:stretch !important;
+    gap:4px !important;
+    padding:8px 8px calc(9px + env(safe-area-inset-bottom)) !important;
+    min-height:70px !important;
+    box-sizing:border-box !important;
+  }
+  .bottom-nav .nav-item {
+    min-width:0 !important; min-height:48px !important;
+    display:flex !important; flex-direction:column !important;
+    align-items:center !important; justify-content:center !important;
+    gap:5px !important; border:0 !important; border-radius:13px !important;
+    background:transparent !important; padding:6px 2px !important;
+  }
+  .bottom-nav .nav-item i { font-size:18px !important; line-height:1 !important; }
+  .bottom-nav .nav-item span { font-size:10px !important; line-height:1.1 !important; white-space:nowrap !important; }
+  .bottom-nav .nav-item.active { background:rgba(14,165,233,.14) !important; color:var(--sky-primary) !important; }
+  @media (max-width:360px) {
+    .bottom-nav { padding-left:4px !important; padding-right:4px !important; gap:1px !important; }
+    .bottom-nav .nav-item span { font-size:9px !important; }
+    .bottom-nav .nav-item i { font-size:16px !important; }
+  }
+
+  /* Chat is a centered conversation panel, never a narrow full-height strip */
+  #communityChatModal {
+    align-items:center !important; justify-content:center !important;
+    padding:12px !important; box-sizing:border-box !important;
+  }
+  #communityChatModal .modal-content {
+    width:min(94vw,520px) !important; max-width:520px !important;
+    height:min(76dvh,700px) !important;
+    max-height:calc(100dvh - 24px - env(safe-area-inset-top)) !important;
+    min-height:360px !important; margin:auto !important;
+    border-radius:24px !important; padding:16px !important;
+    display:flex !important; flex-direction:column !important;
+    gap:10px !important; overflow:hidden !important;
+    box-sizing:border-box !important;
+    box-shadow:0 24px 80px rgba(0,0,0,.55) !important;
+  }
+  #communityChatModal .modal-content > div:first-child {
+    flex:0 0 auto !important; align-items:center !important;
+    gap:12px !important; padding-bottom:12px !important;
+  }
+  #communityChatModal .modal-content h4 {
+    font-size:15px !important; line-height:1.35 !important;
+    letter-spacing:.1px !important; overflow-wrap:anywhere !important;
+  }
+  #communityChatMessagesFeed {
+    flex:1 1 auto !important; min-height:0 !important;
+    width:100% !important; max-height:none !important;
+    padding:12px 4px !important; gap:12px !important;
+    overflow-y:auto !important; overflow-x:hidden !important;
+    overscroll-behavior:contain !important;
+    -webkit-overflow-scrolling:touch !important;
+  }
+  .vp-chat-msg {
+    max-width:min(86%,380px) !important;
+    width:fit-content !important; min-width:84px !important;
+    padding:11px 13px !important; border-radius:17px !important;
+    line-height:1.45 !important; overflow-wrap:anywhere !important;
+    box-shadow:0 4px 14px rgba(0,0,0,.12) !important;
+  }
+  #pinnedChatBanner, #chatLockedNotice {
+    flex:0 0 auto !important; width:100% !important;
+    box-sizing:border-box !important; line-height:1.4 !important;
+  }
+  #chatComposerBar {
+    flex:0 0 auto !important; display:flex !important;
+    align-items:center !important; width:100% !important;
+    min-width:0 !important; gap:9px !important;
+    padding-top:10px !important; border-top:1px solid var(--border-color) !important;
+  }
+  #communityChatInput {
+    flex:1 1 auto !important; width:100% !important;
+    min-width:0 !important; height:46px !important;
+    margin:0 !important; border-radius:15px !important;
+    font-size:16px !important; box-sizing:border-box !important;
+  }
+  #chatComposerBar button {
+    flex:0 0 46px !important; width:46px !important;
+    min-width:46px !important; height:46px !important;
+    border-radius:14px !important; padding:0 !important;
+  }
+  @media (max-width:480px) {
+    #communityChatModal { padding:10px !important; }
+    #communityChatModal .modal-content {
+      width:calc(100vw - 20px) !important;
+      max-width:calc(100vw - 20px) !important;
+      height:min(78dvh,680px) !important;
+      min-height:340px !important; padding:14px !important;
+      border-radius:21px !important;
+    }
+    .vp-chat-msg { max-width:88% !important; }
+  }
+
+  /* Refined card-table presentation; existing game logic and wallet actions remain untouched */
+  #pageGamesHub .games-hub-tabs {
+    grid-template-columns:repeat(auto-fit,minmax(104px,1fr)) !important;
+    gap:9px !important; align-items:stretch !important;
+  }
+  #pageGamesHub .game-hub-tab-btn {
+    min-height:76px !important; justify-content:center !important;
+    border-radius:16px !important; background:linear-gradient(160deg,rgba(30,41,59,.96),rgba(15,23,42,.96)) !important;
+    border:1px solid rgba(148,163,184,.22) !important;
+    box-shadow:0 7px 18px rgba(0,0,0,.18) !important;
+  }
+  #pageGamesHub .game-hub-tab-btn.active {
+    background:linear-gradient(145deg,#075e4b,#0b352d) !important;
+    border-color:rgba(52,211,153,.65) !important;
+    box-shadow:0 0 0 1px rgba(52,211,153,.16),0 10px 24px rgba(0,0,0,.24) !important;
+  }
+  #pageGamesHub .casino-table-felt {
+    border-radius:24px !important; padding:18px 14px !important;
+    border-width:2px !important; position:relative !important;
+    box-shadow:inset 0 0 42px rgba(0,0,0,.48),0 14px 30px rgba(0,0,0,.2) !important;
+  }
+  #pageGamesHub .playing-card-slot {
+    width:clamp(66px,19vw,86px) !important;
+    height:clamp(94px,27vw,122px) !important;
+    border-radius:13px !important; border:1px solid rgba(255,255,255,.3) !important;
+    box-shadow:0 10px 22px rgba(0,0,0,.35) !important;
+  }
+  #pageGamesHub .table-bet-zone {
+    min-height:78px !important; display:flex !important;
+    flex-direction:column !important; justify-content:center !important;
+    align-items:center !important; gap:5px !important;
+    border-radius:17px !important; background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.035)) !important;
+    border:1px solid rgba(255,255,255,.24) !important;
+    box-shadow:inset 0 1px rgba(255,255,255,.08),0 7px 16px rgba(0,0,0,.16) !important;
+  }
+  #pageGamesHub .zone-my-chip {
+    display:inline-flex !important; align-items:center !important;
+    justify-content:center !important; min-height:23px !important;
+    padding:3px 10px !important; border-radius:99px !important;
+    background:rgba(2,6,23,.62) !important; border:1px solid rgba(255,255,255,.2) !important;
+    font-weight:800 !important;
+  }
+  @media (max-width:380px) {
+    #pageGamesHub .bet-zone-grid-3 { gap:5px !important; }
+    #pageGamesHub .table-bet-zone { min-height:72px !important; padding:5px 2px !important; }
+    #pageGamesHub .table-bet-zone b { font-size:11px !important; }
+  }
+</style>
+
 </head>
 <body>
 
@@ -2356,10 +2506,9 @@
     <!-- PRIMARY MOBILE NAVIGATION -->
     <nav class="bottom-nav" aria-label="Primary navigation">
         <button type="button" class="nav-item active" id="nvHome" onclick="routeToView('pageHome', 'nvHome')" aria-label="Home"><i class="fa-solid fa-house"></i><span>Home</span></button>
-        <button type="button" class="nav-item" id="nvDeposit" onclick="openDepositModal()" aria-label="Deposit"><i class="fa-solid fa-circle-plus"></i><span>Deposit</span></button>
-        <button type="button" class="nav-item" id="nvWithdraw" onclick="openWithdrawModal()" aria-label="Withdrawal"><i class="fa-solid fa-money-bill-transfer"></i><span>Withdraw</span></button>
+        <button type="button" class="nav-item" id="nvGames" onclick="routeToView('pageGamesHub', 'nvGames')" aria-label="Games"><i class="fa-solid fa-dice"></i><span>Games</span></button>
+        <button type="button" class="nav-item" id="nvHistory" onclick="routeToView('pageHistory', 'nvHistory')" aria-label="History"><i class="fa-solid fa-clock-rotate-left"></i><span>History</span></button>
         <button type="button" class="nav-item" id="nvAffiliate" onclick="routeToView('pageAffiliate', 'nvAffiliate')" aria-label="Network"><i class="fa-solid fa-users-gear"></i><span>Network</span></button>
-        <button type="button" class="nav-item" id="nvReferral" onclick="routeToView('pageReferral', 'nvReferral')" aria-label="Referral"><i class="fa-solid fa-share-nodes"></i><span>Referral</span></button>
         <button type="button" class="nav-item" id="nvMore" onclick="openModal('moreOptionsModal')" aria-label="More options"><i class="fa-solid fa-ellipsis"></i><span>More</span></button>
     </nav>
 
@@ -6148,7 +6297,7 @@ window.authenticateAdminSystemKey = function() {
             <div id="communityChatMessagesFeed" style="flex:1; overflow-y:auto; padding:10px 4px; display:flex; flex-direction:column; gap:10px;"></div>
 
             <div id="chatLockedNotice" style="display:none; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.3); color:#fca5a5; font-size:11px; padding:9px; border-radius:10px; text-align:center; font-weight:700; margin-top:6px;">
-                <i class="fa-solid fa-lock"></i> Sirf Admin messages bhej sakta hai. Aap emojis se react kar sakte hain!
+                <i class="fa-solid fa-lock"></i> Only administrators can send messages. You can still react with emojis.
             </div>
 
             <div id="chatComposerBar" style="display:flex; gap:8px; margin-top:8px; align-items:center;">
@@ -9806,9 +9955,17 @@ window.authenticateAdminSystemKey = function() {
       <i class="fa-solid fa-grid-2"></i> More Options
     </h4>
     <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">
-      Games, history, account tools, chat, and security options in one place.
+      Deposits, withdrawals, referrals, games, history, chat, and account tools.
     </p>
     <div class="vp-more-grid">
+      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openDepositModal();">
+        <i class="fa-solid fa-circle-plus" style="color:#10b981;"></i>
+        <span>Deposit</span>
+      </button>
+      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openWithdrawModal();">
+        <i class="fa-solid fa-money-bill-transfer" style="color:#f59e0b;"></i>
+        <span>Withdrawal</span>
+      </button>
       <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openSavedPayoutAccountModal();">
         <i class="fa-solid fa-address-card" style="color:#10b981;"></i>
         <span>Payout Acc</span>
