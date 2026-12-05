@@ -734,6 +734,23 @@
   .app-view-page { min-height: 50vh; }
 </style>
 
+<style id="vp-chat-mobile-layout-fix">
+  #communityChatModal .modal-content {
+    width: min(95vw, 440px) !important; max-width: 440px !important;
+    height: min(82dvh, 720px) !important;
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top)) !important;
+    min-height: 0 !important; box-sizing: border-box !important;
+    display: flex !important; flex-direction: column !important; overflow: hidden !important;
+  }
+  #communityChatMessagesFeed { flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; overscroll-behavior: contain; }
+  #chatComposerBar { flex: 0 0 auto !important; }
+  #communityChatFab { bottom: calc(92px + env(safe-area-inset-bottom)) !important; right: max(14px, env(safe-area-inset-right)) !important; z-index: 115 !important; }
+  @media (max-width: 480px) {
+    #communityChatModal .modal-content { width: calc(100vw - 20px) !important; max-width: calc(100vw - 20px) !important; height: min(84dvh, 720px) !important; padding: 12px !important; }
+    #communityChatFab { right: 12px !important; }
+  }
+</style>
+
 </head>
 <body>
 
@@ -1493,6 +1510,29 @@
             <div class="wheel-outer" id="luckyBonusWheel"><i class="fa-solid fa-circle-radiation fa-spin" style="font-size: 24px; color:#0ea5e9;"></i></div>
             <button class="buy-plan-btn" onclick="triggerLuckyCoreSpin()" style="padding:11px 28px; font-size:13px; border-radius:12px;">SPIN NOW</button>
         </div>
+<div id="vpUserProHub" class="vp-pro-box">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+    <div>
+      <b style="font-size:12px; color:#38bdf8;">VIP TIER: <span id="vpVipTierLbl">BRONZE</span></b>
+      <div style="font-size:10px; color:#94a3b8;">Bonus Wagering Progress: <span id="vpWagerPctLbl">0%</span></div>
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button type="button" id="vpSoundToggleBtn" class="vp-pro-qbtn" onclick="vpToggleSound()">Sound: ON</button>
+      <button type="button" id="vpHapticToggleBtn" class="vp-pro-qbtn" onclick="vpToggleHaptic()">Vibrate: ON</button>
+      <button type="button" class="vp-pro-qbtn" onclick="vpClaimDailyCashback()">Claim 10% Cashback</button>
+    </div>
+  </div>
+  <div class="vp-pro-bar"><div id="vpWagerBarFill" class="vp-pro-bar-fill" style="width:0%;"></div></div>
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
+    <span style="font-size:10px; color:#cbd5e1;">Daily Loss Limit (Rs.):</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <input type="number" id="vpDailyLossLimitInput" value="5000" min="100" class="vp-pro-input">
+      <button type="button" class="vp-pro-qbtn" onclick="vpSaveLossLimit()">Set</button>
+    </div>
+  </div>
+  <div class="vp-pro-hist-title">NOTIFICATIONS & ALERTS</div>
+  <div id="vpNotificationsList" class="vp-pro-hist"></div>
+</div>
     </div>
 
     <!-- PAGE 2: AVIATOR CLASSIC CRASH GAME MODULE -->
@@ -2091,35 +2131,13 @@
             <div style="font-size:10px; font-weight:800; color:#7dd3fc; margin-bottom:4px;"><i class="fa-solid fa-users"></i> LIVE TABLE BETS (HEAD & TAILS)</div>
             <div id="htLiveBetsFeed"></div>
         </div>
-    </div>
-
 <div id="vpMinesExtras" class="vp-pro-box">
   <div class="vp-pro-hist-title">MY MINES BETS & ROUND HASH</div>
   <div id="vpHistory_mines" class="vp-pro-hist"></div>
 </div>
-<div id="vpUserProHub" class="vp-pro-box">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-    <div>
-      <b style="font-size:12px; color:#38bdf8;">VIP TIER: <span id="vpVipTierLbl">BRONZE</span></b>
-      <div style="font-size:10px; color:#94a3b8;">Bonus Wagering Progress: <span id="vpWagerPctLbl">0%</span></div>
     </div>
-    <div style="display:flex; gap:6px; flex-wrap:wrap;">
-      <button type="button" id="vpSoundToggleBtn" class="vp-pro-qbtn" onclick="vpToggleSound()">Sound: ON</button>
-      <button type="button" id="vpHapticToggleBtn" class="vp-pro-qbtn" onclick="vpToggleHaptic()">Vibrate: ON</button>
-      <button type="button" class="vp-pro-qbtn" onclick="vpClaimDailyCashback()">Claim 10% Cashback</button>
-    </div>
-  </div>
-  <div class="vp-pro-bar"><div id="vpWagerBarFill" class="vp-pro-bar-fill" style="width:0%;"></div></div>
-  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
-    <span style="font-size:10px; color:#cbd5e1;">Daily Loss Limit (Rs.):</span>
-    <div style="display:flex; gap:6px; align-items:center;">
-      <input type="number" id="vpDailyLossLimitInput" value="5000" min="100" class="vp-pro-input">
-      <button type="button" class="vp-pro-qbtn" onclick="vpSaveLossLimit()">Set</button>
-    </div>
-  </div>
-  <div class="vp-pro-hist-title">NOTIFICATIONS & ALERTS</div>
-  <div id="vpNotificationsList" class="vp-pro-hist"></div>
-</div>
+
+
 
 <!-- PAGE 3: UNLIMITED MULTI-TIER REFERRAL NETWORK -->
     <div id="pageAffiliate" class="app-view-page">
