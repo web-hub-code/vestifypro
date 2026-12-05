@@ -10328,6 +10328,99 @@ window.authenticateAdminSystemKey = function() {
 })();
 </script>
 
+
+<style id="vpBetVisibilityAndChatMobileFix">
+  /* Make each player's current Dragon Tiger / Andar Bahar stake unmistakable. */
+  #pageGamesHub .table-bet-zone .zone-my-chip {
+    color:#111827 !important; background:#facc15 !important;
+    border:1px solid #fde68a !important; box-shadow:0 2px 8px rgba(0,0,0,.28) !important;
+    font-size:12px !important; font-weight:900 !important; line-height:1.25 !important;
+    min-height:26px !important; padding:4px 11px !important; white-space:nowrap !important;
+    text-shadow:none !important;
+  }
+  #pageGamesHub .live-table-bets-box {
+    color:#f8fafc !important; background:rgba(2,6,23,.72) !important;
+    border-color:rgba(255,255,255,.2) !important;
+  }
+  #pageGamesHub .live-table-bet-row {
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    gap:10px !important; min-height:30px !important; color:#f8fafc !important; line-height:1.35 !important;
+  }
+  #pageGamesHub .live-table-bet-row > span {
+    min-width:0 !important; color:#e2e8f0 !important; overflow-wrap:anywhere !important;
+  }
+  #pageGamesHub .live-table-bet-row > b {
+    flex:0 0 auto !important; color:#4ade80 !important; font-size:12px !important;
+    font-weight:900 !important; white-space:nowrap !important;
+  }
+  #pageGamesHub .vp-pro-hist { color:#f8fafc !important; }
+  #pageGamesHub .vp-pro-hist .vp-pro-row,
+  #pageGamesHub .vp-pro-hist > div { color:#f8fafc !important; }
+
+  /* Full-width, readable chat on phones; desktop styles are left untouched. */
+  @media (max-width:600px) {
+    #communityChatModal {
+      align-items:center !important; justify-content:center !important;
+      padding:8px !important; overflow:hidden !important;
+    }
+    #communityChatModal .modal-content {
+      display:flex !important; flex-direction:column !important;
+      width:calc(100vw - 16px) !important; max-width:calc(100vw - 16px) !important;
+      height:min(84dvh,760px) !important;
+      max-height:calc(100dvh - 16px - env(safe-area-inset-top)) !important;
+      min-height:320px !important; margin:0 auto !important; padding:12px !important;
+      gap:8px !important; box-sizing:border-box !important; overflow:hidden !important;
+    }
+    #communityChatModal .modal-content > div:first-child {
+      width:100% !important; min-width:0 !important; flex:0 0 auto !important;
+    }
+    #communityChatModal .modal-content h4 {
+      font-size:14px !important; line-height:1.35 !important; overflow-wrap:anywhere !important;
+    }
+    #communityChatMessagesFeed {
+      display:flex !important; flex:1 1 0 !important; width:100% !important;
+      min-width:0 !important; min-height:0 !important; max-height:none !important;
+      flex-direction:column !important; gap:9px !important; padding:10px 2px !important;
+      overflow-x:hidden !important; overflow-y:auto !important; -webkit-overflow-scrolling:touch !important;
+    }
+    #communityChatMessagesFeed .vp-chat-msg {
+      display:flex !important; flex:0 0 auto !important; flex-direction:column !important;
+      width:fit-content !important; max-width:88% !important; min-width:0 !important;
+      box-sizing:border-box !important; overflow:hidden !important;
+    }
+    #communityChatMessagesFeed .vp-chat-head {
+      display:flex !important; flex-wrap:wrap !important; align-items:flex-start !important;
+      justify-content:space-between !important; width:100% !important; min-width:0 !important;
+      gap:4px 8px !important;
+    }
+    #communityChatMessagesFeed .vp-chat-head > span:first-child {
+      flex:1 1 110px !important; min-width:0 !important; overflow-wrap:anywhere !important;
+    }
+    #communityChatMessagesFeed .vp-chat-body {
+      display:block !important; width:100% !important; min-width:0 !important;
+      font-size:13px !important; line-height:1.5 !important; white-space:pre-wrap !important;
+      overflow-wrap:anywhere !important; word-break:normal !important;
+    }
+    #chatComposerBar {
+      display:flex !important; flex:0 0 auto !important; width:100% !important;
+      min-width:0 !important; align-items:center !important; gap:7px !important; padding-top:8px !important;
+    }
+    #communityChatInput {
+      flex:1 1 0 !important; width:0 !important; min-width:0 !important;
+      height:44px !important; font-size:16px !important; margin:0 !important;
+    }
+    #chatComposerBar button {
+      flex:0 0 44px !important; width:44px !important; min-width:44px !important;
+      height:44px !important; padding:0 !important;
+    }
+    #vpChatToolbar {
+      display:flex !important; flex:0 0 auto !important; width:100% !important;
+      min-width:0 !important; align-items:center !important; justify-content:space-between !important;
+      gap:6px !important; flex-wrap:wrap !important;
+    }
+  }
+</style>
+
 </body>
 
 </html>
