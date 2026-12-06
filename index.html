@@ -6511,6 +6511,15 @@ window.authenticateAdminSystemKey = function() {
         db.collection("community_chat").doc(msgId).delete();
     };
 
+    // Keep large reaction totals compact on the public chat (1000 -> 1k).
+    const formatChatReactionCount = count => {
+        const value = Math.max(0, Number(count) || 0);
+        if (value < 1000) return String(value);
+        return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 })
+            .format(value)
+            .replace(/([KMBT])/, unit => unit.toLowerCase());
+    };
+
     // Real-time Community Chat Messages Stream
     db.collection("community_chat").orderBy("timestamp", "asc").limitToLast(50).onSnapshot(snap => {
         const feed = document.getElementById("communityChatMessagesFeed");
@@ -6543,7 +6552,7 @@ window.authenticateAdminSystemKey = function() {
                 <div class="vp-chat-reactions">
                     ${["🔥", "❤️", "🚀", "👍", "😂"].map(em => {
                         const activeCls = (currentUserId && reacted[`${currentUserId}_${em}`]) ? "reacted-by-me" : "";
-                        return `<button type="button" class="chat-react-pill ${activeCls}" onclick="toggleChatEmojiReaction('${doc.id}', '${em}')">${em} ${combinedR[em]}</button>`;
+                        return `<button type="button" class="chat-react-pill ${activeCls}" onclick="toggleChatEmojiReaction('${doc.id}', '${em}')">${em} ${formatChatReactionCount(combinedR[em])}</button>`;
                     }).join("")}
                 </div>
             </div>`;
