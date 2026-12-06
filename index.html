@@ -10485,6 +10485,69 @@ window.authenticateAdminSystemKey = function() {
     .vp-chat-user-actions button { min-height:28px; }
   }
 </style>
+<style id="vp-chat-mobile-compact-polish">
+  /* Mobile-only visual refinement. Desktop chat and admin website remain unchanged. */
+  @media (max-width:600px) {
+    #communityChatModal .modal-content {
+      width:92vw !important;
+      max-width:440px !important;
+      height:72dvh !important;
+      max-height:80dvh !important;
+      min-height:390px !important;
+      padding:11px !important;
+      gap:7px !important;
+      border-radius:25px !important;
+    }
+    #communityChatModal .modal-content h4 {
+      font-size:13px !important;
+      line-height:1.25 !important;
+    }
+    #communityChatMessagesFeed {
+      gap:7px !important;
+      padding:8px 2px !important;
+    }
+    #communityChatMessagesFeed .vp-chat-msg {
+      max-width:94% !important;
+      padding:8px 10px !important;
+      gap:4px !important;
+      border-radius:13px !important;
+    }
+    #communityChatMessagesFeed .vp-chat-head {
+      font-size:10px !important;
+      gap:3px 6px !important;
+    }
+    #communityChatMessagesFeed .vp-chat-head > span:first-child {
+      flex-basis:100px !important;
+    }
+    #communityChatMessagesFeed .vp-chat-head > span:last-child > span {
+      font-size:9px !important;
+    }
+    #communityChatMessagesFeed .vp-chat-body {
+      font-size:12px !important;
+      line-height:1.45 !important;
+    }
+    #communityChatMessagesFeed .vp-chat-reactions {
+      display:flex !important;
+      flex-wrap:wrap !important;
+      gap:4px !important;
+      margin-top:1px !important;
+    }
+    #communityChatMessagesFeed .chat-react-pill {
+      min-height:25px !important;
+      padding:3px 7px !important;
+      border-radius:999px !important;
+      font-size:10px !important;
+      line-height:1.1 !important;
+      border-width:1px !important;
+      box-shadow:none !important;
+    }
+    #vpChatUserToolbar { gap:5px !important; margin:0 0 2px !important; }
+    #vpChatUserSearch { height:34px !important; font-size:12px !important; border-radius:11px !important; }
+    #vpChatUserToolbar button { padding:7px 8px !important; font-size:10px !important; border-radius:10px !important; }
+    #chatComposerBar { padding-top:6px !important; }
+    #communityChatInput { height:42px !important; font-size:15px !important; }
+  }
+</style>
 <script id="vpChatPremiumUserFeaturesScript">
 (function () {
   const byId = id => document.getElementById(id);
