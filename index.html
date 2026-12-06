@@ -2658,6 +2658,7 @@
         let userProfilePicBase64 = "";
         let lastUsernameChangeDate = null;
 let cachedUserHistoryLogs = [];
+let cachedBonusHistoryLogs = [];
 
         let systemSettings = {
             aviatorDifficulty: "house_edge",
@@ -4843,15 +4844,11 @@ let cachedUserHistoryLogs = [];
             }
         };
 
-        window.pushInAppNotification = function(title, message, category = "system") {
+        window.pushInAppNotification = function(title, message, category = "system", details = {}) {
             if (!currentUserId) return;
-            db.collection("users").doc(currentUserId).collection("notifications").add({
-                title: title,
-                message: message,
-                category: category,
-                read: false,
-                createdAt: Date.now()
-            }).catch(() => {});
+            const notification = { title, message, category, read:false, createdAt:Date.now() };
+            if (details && Number.isFinite(Number(details.amount)) && Number(details.amount) > 0) notification.amount = Number(details.amount);
+            db.collection("users").doc(currentUserId).collection("notifications").add(notification).catch(() => {});
         };
 
         function listenToUserNotifications(uid) {
@@ -4862,6 +4859,8 @@ let cachedUserHistoryLogs = [];
                     let html = "";
                     snap.forEach(doc => {
                         const n = doc.data();
+                        const d = n.createdAt && typeof n.createdAt.toDate === 'function' ? n.createdAt.toDate() : new Date(Number(n.createdAt) || n.createdAt || NaN);
+                        const dateLabel = d && !isNaN(d.getTime()) ? new Intl.DateTimeFormat('en-PK',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).format(d) + ' PKT' : 'Time unavailable';
                         if (!n.read) unread++;
                         html += `
                             <div onclick="markNotificationRead('${doc.id}')" style="padding:10px 12px; border-radius:12px; margin-bottom:8px; cursor:pointer; background:${n.read ? 'rgba(255,255,255,0.03)' : 'rgba(14,165,233,0.14)'}; border:1px solid var(--border-color);">
@@ -4870,6 +4869,7 @@ let cachedUserHistoryLogs = [];
                                     <span style="font-size:9px; color:${n.read ? 'var(--text-muted)' : '#38bdf8'}; font-weight:800;">${n.read ? "READ" : "NEW"}</span>
                                 </div>
                                 <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">${n.message || ""}</p>
+                                <time style="display:block;font-size:9px;color:var(--text-muted);margin-top:6px;">🕒 ${dateLabel}</time>
                             </div>`;
                     });
                     const badge = document.getElementById("notifUnreadBadge");
@@ -5035,14 +5035,14 @@ let cachedUserHistoryLogs = [];
                         const d = doc.data();
                         cachedUserHistoryLogs.push({
                             type: "credit", title: `${d.gatewayChannel} Credit`, sub: `TID: ${d.transactionId}`,
-                            amount: d.amount, status: d.status, ts: d.timestamp ? d.timestamp.toDate().getTime() : 0
+                            amount:Number(d.amount)||0, status:d.status, ts:d.timestamp ? (typeof d.timestamp.toMillis==='function' ? d.timestamp.toMillis() : (typeof d.timestamp.toDate==='function' ? d.timestamp.toDate().getTime() : Number(d.timestamp)||0)) : 0
                         });
                     });
                     withSnap.forEach(doc => {
                         const w = doc.data();
                         cachedUserHistoryLogs.push({
                             type: "debit", title: `${w.method || "Cash Out"} (${w.targetNo})`, sub: `${w.title} | Net: Rs.${(w.netPayout || w.amount).toFixed(0)}`,
-                            amount: w.amount, status: w.status, ts: w.timestamp ? w.timestamp.toDate().getTime() : 0
+                            amount:Number(w.amount)||0, status:w.status, ts:w.timestamp ? (typeof w.timestamp.toMillis==='function' ? w.timestamp.toMillis() : (typeof w.timestamp.toDate==='function' ? w.timestamp.toDate().getTime() : Number(w.timestamp)||0)) : 0
                         });
                     });
 
@@ -5056,14 +5056,17 @@ let cachedUserHistoryLogs = [];
             let html = "";
             logsList.forEach(item => {
                 let statusColor = item.status === 'approved' ? '#10b981' : (item.status === 'rejected' ? '#ef4444' : '#eab308');
-                let amountSign = item.type === 'credit' ? '+' : '-';
-                let amountColor = item.type === 'credit' ? '#10b981' : '#ef4444';
+                let amountSign = item.type === 'debit' ? '-' : '+';
+                let amountColor = item.type === 'debit' ? '#ef4444' : '#10b981';
+                const dt = item.ts ? new Date(item.ts) : null;
+                const dateLabel = dt && !isNaN(dt.getTime()) ? new Intl.DateTimeFormat('en-PK',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).format(dt) + ' PKT' : 'Date/time unavailable';
                 
                 html += `<div class="history-card">
                     <div>
                         <b style="font-size:13px; color:var(--text-main);">${item.title}</b>
                         <p style="font-size:10px; color:var(--text-muted); margin-top:2px;">${item.sub}</p>
                         <span style="font-size:9px; color:${statusColor}; font-weight:700; text-transform:uppercase;">${item.status}</span>
+                        <time style="display:block;font-size:10px;color:var(--text-muted);margin-top:5px;">🕒 ${dateLabel}</time>
                     </div>
                     <b style="color:${amountColor}; font-size:13px;">${amountSign}Rs. ${item.amount.toLocaleString()}</b>
                 </div>`;
