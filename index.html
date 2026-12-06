@@ -4216,7 +4216,9 @@ let cachedBonusHistoryLogs = [];
                         lastYieldSyncTimestamp: firebase.firestore.FieldValue.serverTimestamp(),
                         lastUsernameChangeDate: null
                     };
-                    return db.collection("users").doc(cred.user.uid).set(userPayload);
+                    return db.collection("users").doc(cred.user.uid).set(userPayload).then(() => {
+                        createWelcomeNotification(cred.user.uid);
+                    });
                 }).then(() => {
                     triggerToastDisplay("Account Created Successfully!");
                 }).catch(e => triggerToastDisplay(e.message || e));
@@ -4269,7 +4271,10 @@ let cachedBonusHistoryLogs = [];
                             multiTierEarned: 0.00,
                             timestamp: firebase.firestore.FieldValue.serverTimestamp(),
                             lastYieldSyncTimestamp: firebase.firestore.FieldValue.serverTimestamp()
-                        }).then(() => triggerToastDisplay("Google Sign In Successful!"));
+                        }).then(() => {
+                            createWelcomeNotification(user.uid);
+                            triggerToastDisplay("Google Sign In Successful!");
+                        });
                     } else {
                         if(doc.data().isBlocked) {
                             auth.signOut();
@@ -4849,6 +4854,21 @@ let cachedBonusHistoryLogs = [];
                 });
             }
         };
+
+        // Create one welcome notification for newly registered accounts only.
+        // A fixed document ID prevents duplicate welcome messages for the same user.
+        function createWelcomeNotification(uid) {
+            if (!uid) return Promise.resolve();
+            return db.collection("users").doc(uid).collection("notifications").doc("welcome_vestify_pro").set({
+                title: "🎉 A Special Welcome Gift Awaits!",
+                message: "Welcome to Vestify Pro! ❤️ We're excited to have you here! Your journey starts now! 🚀 Stay connected, explore exciting features, check out the latest promotions and never miss a special update. 🎁 Keep an eye on your notifications for exclusive offers and surprises! Your next exciting experience is waiting for you! Play responsibly. Offers are subject to their terms and conditions.",
+                category: "welcome",
+                read: false,
+                createdAt: Date.now()
+            }).catch(error => {
+                console.warn("Welcome notification could not be saved:", error);
+            });
+        }
 
         window.pushInAppNotification = function(title, message, category = "system", details = {}) {
             if (!currentUserId) return;
