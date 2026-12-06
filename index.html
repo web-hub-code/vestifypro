@@ -1729,7 +1729,7 @@
       <div style="font-size:10px; color:#94a3b8;">Bonus Wagering Progress: <span id="vpWagerPctLbl">0%</span></div>
     </div>
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
-      <button type="button" id="vpSoundToggleBtn" class="vp-pro-qbtn" onclick="vpToggleSound()">Sound: ON</button>
+      <button type="button" id="vpSoundToggleBtn" class="vp-pro-qbtn" onclick="vpToggleSound()">Sound: OFF</button>
       <button type="button" id="vpHapticToggleBtn" class="vp-pro-qbtn" onclick="vpToggleHaptic()">Vibrate: ON</button>
       <button type="button" class="vp-pro-qbtn" onclick="vpClaimDailyCashback()">Claim 10% Cashback</button>
     </div>
@@ -3342,7 +3342,7 @@ let cachedBonusHistoryLogs = [];
             flightStartedAt: null,
             currentMultiplier: 1.00,
             crashPoint: 2.00,
-            soundEnabled: true,
+            soundEnabled: false,
             audioCtx: null,
             sessionStartTime: Date.now(),
             displayedPlayerCount: 284,
@@ -3510,7 +3510,9 @@ let cachedBonusHistoryLogs = [];
         };
 
         function playAviatorTone(type) {
-            if (!aviatorState.soundEnabled) return;
+            const aviatorPage = document.getElementById("pageAviator");
+            const visibleGamePane = Array.from(document.querySelectorAll(".game-module-pane")).some(el => el.offsetParent !== null);
+            if (!aviatorState.soundEnabled || !((aviatorPage && aviatorPage.offsetParent !== null) || visibleGamePane)) return;
             try {
                 if (!aviatorState.audioCtx) aviatorState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 const ctx = aviatorState.audioCtx;
@@ -6119,7 +6121,7 @@ window.authenticateAdminSystemKey = function() {
 <script id="vpUnifiedFeaturesScript">
 (function () {
   const VP = {
-    sound: true,
+    sound: false,
     haptic: true,
     crowdMode: "mixed",
     maxPayoutCap: 50000,
@@ -6148,7 +6150,8 @@ window.authenticateAdminSystemKey = function() {
     if (VP.haptic && navigator.vibrate) {
       navigator.vibrate(kind === "win" ? [25, 35, 50] : kind === "loss" ? [70] : 12);
     }
-    if (!VP.sound) return;
+    const visibleGamePane = Array.from(document.querySelectorAll(".game-module-pane")).some(el => el.offsetParent !== null);
+    if (!VP.sound || !visibleGamePane) return;
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
@@ -7868,7 +7871,7 @@ window.authenticateAdminSystemKey = function() {
     streak: 0,
     bestStreak: 0,
     jackpotPool: 2500,
-    soundEnabled: true,
+    soundEnabled: false,
     history: []
   };
 
@@ -7899,7 +7902,8 @@ window.authenticateAdminSystemKey = function() {
   ];
 
   function playMcTone(kind) {
-    if (!mcEngine.soundEnabled) return;
+    const mcPane = document.getElementById("gamePaneMC");
+    if (!mcEngine.soundEnabled || !mcPane || mcPane.offsetParent === null) return;
     if (typeof window.playAviatorTone === "function") {
       try { window.playAviatorTone(kind); return; } catch (_) {}
     }
@@ -7944,7 +7948,7 @@ window.authenticateAdminSystemKey = function() {
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
           <span style="color:#cbd5e1;font-weight:700;">Streak: <b id="mcCurrentStreak">0</b> (Best <b id="mcBestStreak">0</b>)</span>
-          <button type="button" id="mcSoundToggleBtn" class="vp-pro-qbtn" onclick="mcToggleSound()">Sound: ON</button>
+          <button type="button" id="mcSoundToggleBtn" class="vp-pro-qbtn" onclick="mcToggleSound()">Sound: OFF</button>
         </div>
       </div>
 
