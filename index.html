@@ -10496,6 +10496,12 @@ window.authenticateAdminSystemKey = function() {
     const soundBtn = byId("vpChatSoundToggle");
     const browserBtn = byId("vpChatBrowserToggle");
     [[compactBtn,p.compact],[lightBtn,p.light],[soundBtn,p.sound],[browserBtn,p.browser]].forEach(([el,on])=>el?.classList.toggle("is-active",!!on));
+    if (soundBtn) soundBtn.textContent = "Sound: " + (p.sound ? "On" : "Off");
+    if (browserBtn) browserBtn.textContent = "Browser alerts: " + (p.browser ? "On" : "Off");
+    if (compactBtn) compactBtn.textContent = p.compact ? "Comfortable view" : "Compact view";
+    if (lightBtn) lightBtn.textContent = p.light ? "Dark appearance" : "Light appearance";
+    const languageBtn = byId("vpChatLanguageToggle");
+    if (languageBtn) languageBtn.textContent = "Translate: " + ((localStorage.getItem(userKey("language")) || "ur") === "ur" ? "Urdu" : "English");
   }
   window.vpToggleSavedChatMessage = function(id) {
     const set = savedSet();
