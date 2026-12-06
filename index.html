@@ -2643,6 +2643,9 @@
         const auth = firebase.auth();
 
         let currentUserId = null;
+        // Read-only bridge for isolated user-side community chat enhancements.
+        window.vpChatGetUserId = () => currentUserId;
+        window.vpChatGetDb = () => db;
         let userWithdrawableBalance = 0.00;
         let userBonusBalance = 0.00;
         let aviatorWagerProgress = 0.00;
@@ -4123,6 +4126,7 @@ let cachedUserHistoryLogs = [];
             const showcaseEl = document.getElementById('vpAuthScrollShowcase');
             if (user) {
                 currentUserId = user.uid;
+                window.dispatchEvent(new Event("vpChatUserChanged"));
                 if (authEl) authEl.style.display = 'none';
                 if (showcaseEl) showcaseEl.style.display = 'none';
                 syncProfileRealtimeMetrics();
@@ -4136,6 +4140,7 @@ let cachedUserHistoryLogs = [];
                 renderSavedPayoutAccountCard();
             } else {
                 currentUserId = null;
+                window.dispatchEvent(new Event("vpChatUserChanged"));
                 if (authEl) authEl.style.display = 'flex';
                 if (showcaseEl) showcaseEl.style.display = 'block';
             }
@@ -10464,7 +10469,8 @@ window.authenticateAdminSystemKey = function() {
 <script id="vpChatPremiumUserFeaturesScript">
 (function () {
   const byId = id => document.getElementById(id);
-  const userKey = suffix => "vestify_chat_" + String(window.currentUserId || "guest") + "_" + suffix;
+  const getUid = () => typeof window.vpChatGetUserId === "function" ? window.vpChatGetUserId() : null;
+  const userKey = suffix => "vestify_chat_" + String(getUid() || "guest") + "_" + suffix;
   const readJSON = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; } catch (_) { return fallback; } };
   const savedSet = () => new Set(readJSON(userKey("saved"), []));
   const saveSet = set => localStorage.setItem(userKey("saved"), JSON.stringify([...set]));
@@ -10472,6 +10478,7 @@ window.authenticateAdminSystemKey = function() {
   const storePrefs = value => localStorage.setItem(userKey("prefs"), JSON.stringify(value));
   let savedOnly = false;
   let unreadListenerStarted = false;
+  let unreadUnsubscribe = null;
   let initialUnreadSnapshot = true;
 
   function toast(message) {
@@ -10623,16 +10630,17 @@ window.authenticateAdminSystemKey = function() {
     } catch (_) {}
   }
   function startUnreadListener() {
-    if (unreadListenerStarted || !window.db || typeof db.collection !== "function") return;
+    const chatDb = typeof window.vpChatGetDb === "function" ? window.vpChatGetDb() : null;
+    if (unreadListenerStarted || !chatDb || typeof chatDb.collection !== "function") return;
     unreadListenerStarted = true;
     try {
-      db.collection("community_chat").orderBy("timestamp", "desc").limit(50).onSnapshot(snap => {
+      unreadUnsubscribe = chatDb.collection("community_chat").orderBy("timestamp", "desc").limit(50).onSnapshot(snap => {
         const lastRead = Number(localStorage.getItem(userKey("lastRead")) || 0);
         let unread = 0;
         snap.forEach(doc => {
           const m = doc.data() || {};
           const ms = m.timestamp && typeof m.timestamp.toMillis === "function" ? m.timestamp.toMillis() : 0;
-          if (ms > lastRead && m.senderUid !== window.currentUserId) unread++;
+          if (ms > lastRead && m.senderUid !== getUid()) unread++;
         });
         updateUnread(unread);
         if (!initialUnreadSnapshot) {
@@ -10685,8 +10693,13 @@ window.authenticateAdminSystemKey = function() {
   };
   ensureUnreadBadge();
   startUnreadListener();
+  window.addEventListener("vpChatUserChanged", () => {
+    if (typeof unreadUnsubscribe === "function") unreadUnsubscribe();
+    unreadListenerStarted = false;
+    initialUnreadSnapshot = true;
+    startUnreadListener();
+  });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && document.querySelector("#communityChatModal.modal-open")) markChatRead(); });
-  setInterval(() => { if (!unreadListenerStarted) startUnreadListener(); ensureUnreadBadge(); }, 3000);
 })();
 </script>
 
