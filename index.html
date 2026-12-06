@@ -2659,6 +2659,7 @@
         let lastUsernameChangeDate = null;
 let cachedUserHistoryLogs = [];
 let cachedBonusHistoryLogs = [];
+let cachedBonusHistoryLogs = [];
 
         let systemSettings = {
             aviatorDifficulty: "house_edge",
@@ -4831,7 +4832,10 @@ let cachedBonusHistoryLogs = [];
                 bonusBalance: firebase.firestore.FieldValue.increment(5),
                 balance: firebase.firestore.FieldValue.increment(5),
                 hasCheckedInToday: true
-            }).then(() => triggerToastDisplay("Claimed Rs. 5 Daily Play Bonus!"));
+            }).then(() => {
+                triggerToastDisplay("Claimed Rs. 5 Daily Play Bonus!");
+                pushInAppNotification("Daily Bonus Credited", "Rs. 5 daily play bonus has been added to your bonus balance.", "bonus", {amount:5,transactionType:"daily_bonus"});
+            });
         };
 
         window.completeSocialTask = function(taskType) {
@@ -4840,7 +4844,10 @@ let cachedBonusHistoryLogs = [];
                     bonusBalance: firebase.firestore.FieldValue.increment(20),
                     balance: firebase.firestore.FieldValue.increment(20),
                     completedFbTask: true
-                }).then(() => triggerToastDisplay("Facebook Task Complete! +Rs. 20 Play Bonus Added."));
+                }).then(() => {
+                    triggerToastDisplay("Facebook Task Complete! +Rs. 20 Play Bonus Added.");
+                    pushInAppNotification("Social Task Bonus Credited", "Rs. 20 social task play bonus has been added to your bonus balance.", "bonus", {amount:20,transactionType:"social_bonus"});
+                });
             }
         };
 
@@ -4990,7 +4997,7 @@ let cachedBonusHistoryLogs = [];
             }).then((bonusAmt) => {
                 triggerToastDisplay(`Gift Code Claimed! +Rs. ${bonusAmt} Play Bonus Added.`);
                 document.getElementById('userGiftCodeInput').value = "";
-                pushInAppNotification("Promo Code Claimed", `Added +Rs. ${bonusAmt} Play Bonus using code ${code}.`, "promo");
+                pushInAppNotification("Promo Code Bonus Credited", `Added +Rs. ${bonusAmt} Play Bonus using code ${code}.`, "bonus", {amount:bonusAmt,transactionType:"promo_bonus"});
             }).catch((err) => {
                 const msgs = {
                     INVALID_CODE: "Invalid gift code.",
@@ -5018,6 +5025,7 @@ let cachedBonusHistoryLogs = [];
                         hasSpunToday: true
                     }).then(() => {
                         triggerToastDisplay(`Won +Rs. ${winToken} Play Bonus! Use on Nodes or Games.`);
+                        if (winToken > 0) pushInAppNotification("Lucky Spin Bonus Credited", `You won Rs. ${winToken} play bonus from Lucky Spin.`, "bonus", {amount:winToken,transactionType:"lucky_spin_bonus"});
                         wheel.style.transform = "rotate(0deg)";
                     });
                 }, 3000);
@@ -5047,9 +5055,18 @@ let cachedBonusHistoryLogs = [];
                     });
 
                     cachedUserHistoryLogs.sort((a, b) => b.ts - a.ts);
-                    renderFilteredHistoryLogs(cachedUserHistoryLogs);
+                    renderFilteredHistoryLogs(cachedUserHistoryLogs.concat(cachedBonusHistoryLogs).sort((a,b)=>b.ts-a.ts));
                 });
             });
+            db.collection("users").doc(currentUserId).collection("notifications").where("category","==","bonus").onSnapshot(bonusSnap => {
+                cachedBonusHistoryLogs = [];
+                bonusSnap.forEach(doc => {
+                    const n = doc.data() || {};
+                    const ts = Number(n.createdAt) || 0;
+                    if (Number(n.amount) > 0) cachedBonusHistoryLogs.push({type:"credit",title:n.title || "Play Bonus",sub:n.message || "Bonus credited",amount:Number(n.amount),status:"approved",ts});
+                });
+                renderFilteredHistoryLogs(cachedUserHistoryLogs.concat(cachedBonusHistoryLogs).sort((a,b)=>b.ts-a.ts));
+            }, error => console.warn("Bonus history listener error:",error));
         }
 
         function renderFilteredHistoryLogs(logsList) {
