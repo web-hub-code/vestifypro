@@ -2507,6 +2507,7 @@
     <nav class="bottom-nav" aria-label="Primary navigation">
         <button type="button" class="nav-item active" id="nvHome" onclick="routeToView('pageHome', 'nvHome')" aria-label="Home"><i class="fa-solid fa-house"></i><span>Home</span></button>
         <button type="button" class="nav-item" id="nvGames" onclick="routeToView('pageGamesHub', 'nvGames')" aria-label="Games"><i class="fa-solid fa-dice"></i><span>Games</span></button>
+        <button type="button" class="nav-item" id="nvAviator" onclick="routeToView('pageAviator', 'nvAviator')" aria-label="Aviator"><i class="fa-solid fa-plane-departure" style="color:#ef4444;"></i><span>Aviator</span></button>
         <button type="button" class="nav-item" id="nvHistory" onclick="routeToView('pageHistory', 'nvHistory')" aria-label="History"><i class="fa-solid fa-clock-rotate-left"></i><span>History</span></button>
         <button type="button" class="nav-item" id="nvAffiliate" onclick="routeToView('pageAffiliate', 'nvAffiliate')" aria-label="Network"><i class="fa-solid fa-users-gear"></i><span>Network</span></button>
         <button type="button" class="nav-item" id="nvMore" onclick="openModal('moreOptionsModal')" aria-label="More options"><i class="fa-solid fa-ellipsis"></i><span>More</span></button>
@@ -4861,7 +4862,7 @@ let cachedBonusHistoryLogs = [];
             if (!uid) return Promise.resolve();
             return db.collection("users").doc(uid).collection("notifications").doc("welcome_vestify_pro").set({
                 title: "🎉 A Special Welcome Gift Awaits!",
-                message: "Welcome to Vestify Pro! ❤️ We're excited to have you here! Your journey starts now! 🚀 Stay connected, explore exciting features, check out the latest promotions and never miss a special update. 🎁 Keep an eye on your notifications for exclusive offers and surprises! Your next exciting experience is waiting for you! Play responsibly. Offers are subject to their terms and conditions.",
+                message: "Welcome to Vestify Pro! ❤️ We're excited to have you here! 🚀 Explore exciting games including Aviator, and check the available rewards and promotions: 🎁 first-deposit bonus offers, daily login bonuses, special promotions and other eligible rewards. Review each offer's wagering requirements, eligibility and terms before claiming. Keep an eye on your notifications for new updates and offers. Play responsibly. Bonuses are subject to availability and applicable terms and conditions.",
                 category: "welcome",
                 read: false,
                 createdAt: Date.now()
@@ -10087,10 +10088,6 @@ window.authenticateAdminSystemKey = function() {
       <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); routeToView('pageGamesHub', 'nvMore');">
         <i class="fa-solid fa-dice" style="color:#a78bfa;"></i>
         <span>Games</span>
-      </button>
-      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); routeToView('pageAviator', 'nvMore');">
-        <i class="fa-solid fa-rocket" style="color:#f97316;"></i>
-        <span>Aviator</span>
       </button>
       <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); routeToView('pageHistory', 'nvMore');">
         <i class="fa-solid fa-receipt" style="color:#eab308;"></i>
