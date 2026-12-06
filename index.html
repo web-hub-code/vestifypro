@@ -10357,19 +10357,20 @@ window.authenticateAdminSystemKey = function() {
   #pageGamesHub .vp-pro-hist .vp-pro-row,
   #pageGamesHub .vp-pro-hist > div { color:#f8fafc !important; }
 
-  /* Full-width, readable chat on phones; desktop styles are left untouched. */
+  /* Compact centered community chat on phones, matching the Prime AI modal reference. */
   @media (max-width:600px) {
     #communityChatModal {
       align-items:center !important; justify-content:center !important;
-      padding:8px !important; overflow:hidden !important;
+      padding:12px !important; overflow:hidden !important;
     }
     #communityChatModal .modal-content {
       display:flex !important; flex-direction:column !important;
-      width:calc(100vw - 16px) !important; max-width:calc(100vw - 16px) !important;
-      height:min(84dvh,760px) !important;
-      max-height:calc(100dvh - 16px - env(safe-area-inset-top)) !important;
-      min-height:320px !important; margin:0 auto !important; padding:12px !important;
+      width:min(90vw,420px) !important; max-width:min(90vw,420px) !important;
+      height:min(42dvh,460px) !important;
+      max-height:calc(100dvh - 32px - env(safe-area-inset-top)) !important;
+      min-height:300px !important; margin:0 auto !important; padding:12px !important;
       gap:8px !important; box-sizing:border-box !important; overflow:hidden !important;
+      border:2px solid #0284c7 !important; border-radius:28px !important;
     }
     #communityChatModal .modal-content > div:first-child {
       width:100% !important; min-width:0 !important; flex:0 0 auto !important;
