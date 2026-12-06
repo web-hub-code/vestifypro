@@ -6521,6 +6521,7 @@ window.authenticateAdminSystemKey = function() {
             const isMine = m.senderUid === currentUserId;
             const r = m.reactions || { "🔥": 0, "❤️": 0, "🚀": 0, "👍": 0, "😂": 0 };
             const adminR = m.adminReactions || {};
+            const combinedR = Object.fromEntries(["🔥", "❤️", "🚀", "👍", "😂"].map(em => [em, (Number(r[em]) || 0) + (Number(adminR[em]) || 0)]));
             const reacted = m.reactedUsers || {};
             const adminBadge = m.isAdmin
                 ? `<span style="background:#eab308; color:#0f172a; font-size:9px; font-weight:800; padding:1px 6px; border-radius:6px; margin-left:4px;"><i class="fa-solid fa-crown"></i> ADMIN</span>`
@@ -6542,9 +6543,8 @@ window.authenticateAdminSystemKey = function() {
                 <div class="vp-chat-reactions">
                     ${["🔥", "❤️", "🚀", "👍", "😂"].map(em => {
                         const activeCls = (currentUserId && reacted[`${currentUserId}_${em}`]) ? "reacted-by-me" : "";
-                        return `<button type="button" class="chat-react-pill ${activeCls}" onclick="toggleChatEmojiReaction('${doc.id}', '${em}')">${em} ${r[em] || 0}</button>`;
+                        return `<button type="button" class="chat-react-pill ${activeCls}" onclick="toggleChatEmojiReaction('${doc.id}', '${em}')">${em} ${combinedR[em]}</button>`;
                     }).join("")}
-                    ${["🔥", "❤️", "🚀", "👍", "😂"].filter(em => Number(adminR[em]) > 0).map(em => `<span class="chat-react-pill" title="Admin reactions" style="background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.38);color:#fcd34d;cursor:default;pointer-events:none;">Admin ${em} ${Number(adminR[em])}</span>`).join("")}
                 </div>
             </div>`;
         });
