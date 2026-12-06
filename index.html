@@ -10426,6 +10426,270 @@ window.authenticateAdminSystemKey = function() {
   }
 </style>
 
+
+<style id="vpChatPremiumUserFeatures">
+  #vpChatUserToolbar { display:flex; align-items:center; gap:7px; flex:0 0 auto; width:100%; min-width:0; margin:2px 0 4px; }
+  #vpChatUserSearch { flex:1 1 auto; width:100%; min-width:0; height:38px; border:1px solid rgba(14,165,233,.28); border-radius:13px; padding:0 12px; background:rgba(14,165,233,.07); color:var(--text-main); font:inherit; font-size:13px; outline:none; }
+  #vpChatUserToolbar button, #vpChatSettingsPanel button { border:1px solid rgba(14,165,233,.28); border-radius:12px; padding:8px 10px; background:rgba(14,165,233,.09); color:var(--text-main); font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  #vpChatUserToolbar button.is-active, #vpChatSettingsPanel button.is-active { background:#0284c7; color:white; border-color:#0284c7; }
+  #vpChatSettingsPanel { display:none; flex:0 0 auto; padding:10px; margin:0 0 5px; border:1px solid rgba(14,165,233,.25); border-radius:14px; background:var(--bg-card, #fff); color:var(--text-main); gap:7px; flex-wrap:wrap; }
+  #vpChatSettingsPanel.is-open { display:flex; }
+  .vp-chat-date-divider { display:flex; justify-content:center; align-items:center; flex:0 0 auto; margin:5px 0; }
+  .vp-chat-date-divider span { padding:4px 11px; border-radius:999px; background:rgba(14,165,233,.11); color:var(--text-muted); border:1px solid rgba(14,165,233,.2); font-size:10px; font-weight:800; }
+  .vp-chat-user-actions { display:flex; justify-content:flex-end; gap:6px; margin-top:2px; }
+  .vp-chat-user-actions button { border:0; background:transparent; color:var(--text-muted); font-size:10px; padding:3px 5px; border-radius:7px; cursor:pointer; }
+  .vp-chat-user-actions button:hover { background:rgba(14,165,233,.12); color:#0284c7; }
+  .vp-chat-user-actions .is-saved { color:#d97706; font-weight:800; }
+  .vp-chat-media { display:block; max-width:100%; max-height:240px; object-fit:contain; border-radius:12px; margin-top:7px; cursor:zoom-in; border:1px solid rgba(14,165,233,.2); }
+  #vpChatJumpLatest { display:none; align-self:center; position:absolute; z-index:5; bottom:78px; left:50%; transform:translateX(-50%); border:0; border-radius:999px; padding:9px 15px; background:#0284c7; color:#fff; font-weight:800; box-shadow:0 8px 24px rgba(2,132,199,.3); }
+  #vpChatUnreadBadge { position:absolute; top:-5px; right:-5px; min-width:18px; height:18px; padding:0 5px; display:none; align-items:center; justify-content:center; border-radius:99px; background:#ef4444; color:#fff; font-size:10px; font-weight:900; border:2px solid white; }
+  #vpChatMediaViewer { display:none; position:fixed; inset:0; z-index:30000; background:rgba(2,6,23,.94); align-items:center; justify-content:center; padding:18px; }
+  #vpChatMediaViewer.is-open { display:flex; }
+  #vpChatMediaViewer img { max-width:100%; max-height:90dvh; object-fit:contain; border-radius:12px; }
+  #vpChatMediaViewer button { position:absolute; top:18px; right:18px; width:42px; height:42px; border:0; border-radius:50%; background:#fff; color:#0f172a; font-size:24px; }
+  #communityChatModal .modal-content.vp-chat-light { background:#f8fafc !important; color:#0f172a !important; }
+  #communityChatModal .modal-content.vp-chat-light .vp-chat-msg { background:#fff !important; color:#0f172a !important; }
+  #communityChatModal .modal-content.vp-chat-light .vp-chat-body { color:#0f172a !important; }
+  #communityChatModal .modal-content.vp-chat-compact .vp-chat-msg { padding:7px 9px !important; gap:3px !important; }
+  #communityChatModal .modal-content.vp-chat-compact #communityChatMessagesFeed { gap:6px !important; }
+  @media (max-width:600px) {
+    #vpChatUserToolbar { gap:5px; }
+    #vpChatUserToolbar button { padding:8px 9px; font-size:11px; }
+    #vpChatUserSearch { height:36px; font-size:12px; }
+    #vpChatSettingsPanel button { font-size:11px; padding:7px 8px; }
+    #vpChatJumpLatest { bottom:72px; }
+    .vp-chat-user-actions button { min-height:28px; }
+  }
+</style>
+<script id="vpChatPremiumUserFeaturesScript">
+(function () {
+  const byId = id => document.getElementById(id);
+  const userKey = suffix => "vestify_chat_" + String(window.currentUserId || "guest") + "_" + suffix;
+  const readJSON = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; } catch (_) { return fallback; } };
+  const savedSet = () => new Set(readJSON(userKey("saved"), []));
+  const saveSet = set => localStorage.setItem(userKey("saved"), JSON.stringify([...set]));
+  const prefs = () => Object.assign({ sound:true, browser:false, compact:false, light:false }, readJSON(userKey("prefs"), {}));
+  const storePrefs = value => localStorage.setItem(userKey("prefs"), JSON.stringify(value));
+  let savedOnly = false;
+  let unreadListenerStarted = false;
+  let initialUnreadSnapshot = true;
+
+  function toast(message) {
+    if (typeof window.triggerToastDisplay === "function") window.triggerToastDisplay(message);
+    else console.info(message);
+  }
+  function applyPrefs() {
+    const modal = document.querySelector("#communityChatModal .modal-content");
+    if (!modal) return;
+    const p = prefs();
+    modal.classList.toggle("vp-chat-compact", !!p.compact);
+    modal.classList.toggle("vp-chat-light", !!p.light);
+    const compactBtn = byId("vpChatCompactToggle");
+    const lightBtn = byId("vpChatLightToggle");
+    const soundBtn = byId("vpChatSoundToggle");
+    const browserBtn = byId("vpChatBrowserToggle");
+    [[compactBtn,p.compact],[lightBtn,p.light],[soundBtn,p.sound],[browserBtn,p.browser]].forEach(([el,on])=>el?.classList.toggle("is-active",!!on));
+  }
+  window.vpToggleSavedChatMessage = function(id) {
+    const set = savedSet();
+    if (set.has(id)) { set.delete(id); toast("Removed from Saved Messages."); }
+    else { set.add(id); toast("Message saved."); }
+    saveSet(set);
+    window.vpRefreshChatEnhancements?.();
+  };
+  window.vpTranslateChatMessage = function(button) {
+    const body = button?.closest(".vp-chat-msg")?.querySelector(".vp-chat-body");
+    const text = body?.innerText?.trim();
+    if (!text) return toast("No text available to translate.");
+    const target = (localStorage.getItem(userKey("language")) || "ur");
+    const url = "https://translate.google.com/?sl=auto&tl=" + encodeURIComponent(target) + "&text=" + encodeURIComponent(text) + "&op=translate";
+    window.open(url, "_blank", "noopener");
+  };
+  window.vpRefreshChatEnhancements = function() {
+    const saved = savedSet();
+    document.querySelectorAll("#communityChatMessagesFeed .vp-chat-msg").forEach(card => {
+      const id = card.dataset.chatId;
+      const btn = card.querySelector(".vp-chat-save-btn");
+      if (btn) {
+        const active = saved.has(id);
+        btn.classList.toggle("is-saved", active);
+        btn.textContent = active ? "★ Saved" : "☆ Save";
+      }
+      const text = card.querySelector(".vp-chat-body")?.textContent?.toLowerCase() || "";
+      const query = (byId("vpChatUserSearch")?.value || "").trim().toLowerCase();
+      const matchSearch = !query || text.includes(query) || (card.querySelector(".vp-chat-head")?.textContent || "").toLowerCase().includes(query);
+      const matchSaved = !savedOnly || saved.has(id);
+      card.style.display = matchSearch && matchSaved ? "" : "none";
+    });
+    document.querySelectorAll("#communityChatMessagesFeed .vp-chat-date-divider").forEach(divider => {
+      let next = divider.nextElementSibling, visible = false;
+      while (next && !next.classList.contains("vp-chat-date-divider")) {
+        if (next.classList.contains("vp-chat-msg") && next.style.display !== "none") visible = true;
+        next = next.nextElementSibling;
+      }
+      divider.style.display = visible ? "" : "none";
+    });
+  };
+
+  function ensureUserToolbar() {
+    const modal = document.querySelector("#communityChatModal .modal-content");
+    const feed = byId("communityChatMessagesFeed");
+    if (!modal || !feed) return;
+    let toolbar = byId("vpChatUserToolbar");
+    if (!toolbar) {
+      toolbar = document.createElement("div");
+      toolbar.id = "vpChatUserToolbar";
+      toolbar.innerHTML = '<input id="vpChatUserSearch" type="search" placeholder="Search announcements…" aria-label="Search announcements"><button id="vpChatSavedToggle" type="button">☆ Saved</button><button id="vpChatSettingsToggle" type="button" aria-label="Chat settings">⚙</button>';
+      modal.insertBefore(toolbar, feed);
+      const panel = document.createElement("div");
+      panel.id = "vpChatSettingsPanel";
+      panel.innerHTML = '<button id="vpChatSoundToggle" type="button">Sound: On</button><button id="vpChatBrowserToggle" type="button">Browser alerts: Off</button><button id="vpChatCompactToggle" type="button">Compact view</button><button id="vpChatLightToggle" type="button">Light appearance</button><button id="vpChatLanguageToggle" type="button">Translate: Urdu</button>';
+      modal.insertBefore(panel, feed);
+      const jump = document.createElement("button");
+      jump.id = "vpChatJumpLatest";
+      jump.type = "button";
+      jump.textContent = "↓ Latest messages";
+      modal.appendChild(jump);
+      byId("vpChatUserSearch").addEventListener("input", window.vpRefreshChatEnhancements);
+      byId("vpChatSavedToggle").addEventListener("click", () => {
+        savedOnly = !savedOnly;
+        byId("vpChatSavedToggle").classList.toggle("is-active", savedOnly);
+        byId("vpChatSavedToggle").textContent = savedOnly ? "★ Saved only" : "☆ Saved";
+        window.vpRefreshChatEnhancements();
+      });
+      byId("vpChatSettingsToggle").addEventListener("click", () => panel.classList.toggle("is-open"));
+      byId("vpChatSoundToggle").addEventListener("click", () => {
+        const p = prefs(); p.sound = !p.sound; storePrefs(p); applyPrefs();
+        byId("vpChatSoundToggle").textContent = "Sound: " + (p.sound ? "On" : "Off");
+      });
+      byId("vpChatBrowserToggle").addEventListener("click", async () => {
+        const p = prefs();
+        if (!p.browser && "Notification" in window && Notification.permission === "default") {
+          const permission = await Notification.requestPermission();
+          if (permission !== "granted") { toast("Browser notifications were not enabled."); return; }
+        }
+        if (!("Notification" in window) || Notification.permission !== "granted") { toast("Browser notifications are not available or permitted."); return; }
+        p.browser = !p.browser; storePrefs(p); applyPrefs();
+        byId("vpChatBrowserToggle").textContent = "Browser alerts: " + (p.browser ? "On" : "Off");
+      });
+      byId("vpChatCompactToggle").addEventListener("click", () => { const p=prefs(); p.compact=!p.compact; storePrefs(p); applyPrefs(); });
+      byId("vpChatLightToggle").addEventListener("click", () => { const p=prefs(); p.light=!p.light; storePrefs(p); applyPrefs(); });
+      byId("vpChatLanguageToggle").addEventListener("click", () => {
+        const current = localStorage.getItem(userKey("language")) || "ur";
+        const next = current === "ur" ? "en" : "ur";
+        localStorage.setItem(userKey("language"), next);
+        byId("vpChatLanguageToggle").textContent = "Translate: " + (next === "ur" ? "Urdu" : "English");
+      });
+      jump.addEventListener("click", () => { feed.scrollTo({ top:feed.scrollHeight, behavior:"smooth" }); jump.style.display="none"; });
+      feed.addEventListener("scroll", () => {
+        const nearBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
+        jump.style.display = nearBottom ? "none" : "block";
+      }, { passive:true });
+    }
+    applyPrefs();
+    window.vpRefreshChatEnhancements();
+  }
+
+  function ensureUnreadBadge() {
+    const fab = byId("communityChatFab");
+    if (!fab) return;
+    const circle = fab.firstElementChild || fab;
+    if (!byId("vpChatUnreadBadge")) {
+      const badge = document.createElement("span");
+      badge.id = "vpChatUnreadBadge";
+      badge.textContent = "0";
+      circle.appendChild(badge);
+    }
+  }
+  function updateUnread(count) {
+    ensureUnreadBadge();
+    const badge = byId("vpChatUnreadBadge");
+    if (!badge) return;
+    badge.textContent = count > 99 ? "99+" : String(count);
+    badge.style.display = count > 0 ? "flex" : "none";
+  }
+  function playNotice() {
+    if (!prefs().sound || document.visibilityState === "visible") return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx(), osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination); osc.frequency.value = 740;
+      gain.gain.setValueAtTime(.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.07, ctx.currentTime + .02);
+      gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + .18);
+      osc.start(); osc.stop(ctx.currentTime + .2);
+      osc.onended = () => ctx.close();
+    } catch (_) {}
+  }
+  function startUnreadListener() {
+    if (unreadListenerStarted || !window.db || typeof db.collection !== "function") return;
+    unreadListenerStarted = true;
+    try {
+      db.collection("community_chat").orderBy("timestamp", "desc").limit(50).onSnapshot(snap => {
+        const lastRead = Number(localStorage.getItem(userKey("lastRead")) || 0);
+        let unread = 0;
+        snap.forEach(doc => {
+          const m = doc.data() || {};
+          const ms = m.timestamp && typeof m.timestamp.toMillis === "function" ? m.timestamp.toMillis() : 0;
+          if (ms > lastRead && m.senderUid !== window.currentUserId) unread++;
+        });
+        updateUnread(unread);
+        if (!initialUnreadSnapshot) {
+          const changes = snap.docChanges ? snap.docChanges().filter(c => c.type === "added") : [];
+          if (changes.length && document.visibilityState !== "visible") {
+            playNotice();
+            const p = prefs();
+            if (p.browser && "Notification" in window && Notification.permission === "granted") {
+              const newest = changes[changes.length - 1].doc.data() || {};
+              new Notification("Vestify Official Community", { body:String(newest.text || "New announcement").slice(0,110), tag:"vestify-community-chat" });
+            }
+          }
+        }
+        initialUnreadSnapshot = false;
+      }, () => {});
+    } catch (_) {}
+  }
+  function markChatRead() {
+    localStorage.setItem(userKey("lastRead"), String(Date.now()));
+    updateUnread(0);
+  }
+  function ensureMediaViewer() {
+    if (byId("vpChatMediaViewer")) return;
+    const viewer = document.createElement("div");
+    viewer.id = "vpChatMediaViewer";
+    viewer.innerHTML = '<button type="button" aria-label="Close image preview">×</button><img alt="Community image preview">';
+    document.body.appendChild(viewer);
+    viewer.addEventListener("click", e => { if (e.target === viewer || e.target.tagName === "BUTTON") viewer.classList.remove("is-open"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") viewer.classList.remove("is-open"); });
+  }
+
+  document.addEventListener("click", e => {
+    const img = e.target.closest("#communityChatMessagesFeed .vp-chat-media");
+    if (!img) return;
+    ensureMediaViewer();
+    const viewer = byId("vpChatMediaViewer");
+    viewer.querySelector("img").src = img.src;
+    viewer.classList.add("is-open");
+  });
+  const feed = byId("communityChatMessagesFeed");
+  if (feed && window.MutationObserver) {
+    new MutationObserver(() => window.vpRefreshChatEnhancements?.()).observe(feed, { childList:true, subtree:true });
+  }
+  const previousOpen = window.openCommunityChatModal;
+  window.openCommunityChatModal = function() {
+    if (typeof previousOpen === "function") previousOpen();
+    ensureUserToolbar();
+    markChatRead();
+    setTimeout(() => { const f=byId("communityChatMessagesFeed"); if(f) f.scrollTop=f.scrollHeight; }, 180);
+  };
+  ensureUnreadBadge();
+  startUnreadListener();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && document.querySelector("#communityChatModal.modal-open")) markChatRead(); });
+  setInterval(() => { if (!unreadListenerStarted) startUnreadListener(); ensureUnreadBadge(); }, 3000);
+})();
+</script>
+
 </body>
 
 </html>
