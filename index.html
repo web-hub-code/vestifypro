@@ -1997,13 +1997,14 @@
           earningsPanel.className='vp-home-earnings-overview';
           var earningsTitle=document.createElement('h3');
           earningsTitle.className='section-title';
-          earningsTitle.innerHTML='<i class="fa-solid fa-chart-line"></i> Nodes & Account Earnings';
+          earningsTitle.innerHTML='<i class="fa-solid fa-chart-line"></i> Account Overview';
           earningsPanel.appendChild(earningsTitle);
           if(homePanel.parentNode) homePanel.insertAdjacentElement('afterend',earningsPanel);
           [
             document.getElementById('myActiveNodesOverview'),
             document.getElementById('userLeasesDetailedCard'),
-            document.getElementById('savedPayoutAccountsCard')
+            document.getElementById('savedPayoutAccountsCard'),
+            document.getElementById('accountSecurityQuickActionsCard')
           ].forEach(function(el){
             if(el && el.parentNode===document.getElementById('vpMoreNodesSection')) earningsPanel.appendChild(el);
           });
