@@ -1821,16 +1821,16 @@
               <div class="vp-lucky-wheel-pointer" aria-hidden="true"></div>
               <div class="wheel-outer" id="luckyBonusWheel" role="img" aria-label="Lucky spin prize wheel">
                 <div class="vp-lucky-wheel-disc" id="vpLuckyWheelDisc">
-                  <span class="vp-lucky-wheel-label" style="--wheel-angle:18deg">5</span>
-                  <span class="vp-lucky-wheel-label" style="--wheel-angle:54deg">10</span>
-                  <span class="vp-lucky-wheel-label" style="--wheel-angle:90deg">4</span>
-                  <span class="vp-lucky-wheel-label" style="--wheel-angle:126deg">0</span>
+                  <span class="vp-lucky-wheel-label" style="--wheel-angle:18deg">Rs. 5</span>
+                  <span class="vp-lucky-wheel-label" style="--wheel-angle:54deg">Rs. 10</span>
+                  <span class="vp-lucky-wheel-label" style="--wheel-angle:90deg">Rs. 4</span>
+                  <span class="vp-lucky-wheel-label" style="--wheel-angle:126deg">Rs. 0</span>
                   <span class="vp-lucky-wheel-label" style="--wheel-angle:162deg">10</span>
-                  <span class="vp-lucky-wheel-label" style="--wheel-angle:198deg">15</span>
-                  <span class="vp-lucky-wheel-label" style="--wheel-angle:234deg">20</span>
+                  <span class="vp-lucky-wheel-label" style="--wheel-angle:198deg">Rs. 15</span>
+                  <span class="vp-lucky-wheel-label" style="--wheel-angle:234deg">Rs. 20</span>
                   <span class="vp-lucky-wheel-label" style="--wheel-angle:270deg">0</span>
-                  <span class="vp-lucky-wheel-label" style="--wheel-angle:306deg">12</span>
-                  <span class="vp-lucky-wheel-label" style="--wheel-angle:342deg">18</span>
+                  <span class="vp-lucky-wheel-label" style="--wheel-angle:306deg">Rs. 12</span>
+                  <span class="vp-lucky-wheel-label" style="--wheel-angle:342deg">Rs. 18</span>
                 </div>
                 <div class="vp-lucky-wheel-hub">SPIN</div>
               </div>
@@ -13688,6 +13688,66 @@ html[data-theme="dark"] #pageHome .vp-home-earnings-overview>#myActiveNodesOverv
 html[data-theme="dark"] .vp-lucky-wheel-pointer{border-bottom-color:#e2f3fb}
 html[data-theme="dark"] .wheel-outer#luckyBonusWheel{border-color:#243b50;box-shadow:0 5px 22px rgba(0,0,0,.38),0 0 0 2px #397da0}
 html[data-theme="dark"] .vp-lucky-wheel-hub{background:#14283a;color:#dff4ff;border-color:#397da0}
+</style>
+
+
+<style id="vp-lucky-wheel-layout-readability-v22">
+/* Override the older 116px Home-card rule so the complete wheel is visible. */
+#pageHome .vp-home-daily-rewards .vp-lucky-wheel-stage{
+ position:relative!important;display:block!important;
+ width:min(292px,86vw)!important;height:auto!important;aspect-ratio:1/1!important;
+ box-sizing:border-box!important;padding:16px 8px 8px!important;
+ margin:20px auto 14px!important;overflow:visible!important;
+}
+#pageHome .vp-home-daily-rewards .vp-lucky-wheel-stage #luckyBonusWheel,
+.vp-lucky-wheel-stage #luckyBonusWheel{
+ position:absolute!important;inset:12px 8px 8px!important;
+ width:auto!important;height:auto!important;min-width:0!important;max-width:none!important;
+ aspect-ratio:1/1!important;box-sizing:border-box!important;
+ display:block!important;overflow:hidden!important;border-radius:50%!important;
+}
+.vp-lucky-wheel-pointer{
+ top:0!important;left:50%!important;z-index:8!important;
+ border-left:14px solid transparent!important;border-right:14px solid transparent!important;
+ border-bottom:27px solid #173b52!important;
+}
+.vp-lucky-wheel-disc{
+ position:absolute!important;inset:0!important;overflow:hidden!important;border-radius:50%!important;
+ background:conic-gradient(from 0deg,
+ #17628f 0deg 36deg,#e7f5fc 36deg 72deg,
+ #2387b8 72deg 108deg,#d2ebf7 108deg 144deg,
+ #15547e 144deg 180deg,#f1f9fd 180deg 216deg,
+ #318ebd 216deg 252deg,#d9eff9 252deg 288deg,
+ #124b72 288deg 324deg,#bfe3f3 324deg 360deg)!important;
+}
+.vp-lucky-wheel-disc:after{
+ content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.9) 0deg 1deg,transparent 1deg 36deg);
+}
+.vp-lucky-wheel-label{
+ z-index:1!important;width:52px!important;margin-left:-26px!important;margin-top:-9px!important;
+ font-size:11px!important;line-height:18px!important;font-weight:900!important;
+ white-space:nowrap!important;letter-spacing:-.25px!important;
+ transform:rotate(var(--wheel-angle)) translateY(-78px) rotate(calc(-1 * var(--wheel-angle)))!important;
+ color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.55)!important;
+}
+.vp-lucky-wheel-label:nth-child(even){color:#173b52!important;text-shadow:none!important}
+.vp-lucky-wheel-hub{
+ z-index:4!important;width:54px!important;height:54px!important;
+ border:4px solid #b8dfef!important;background:#fff!important;color:#17628f!important;
+ box-shadow:0 2px 9px rgba(0,0,0,.25)!important;
+}
+.vp-lucky-wheel-hint{font-size:12px!important;font-weight:600!important;margin:8px 0 2px!important}
+#pageHome .vp-home-daily-rewards .spin-box-card{overflow:visible!important}
+html[data-theme="dark"] .vp-lucky-wheel-pointer{border-bottom-color:#e2f3fb!important}
+html[data-theme="dark"] .vp-lucky-wheel-hub{background:#14283a!important;color:#dff4ff!important;border-color:#397da0!important}
+@media(max-width:380px){
+ #pageHome .vp-home-daily-rewards .vp-lucky-wheel-stage{width:min(270px,88vw)!important}
+ .vp-lucky-wheel-label{transform:rotate(var(--wheel-angle)) translateY(-72px) rotate(calc(-1 * var(--wheel-angle)))!important;font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #vpLuckyWheelDisc{transition-duration:.01ms!important}
+}
 </style>
 
 </body>
