@@ -1872,16 +1872,9 @@
       </section>
       <div class="vp-more-page-grid" id="vpMoreFeatureGrid">
         <button type="button" class="vp-more-page-item" onclick="routeToView('pageAviator','nvMore')"><i class="fa-solid fa-plane-departure"></i><span>Aviator</span></button>
-        <button type="button" class="vp-more-page-item" onclick="routeToView('pageAffiliate','nvMore')"><i class="fa-solid fa-users-gear"></i><span>My Network</span></button>
         <button type="button" class="vp-more-page-item" onclick="routeToView('pageReferral','nvMore')"><i class="fa-solid fa-share-nodes"></i><span>Referral</span></button>
-        <button type="button" class="vp-more-page-item" onclick="openSavedPayoutAccountModal()"><i class="fa-solid fa-address-card"></i><span>Payout Accounts</span></button>
-        <button type="button" class="vp-more-page-item" onclick="openPnlSummaryModal()"><i class="fa-solid fa-chart-line"></i><span>Profit &amp; P&amp;L</span></button>
-        <button type="button" class="vp-more-page-item" onclick="openUserActivityModal()"><i class="fa-solid fa-clock-rotate-left"></i><span>Activity</span></button>
-        <button type="button" class="vp-more-page-item" onclick="openForgotPasswordModal()"><i class="fa-solid fa-key"></i><span>Reset Password</span></button>
-        <button type="button" class="vp-more-page-item" onclick="openCommunityChatModal()"><i class="fa-solid fa-comments"></i><span>Live Chat</span></button>
         <button type="button" class="vp-more-page-item" onclick="routeToView('pageLegalHub','nvMore')"><i class="fa-solid fa-shield-halved"></i><span>Info Hub</span></button>
         <button type="button" class="vp-more-page-item" onclick="vpOpenMoreSection('vpMoreNodesSection')"><i class="fa-solid fa-server"></i><span>Nodes</span></button>
-        <button type="button" class="vp-more-page-item" onclick="vpOpenMoreSection('vpMoreTasksSection')"><i class="fa-solid fa-list-check"></i><span>Tasks &amp; Rewards</span></button>
         <button type="button" class="vp-more-page-item" onclick="vpOpenMoreSection('vpMoreAccountToolsSection')"><i class="fa-solid fa-sliders"></i><span>Account Tools</span></button>
       </div>
       <div id="vpMoreMovedFeatures"></div>
@@ -1989,6 +1982,8 @@
             [dailyHeading,giftWrap,checkinCard,fbCard,profitSyncHeading,profitCountdownCard,spinCard].forEach(function(el){
               if(el && el.parentNode===taskSection) homePanel.appendChild(el);
             });
+            /* Daily tasks now live on Home; remove the empty More section shell. */
+            if(taskSection.children.length<=1) taskSection.remove();
           }
 
           /* Keep the user's active-node, lease-expiry and saved-payout cards on Home. */
@@ -10551,49 +10546,6 @@ window.authenticateAdminSystemKey = function() {
 })();
 </script>
 
-
-<!-- MORE USER FEATURES MODAL -->
-<div id="moreOptionsModal" class="premium-modal" onclick="if(event.target===this) closeModal('moreOptionsModal')">
-  <div class="modal-content" style="max-width: 430px; text-align: left;">
-    <div class="close-modal-btn" onclick="closeModal('moreOptionsModal')">&times;</div>
-    <h4 style="color: var(--sky-primary); font-weight: 800; margin-bottom: 4px;">
-      <i class="fa-solid fa-grid-2"></i> More Options
-    </h4>
-    <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">
-      Account tools, referrals, activity, chat, and information.
-    </p>
-    <div class="vp-more-grid">
-      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openSavedPayoutAccountModal();">
-        <i class="fa-solid fa-address-card" style="color:#10b981;"></i>
-        <span>Payout Acc</span>
-      </button>
-      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); routeToView('pageReferral', 'nvMore');">
-        <i class="fa-solid fa-share-nodes" style="color:#38bdf8;"></i>
-        <span>Referral</span>
-      </button>
-      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openPnlSummaryModal();">
-        <i class="fa-solid fa-chart-line" style="color:#10b981;"></i>
-        <span>Profit &amp; P&amp;L</span>
-      </button>
-      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openUserActivityModal();">
-        <i class="fa-solid fa-clock-rotate-left" style="color:#38bdf8;"></i>
-        <span>Activity</span>
-      </button>
-      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openForgotPasswordModal();">
-        <i class="fa-solid fa-key" style="color:#eab308;"></i>
-        <span>Reset Pass</span>
-      </button>
-      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openCommunityChatModal();">
-        <i class="fa-solid fa-comments" style="color:#0ea5e9;"></i>
-        <span>Live Chat</span>
-      </button>
-      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); routeToView('pageLegalHub', 'nvMore');">
-        <i class="fa-solid fa-shield-halved" style="color:#a855f7;"></i>
-        <span>Info Hub</span>
-      </button>
-    </div>
-  </div>
-</div>
 
 <style id="vpCleanLayoutFixStyle">
   #communityChatMessagesFeed {
