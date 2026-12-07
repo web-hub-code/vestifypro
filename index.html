@@ -12417,6 +12417,90 @@ button{line-height:1.35}
  *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 </style>
+
+<style id="vp-games-layout-fit-v1">
+/* Game screens: fit the viewport naturally; no CSS zoom or page scaling. */
+#pageGamesHub{
+ width:100%!important;max-width:1180px!important;min-width:0!important;
+ margin-inline:auto!important;overflow-x:clip!important;
+}
+#pageGamesHub .games-hub-tabs{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ gap:10px!important;width:100%!important;min-width:0!important;
+}
+#pageGamesHub .game-hub-tab-btn{
+ width:100%!important;min-width:0!important;min-height:68px!important;
+ padding:9px 5px!important;gap:6px!important;
+ font-size:clamp(10px,1.1vw,12px)!important;line-height:1.2!important;
+ overflow-wrap:anywhere;
+}
+#pageGamesHub .game-hub-tab-btn i{font-size:17px!important;line-height:1!important}
+#pageGamesHub .game-module-pane{
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ gap:14px!important;overflow:visible;
+}
+#pageGamesHub .game-module-pane>*{min-width:0;max-width:100%}
+#pageGamesHub .casino-table-felt,#pageGamesHub .mc-jili-stage{
+ width:100%;max-width:100%;min-width:0;padding:clamp(12px,2vw,20px)!important;
+}
+#pageGamesHub .playing-card-slot{
+ width:clamp(54px,8vw,78px)!important;
+ height:clamp(76px,11vw,108px)!important;
+ flex:0 1 auto;
+}
+#pageGamesHub .dt-cards-row,#pageGamesHub .ab-main-layout,
+#pageGamesHub .bet-zone-grid-2,#pageGamesHub .bet-zone-grid-3{
+ min-width:0!important;max-width:100%!important;
+}
+#pageGamesHub .bet-zone-grid-2{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#pageGamesHub .bet-zone-grid-3{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+#pageGamesHub .table-bet-zone{width:100%;min-width:0;padding:10px 7px!important}
+#pageGamesHub .poker-chips-row{display:flex;flex-wrap:wrap;gap:7px!important}
+#pageGamesHub .poker-chip{min-width:42px;min-height:40px}
+#pageGamesHub .mines-grid-5x5{
+ width:min(100%,440px)!important;margin-inline:auto!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:clamp(5px,1.5vw,9px)!important;
+ padding:clamp(8px,2vw,14px)!important;
+}
+#pageGamesHub .mine-tile{width:100%;min-width:0;min-height:0;font-size:clamp(15px,3vw,21px)!important}
+#pageGamesHub .ab-cards-track{max-width:100%;min-width:0}
+#pageGamesHub .mc-reels-row{max-width:100%;min-width:0;gap:clamp(5px,1.5vw,12px)!important}
+#pageGamesHub .mc-reel-slot{min-width:0;flex:1 1 0}
+#pageGamesHub #htCoinVisual{max-width:min(42vw,150px)}
+#pageGamesHub .aviator-panels-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#pageGamesHub .aviator-bet-card{min-width:0;max-width:100%}
+#pageGamesHub input,#pageGamesHub select,#pageGamesHub button{max-width:100%;min-width:0}
+@media(max-width:700px){
+ #pageGamesHub{padding-left:12px!important;padding-right:12px!important}
+ #pageGamesHub .games-hub-tabs{
+  display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+  overflow-y:hidden!important;scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;padding:2px 1px 9px!important;
+ }
+ #pageGamesHub .game-hub-tab-btn{
+  flex:0 0 98px!important;width:98px!important;min-height:64px!important;
+  scroll-snap-align:start;font-size:10px!important;
+ }
+ #pageGamesHub .game-module-pane{gap:12px!important}
+ #pageGamesHub .casino-table-felt,#pageGamesHub .mc-jili-stage{padding:12px 9px!important;border-radius:17px!important}
+ #pageGamesHub .bet-zone-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ #pageGamesHub .bet-zone-grid-2{gap:7px!important}
+ #pageGamesHub .table-bet-zone{min-height:68px!important;padding:8px 4px!important}
+ #pageGamesHub .aviator-panels-grid{grid-template-columns:1fr!important}
+}
+@media(max-width:390px){
+ #pageGamesHub{padding-left:9px!important;padding-right:9px!important}
+ #pageGamesHub .game-hub-tab-btn{flex-basis:90px!important;width:90px!important}
+ #pageGamesHub .bet-zone-grid-3{grid-template-columns:1fr!important}
+ #pageGamesHub .table-bet-zone{min-height:62px!important}
+ #pageGamesHub .vp-3d-creature-arena{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr)!important}
+ #pageGamesHub .vp-3d-creature>b{font-size:18px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #pageGamesHub .playing-card-slot,#pageGamesHub .mine-tile{transition:none!important}
+}
+</style>
+
 </body>
 
 </html>
