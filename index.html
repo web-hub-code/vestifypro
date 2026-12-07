@@ -1875,6 +1875,16 @@
 </footer>
 </div>
 
+<!-- PAGE: CLOUD MINING NODES -->
+    <div id="pageNodes" class="app-view-page" aria-label="Cloud mining nodes" style="display:none">
+      <section class="vp-more-page-head">
+        <span class="vp-command-eyebrow"><i class="fa-solid fa-server"></i> CLOUD MINING</span>
+        <h2>Cloud Mining Nodes</h2>
+        <p>Browse available nodes, manage active nodes and review node details.</p>
+      </section>
+      <div id="vpNodesPageContent"></div>
+    </div>
+
 <!-- PAGE: MORE FEATURES HUB -->
     <div id="pageMore" class="app-view-page" aria-label="More features">
       <section class="vp-more-page-head">
@@ -1886,12 +1896,18 @@
         <button type="button" class="vp-more-page-item" onclick="routeToView('pageAviator','nvMore')"><i class="fa-solid fa-plane-departure"></i><span>Aviator</span></button>
         <button type="button" class="vp-more-page-item" onclick="routeToView('pageReferral','nvMore')"><i class="fa-solid fa-share-nodes"></i><span>Referral</span></button>
         <button type="button" class="vp-more-page-item" onclick="routeToView('pageLegalHub','nvMore')"><i class="fa-solid fa-shield-halved"></i><span>Info Hub</span></button>
-        <button type="button" class="vp-more-page-item" onclick="vpOpenMoreSection('vpMoreNodesSection')"><i class="fa-solid fa-server"></i><span>Nodes</span></button>
         <button type="button" class="vp-more-page-item" onclick="vpOpenMoreSection('vpMoreAccountToolsSection')"><i class="fa-solid fa-sliders"></i><span>Account Tools</span></button>
       </div>
       <div id="vpMoreMovedFeatures"></div>
     </div>
 
+    <style id="vp-primary-nodes-navigation-v28">
+      #pageNodes{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+      #pageNodes #vpNodesPageContent{display:block!important;min-width:0!important;padding:0 0 18px!important}
+      #pageNodes #vpMoreNodesSection{display:block!important;min-width:0!important;margin:14px 12px!important;padding:12px 0!important}
+      #pageNodes #vpMoreNodesSection>.section-title{margin:4px 4px 12px!important}
+      #pageNodes .vp-more-page-head{margin:16px 12px 12px!important}
+    </style>
     <style id="vp-clean-home-more-navigation-v17">
       .vp-primary-bottom-nav { justify-content:space-evenly !important; padding:9px 8px calc(12px + env(safe-area-inset-bottom)) !important; }
       .vp-primary-bottom-nav .nav-item { flex:1; max-width:100px; min-height:42px; }
@@ -1951,11 +1967,13 @@
             var section=document.createElement('section');
             section.id=g.id;
             section.className='vp-more-content-section';
+            var sectionHost=g.id==='vpMoreNodesSection' ? document.getElementById('vpNodesPageContent') : host;
+            if(!sectionHost) sectionHost=host;
             var heading=document.createElement('h3');
             heading.className='section-title';
             heading.textContent=g.id==='vpMoreNodesSection'?'Nodes & Account Earnings':(g.id==='vpMoreTasksSection'?'Tasks & Rewards':'Account Tools');
             section.appendChild(heading);
-            host.appendChild(section);
+            sectionHost.appendChild(section);
             moved.forEach(function(el){
               var belongs=g.match.some(function(id){return el.id===id || (el.querySelector && el.querySelector('#'+id));});
               if(g.id==='vpMoreNodesSection'){
@@ -2013,8 +2031,6 @@
           earningsPanel.appendChild(earningsTitle);
           if(homePanel.parentNode) homePanel.insertAdjacentElement('afterend',earningsPanel);
           [
-            document.getElementById('myActiveNodesOverview'),
-            document.getElementById('userLeasesDetailedCard'),
             document.getElementById('savedPayoutAccountsCard'),
             document.getElementById('accountSecurityQuickActionsCard')
           ].forEach(function(el){
@@ -2859,6 +2875,7 @@
     <nav class="bottom-nav vp-primary-bottom-nav" aria-label="Primary navigation">
         <button type="button" class="nav-item active" id="nvHome" onclick="routeToView('pageHome', 'nvHome')" aria-label="Home"><i class="fa-solid fa-house"></i><span>Home</span></button>
         <button type="button" class="nav-item" id="nvGames" onclick="routeToView('pageGamesHub', 'nvGames')" aria-label="Games"><i class="fa-solid fa-dice"></i><span>Games</span></button>
+        <button type="button" class="nav-item" id="nvNodes" onclick="routeToView('pageNodes', 'nvNodes')" aria-label="Nodes"><i class="fa-solid fa-server"></i><span>Nodes</span></button>
         <button type="button" class="nav-item" id="nvHistory" onclick="routeToView('pageHistory', 'nvHistory')" aria-label="History"><i class="fa-solid fa-clock-rotate-left"></i><span>History</span></button>
         <button type="button" class="nav-item" id="nvMore" onclick="routeToView('pageMore', 'nvMore')" aria-label="More options"><i class="fa-solid fa-ellipsis"></i><span>More</span></button>
     </nav>
