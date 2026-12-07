@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -4299,7 +4299,7 @@ let cachedBonusHistoryLogs = [];
            CORE APP LOGIC & FIRESTORE SYNC
            ========================================================================= */
         window.addEventListener('DOMContentLoaded', () => {
-            let savedTheme = "dark";
+            let savedTheme = "light";
             try {
                 const storedTheme = localStorage.getItem("vestify_theme");
                 if (storedTheme === "dark" || storedTheme === "light") savedTheme = storedTheme;
@@ -13735,6 +13735,112 @@ html[data-theme] :where(button,a,input,select,textarea,[role="button"]):focus-vi
 }
 html[data-theme] .app-view-page{max-width:1280px;margin-inline:auto;padding-inline:clamp(14px,2.4vw,28px)}
 @media(max-width:700px){html[data-theme] .app-view-page{padding-inline:12px}}
+</style>
+
+
+<style id="vp-clean-professional-theme-v5">
+/* Clean, conventional product UI: neutral surfaces, readable text, restrained status colours. */
+html[data-theme="light"] {
+  color-scheme: light !important;
+  --vp-bg:#f5f7fa; --vp-bg-elevated:#ffffff; --vp-surface:#ffffff; --vp-surface-2:#eef2f6;
+  --vp-text:#202b38; --vp-muted:#5f6d7c; --vp-faint:#7b8794; --vp-line:#dfe5ec;
+  --vp-blue:#2867b2; --vp-blue-deep:#205795; --vp-green:#21845b; --vp-red:#c74646;
+  --bg-main:#f5f7fa; --bg-header:#ffffff; --bg-card:#ffffff; --bg-card-solid:#ffffff;
+  --bg-sub:#eef2f6; --border-color:#dfe5ec; --text-main:#202b38; --text-muted:#5f6d7c;
+  --input-bg:#ffffff; --sky-primary:#2867b2; --sky-light:#4d83c2; --sky-dark:#205795; --sky-glow:rgba(40,103,178,.10);
+}
+html[data-theme="dark"] {
+  color-scheme: dark !important;
+  --vp-bg:#151a21; --vp-bg-elevated:#1c232c; --vp-surface:#202833; --vp-surface-2:#283341;
+  --vp-text:#e7edf4; --vp-muted:#b0bbc8; --vp-faint:#8e9baa; --vp-line:#354252;
+  --vp-blue:#6b9ed8; --vp-blue-deep:#4f82bd; --vp-green:#65b58d; --vp-red:#e17b7b;
+  --bg-main:#151a21; --bg-header:#1c232c; --bg-card:#202833; --bg-card-solid:#202833;
+  --bg-sub:#283341; --border-color:#354252; --text-main:#e7edf4; --text-muted:#b0bbc8;
+  --input-bg:#1a222c; --sky-primary:#6b9ed8; --sky-light:#8db5e3; --sky-dark:#4f82bd; --sky-glow:rgba(107,158,216,.12);
+}
+html[data-theme] body, html[data-theme] #app, html[data-theme] main {
+  background:var(--vp-bg)!important; color:var(--vp-text)!important;
+  background-image:none!important;
+}
+html[data-theme] :is(header,.vestify-header,.app-header,.top-header,.main-header,.header-bar,.bottom-nav) {
+  background:var(--bg-header)!important; color:var(--vp-text)!important;
+  border-color:var(--vp-line)!important; box-shadow:0 2px 8px rgba(20,35,50,.06)!important;
+}
+html[data-theme] .app-view-page,
+html[data-theme] .app-view-page :is(h1,h2,h3,h4,h5,h6,strong,b,.section-title,.card-title,.page-title,.stat-value,.balance-amount) {
+  color:var(--vp-text)!important;
+}
+html[data-theme] .app-view-page :is(p,li,label,small,span,.subtitle,.muted,.text-muted,.description,.helper-text,.form-label,.field-label,.stat-label) {
+  color:var(--vp-muted);
+}
+/* Normalize cards and nested panels; remove neon gradients and glow effects. */
+html[data-theme] .app-view-page :where(div,section,article,aside)[class*="card"],
+html[data-theme] .app-view-page :where(div,section,article,aside)[class*="panel"],
+html[data-theme] .app-view-page :where(div,section,article,aside)[class*="box"],
+html[data-theme] .app-view-page :is(.info-card,.history-card,.stats-dashboard,.vp-pro-box,.wallet-card,.settings-card,
+.support-card,.profile-card,.faq-item,.referral-card,.stat-card,.balance-card,.node-card,.deposit-card,.withdraw-card,
+.transaction-card,.ticket-card,.modal-content,.modal-box,.plan-card,.wallet-sub-box,.task-card,.user-info-card,
+.quick-action-card,.feature-card,.empty-state,.table-wrap,.table-container,.spin-box-card,.games-hub-tabs,
+.aviator-topbar,.aviator-bet-card) {
+  background:var(--vp-surface)!important; color:var(--vp-text)!important;
+  border:1px solid var(--vp-line)!important; box-shadow:0 1px 3px rgba(20,35,50,.045)!important;
+  background-image:none!important;
+}
+html[data-theme] .app-view-page :is(input,select,textarea,.modal-input),
+html[data-theme] #authScreen :is(input,select,textarea) {
+  background:var(--input-bg)!important; color:var(--vp-text)!important;
+  border:1px solid var(--vp-line)!important; box-shadow:none!important;
+}
+html[data-theme] :is(input,textarea)::placeholder {color:var(--vp-faint)!important;opacity:1!important}
+html[data-theme] .app-view-page :is(input,select,textarea):focus {
+  border-color:var(--vp-blue)!important; outline:2px solid color-mix(in srgb,var(--vp-blue) 18%,transparent)!important;
+}
+html[data-theme] .app-view-page a {color:var(--vp-blue)!important}
+html[data-theme] .app-view-page :is(button,.btn,.primary-btn,.btn-primary,.buy-plan-btn,.action-btn,
+.vp-auth-submit,.vp-auth-primary,.auth-submit-btn,#aviatorActionBtn) {
+  background:var(--vp-blue)!important; background-image:none!important; color:#fff!important;
+  border:1px solid var(--vp-blue)!important; box-shadow:none!important; text-shadow:none!important;
+}
+html[data-theme] .app-view-page :is(.btn-deposit,.text-success,.success-text,.status-success) {color:var(--vp-green)!important}
+html[data-theme] .app-view-page :is(.btn-danger,.text-danger,.status-danger) {color:var(--vp-red)!important}
+html[data-theme] .bottom-nav .nav-item {color:var(--vp-muted)!important}
+html[data-theme] .bottom-nav .nav-item.active {background:var(--vp-surface-2)!important;color:var(--vp-blue)!important}
+html[data-theme] #authScreen,
+html[data-theme] #authScreen :is(.vp-auth-card,.vp-auth-ticker,.auth-container) {
+  background:var(--vp-surface)!important; background-image:none!important; color:var(--vp-text)!important;
+  border-color:var(--vp-line)!important; box-shadow:0 4px 18px rgba(20,35,50,.07)!important;
+}
+html[data-theme] #authScreen :is(h1,h2,h3,h4,label,p) {color:var(--vp-text)!important}
+html[data-theme] #pageGamesHub .games-hub-tabs {background:var(--vp-surface-2)!important;border-color:var(--vp-line)!important}
+html[data-theme] #pageGamesHub .game-hub-tab-btn {background:var(--vp-surface)!important;color:var(--vp-muted)!important}
+html[data-theme] #pageGamesHub .game-hub-tab-btn.active {background:var(--vp-blue)!important;color:#fff!important}
+html[data-theme] #pageAviator :is(.aviator-topbar,.aviator-bet-card) {
+  background:var(--vp-surface)!important;color:var(--vp-text)!important;border-color:var(--vp-line)!important;
+}
+html[data-theme] :where(button,a,input,select,textarea,[role="button"]):focus-visible {
+  outline:2px solid var(--vp-blue)!important;outline-offset:2px;
+}
+html[data-theme] body {font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+html[data-theme] :is(button,input,select,textarea) {font:inherit}
+html[data-theme] .app-view-page {width:100%;max-width:1280px;margin-inline:auto;padding-inline:clamp(14px,2.4vw,28px)}
+html[data-theme] .app-view-page :is(h1,.page-title) {font-size:clamp(1.4rem,2.3vw,1.85rem)!important;line-height:1.25!important;font-weight:700!important;letter-spacing:-.015em}
+html[data-theme] .app-view-page :is(h2,.section-title) {font-size:clamp(1.15rem,1.9vw,1.4rem)!important;line-height:1.3!important;font-weight:700!important}
+html[data-theme] .app-view-page :is(h3,.card-title) {font-size:1.02rem!important;line-height:1.4!important;font-weight:650!important}
+html[data-theme] .app-view-page :is(p,li) {line-height:1.6}
+html[data-theme] .app-view-page :is(input,select,textarea,.modal-input) {min-height:42px;font-size:14px!important;border-radius:8px}
+html[data-theme] .app-view-page textarea {min-height:88px}
+html[data-theme] .app-view-page :is(button,.btn,.buy-plan-btn,.action-btn,.plan-tab-trigger) {font-size:13px;line-height:1.4}
+html[data-theme] .app-view-page :is(.action-btn,.buy-plan-btn,.primary-btn,.btn-primary) {min-height:40px}
+@media(max-width:700px) {
+  html[data-theme] body {font-size:14px;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  html[data-theme] .app-view-page {padding-inline:12px}
+  html[data-theme] .app-view-page :is(h1,.page-title) {font-size:1.38rem!important}
+  html[data-theme] .app-view-page :is(h2,.section-title) {font-size:1.16rem!important}
+  html[data-theme] :is(input,select,textarea) {font-size:16px!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-theme] *,html[data-theme] *::before,html[data-theme] *::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 
 </body>
