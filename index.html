@@ -6641,6 +6641,14 @@ window.authenticateAdminSystemKey = function() {
     let chatPermissionMode = "admin_only";
     let lastChatSentAt = 0;
 
+    // Keep the message composer aligned with the admin-controlled chat permission.
+    function renderChatComposerPermissions() {
+        const composer = document.getElementById("chatComposerBar");
+        const canSend = isAdminSessionAuthenticated || (Boolean(currentUserId) && chatPermissionMode === "everyone");
+        if (composer) composer.style.display = canSend ? "flex" : "none";
+    }
+    window.renderChatComposerPermissions = renderChatComposerPermissions;
+
     // Hook Admin Auth so Admin can chat even in Admin-Only mode & delete/pin messages
     const origAdminAuth = window.authenticateAdminSystemKey;
     window.authenticateAdminSystemKey = function() {
