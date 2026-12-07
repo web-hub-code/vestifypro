@@ -5204,7 +5204,7 @@ let cachedBonusHistoryLogs = [];
                     transferReference, read: false, createdAt: transferTimestamp
                 });
 
-                const receiverNotificationRef = db.collection("users").doc(destUid).collection("notifications").doc();
+                const receiverNotificationRef = db.collection("users").doc(destUid).collection("notifications").doc("p2p_received_" + transferReference);
                 operationalBatch.set(receiverNotificationRef, {
                     title: "Balance Received",
                     message: `You received PKR ${amountField.toLocaleString("en-US", { maximumFractionDigits: 2 })} from @${senderUsername}. Reference: ${transferReference}.`,
@@ -5397,7 +5397,20 @@ let cachedBonusHistoryLogs = [];
                         const channel = String(data.gatewayChannel || "");
                         if (kind === "deposit") {
                             if (change.type === "added") {
-                                if (status === "pending") {
+                                if (data.transactionType === "p2p_transfer_in" && data.toUid === uid) {
+                                    const transferReference = String(data.transferReference || data.transactionId || change.doc.id);
+                                    const senderUsername = String(data.fromUsername || "another Vestify user");
+                                    db.collection("users").doc(uid).collection("notifications")
+                                        .doc("p2p_received_" + transferReference).set({
+                                            title: "Balance Received",
+                                            message: "You received " + amount + " from @" + senderUsername + ". Reference: " + transferReference + ".",
+                                            category: "transfer", transactionType: "p2p_transfer_in",
+                                            amount: Number(data.amount || 0), fromUid: data.fromUid || "",
+                                            toUid: uid, fromUsername: senderUsername,
+                                            toUsername: data.toUsername || "", transferReference,
+                                            read: false, createdAt: data.timestamp || firebase.firestore.FieldValue.serverTimestamp()
+                                        }, { merge: true }).catch(error => console.warn("Incoming transfer notification could not be saved:", error));
+                                } else if (status === "pending") {
                                     pushInAppNotification("Deposit Request Received", "Your deposit request for " + amount + " has been submitted and is awaiting review.", "deposit");
                                 } else if (status === "approved" && /tier\s*[12]\s*commission/i.test(channel)) {
                                     pushInAppNotification("Referral Commission Credited", "Your referral commission of " + amount + " has been credited to your withdrawable balance.", "referral");
