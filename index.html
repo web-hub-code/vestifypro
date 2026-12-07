@@ -5173,16 +5173,44 @@ let cachedBonusHistoryLogs = [];
                     balance: firebase.firestore.FieldValue.increment(amountField)
                 });
                 
+                const senderUsername = String(userCustomUsernameToken || "A Vestify user").trim();
+                const receiverUsername = String(targetDocNode.data().username || targetUserField).trim();
+                const transferReference = "TRF-" + Date.now() + "-" + Math.floor(Math.random() * 10000);
+                const transferTimestamp = firebase.firestore.FieldValue.serverTimestamp();
+
                 const sendLogRef = db.collection("deposits").doc();
                 operationalBatch.set(sendLogRef, {
-                    userId: currentUserId, amount: amountField, transactionId: "TRF-OUT-" + Math.floor(Math.random()*100000),
-                    gatewayChannel: `Transfer Sent to ${targetUserField}`, status: "approved", timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                    userId: currentUserId, amount: amountField, transactionId: transferReference + "-OUT",
+                    transactionType: "p2p_transfer_out", transferReference, fromUid: currentUserId, toUid: destUid,
+                    fromUsername: senderUsername, toUsername: receiverUsername,
+                    gatewayChannel: `Transfer Sent to ${receiverUsername}`, status: "approved", timestamp: transferTimestamp
                 });
 
                 const recvLogRef = db.collection("deposits").doc();
                 operationalBatch.set(recvLogRef, {
-                    userId: destUid, amount: amountField, transactionId: "TRF-IN-" + Math.floor(Math.random()*100000),
-                    gatewayChannel: `Transfer Received from ${userCustomUsernameToken}`, status: "approved", timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                    userId: destUid, amount: amountField, transactionId: transferReference + "-IN",
+                    transactionType: "p2p_transfer_in", transferReference, fromUid: currentUserId, toUid: destUid,
+                    fromUsername: senderUsername, toUsername: receiverUsername,
+                    gatewayChannel: `Transfer Received from ${senderUsername}`, status: "approved", timestamp: transferTimestamp
+                });
+
+                // Save both inbox alerts in the same atomic batch as the wallet movement.
+                const senderNotificationRef = db.collection("users").doc(currentUserId).collection("notifications").doc();
+                operationalBatch.set(senderNotificationRef, {
+                    title: "Balance Transfer Sent",
+                    message: `You sent PKR ${amountField.toLocaleString("en-US", { maximumFractionDigits: 2 })} to @${receiverUsername}. Reference: ${transferReference}.`,
+                    category: "transfer", transactionType: "p2p_transfer_out", amount: amountField,
+                    fromUid: currentUserId, toUid: destUid, fromUsername: senderUsername, toUsername: receiverUsername,
+                    transferReference, read: false, createdAt: transferTimestamp
+                });
+
+                const receiverNotificationRef = db.collection("users").doc(destUid).collection("notifications").doc();
+                operationalBatch.set(receiverNotificationRef, {
+                    title: "Balance Received",
+                    message: `You received PKR ${amountField.toLocaleString("en-US", { maximumFractionDigits: 2 })} from @${senderUsername}. Reference: ${transferReference}.`,
+                    category: "transfer", transactionType: "p2p_transfer_in", amount: amountField,
+                    fromUid: currentUserId, toUid: destUid, fromUsername: senderUsername, toUsername: receiverUsername,
+                    transferReference, read: false, createdAt: transferTimestamp
                 });
 
                 return operationalBatch.commit();
