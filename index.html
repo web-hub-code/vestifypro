@@ -2312,15 +2312,6 @@
             <button class="buy-plan-btn" onclick="openDepositModal()" style="padding:9px 15px; font-size:12px; color:#ffffff; background:#197eaa; border:1px solid #53b8df; border-radius:11px; font-weight:800;">+ Add Funds</button>
         </div>
 
-        <section class="vp-casino-floor-intro" aria-label="Casino game lobby" style="background:linear-gradient(125deg,#142b3c,#102131 65%,#15364a);border:1px solid #42677e;border-radius:17px;color:#f5f9fc;padding:14px;margin:10px 0 12px;box-shadow:0 8px 22px rgba(0,0,0,.22);">
-            <div class="vp-casino-floor-mark" style="background:#23617c;color:#ffffff;"><i class="fa-solid fa-clover"></i></div>
-            <div class="vp-casino-floor-copy" style="min-width:0;">
-                <span style="display:block;color:#9de4ff;font-size:10px;font-weight:900;letter-spacing:1px;">VESTIFY PRO · GAME LOBBY</span>
-                <h2 style="color:#ffffff;font-size:21px;font-weight:900;line-height:1.2;margin:5px 0;">Choose your game</h2>
-                <p style="color:#d2e0e9;font-size:12px;line-height:1.45;margin:0;">Select a game below to view its table and place your bet.</p>
-            </div>
-            <div class="vp-casino-floor-count" style="background:#243d4d;color:#e8f7ff;border:1px solid #58788c;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:900;white-space:nowrap;"><i class="fa-solid fa-layer-group"></i> 5 GAMES</div>
-        </section>
 
         <div class="games-hub-tabs">
             <button class="game-hub-tab-btn active" id="hubTabDT" onclick="switchCasinoHubGame('dt')">
@@ -14886,6 +14877,30 @@ window.selectStandardGameChip = function(inputId, amount, button) {
 };
 </script>
 
+
+<style id="vp-unified-dt-chip-dimensions-v1">
+/* Match every game's bet chips to Dragon Tiger's dimensions. */
+#pageGamesHub .game-module-pane .poker-chips-row .poker-chip{
+  box-sizing:border-box!important;
+  width:clamp(40px,10vw,54px)!important;
+  height:clamp(40px,10vw,54px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:54px!important;
+  aspect-ratio:1/1!important;
+  padding:4px!important;
+  border-radius:50%!important;
+  font-size:11px!important;
+  line-height:1!important;
+}
+@media(max-width:600px){
+  #pageGamesHub .game-module-pane .poker-chips-row .poker-chip{
+    width:34px!important;height:34px!important;min-width:34px!important;
+    min-height:34px!important;max-width:34px!important;padding:3px!important;
+    font-size:10px!important;
+  }
+}
+</style>
 </body>
 
 </html>
