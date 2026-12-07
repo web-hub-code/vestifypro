@@ -15008,6 +15008,114 @@ window.selectStandardGameChip = function(inputId, amount, button) {
 })();
 </script>
 
+
+<style id="vpGamesHubCompactTopAndBottomWalletV2">
+  /* Keep the game picker close to the top and use calm, standard icon sizing. */
+  #pageGamesHub .games-hub-tabs{
+    margin:2px 0 5px!important;padding:3px 2px 6px!important;gap:6px!important;
+  }
+  #pageGamesHub .game-hub-tab-btn{
+    min-height:54px!important;padding:6px 4px!important;gap:4px!important;
+    border-radius:11px!important;flex:1 1 0!important;
+  }
+  #pageGamesHub .game-hub-tab-btn i{font-size:16px!important;line-height:1!important}
+  #pageGamesHub .game-hub-tab-btn span{font-size:10px!important;line-height:1.15!important}
+  #pageGamesHub .game-module-pane{
+    margin:2px 0 12px!important;padding:12px!important;gap:9px!important;border-radius:18px!important;
+  }
+  #pageGamesHub #vpGamesHubWalletCard.vp-game-wallet-compact{
+    width:100%!important;box-sizing:border-box!important;margin:5px 0 2px!important;
+    padding:6px 9px!important;min-height:42px!important;border-radius:11px!important;
+  }
+  #pageGamesHub #vpGamesHubWalletCard.vp-game-wallet-compact span{font-size:9px!important}
+  #pageGamesHub #vpGamesHubWalletCard.vp-game-wallet-compact h4{font-size:14px!important;margin:2px 0 0!important}
+  #pageGamesHub #vpGamesHubWalletCard.vp-game-wallet-compact button{
+    min-height:31px!important;padding:5px 9px!important;font-size:10px!important;border-radius:8px!important;
+  }
+  @media(max-width:600px){
+    #pageGamesHub .games-hub-tabs{margin:0 0 4px!important;padding:2px 1px 5px!important;gap:5px!important}
+    #pageGamesHub .game-hub-tab-btn{min-height:50px!important;padding:5px 3px!important}
+    #pageGamesHub .game-hub-tab-btn i{font-size:15px!important}
+    #pageGamesHub .game-hub-tab-btn span{font-size:9px!important}
+    #pageGamesHub .game-module-pane{margin-top:1px!important;padding:10px!important;gap:8px!important}
+  }
+</style>
+<script id="vpGamesHubCompactTopAndBottomWalletV2Script">
+(function(){
+  if(window.__vpGamesHubCompactTopAndBottomWalletV2) return;
+  window.__vpGamesHubCompactTopAndBottomWalletV2=true;
+
+  function removeAllRedundantBackButtons(){
+    var hub=document.getElementById("pageGamesHub");
+    var aviator=document.getElementById("pageAviator");
+    [hub,aviator].forEach(function(root){
+      if(!root) return;
+      root.querySelectorAll(".vp-game-top-back-bar,[data-vp-back-bar],.vp-game-back-home-btn,.vp-clean-back-chip").forEach(function(el){el.remove();});
+    });
+    ["gamePaneMC","gamePaneHT"].forEach(function(id){
+      var pane=document.getElementById(id);
+      if(!pane) return;
+      pane.querySelectorAll("button,a").forEach(function(el){
+        var label=(el.textContent||"").trim().toLowerCase();
+        if(label==="back" || label.includes("back to home") || label==="home"){
+          if(el.classList.contains("vp-game-back-home-btn") || el.classList.contains("vp-clean-back-chip") ||
+             (el.getAttribute("onclick")||"").toLowerCase().includes("pagehome")) el.remove();
+        }
+      });
+    });
+  }
+
+  function findChipTray(pane){
+    if(!pane) return null;
+    var standard=pane.querySelector(".vp-standard-chip-tray");
+    if(standard) return standard;
+    var chips=pane.querySelector(".poker-chips-row");
+    if(!chips) return null;
+    return chips.closest('div[style*="border-radius:18px"]') || chips.parentElement;
+  }
+
+  function moveWalletBelowActiveGameChips(){
+    var hub=document.getElementById("pageGamesHub");
+    var wallet=document.getElementById("vpGamesHubWalletCard");
+    if(!hub || !wallet) return;
+    var pane=hub.querySelector(".game-module-pane.active");
+    if(!pane) return;
+    var tray=findChipTray(pane);
+    if(!tray || !tray.parentElement) return;
+    wallet.classList.add("vp-game-wallet-compact");
+    if(tray.nextElementSibling!==wallet) tray.insertAdjacentElement("afterend",wallet);
+  }
+
+  function sync(){
+    removeAllRedundantBackButtons();
+    moveWalletBelowActiveGameChips();
+  }
+
+  var switchFn=window.switchCasinoHubGame;
+  if(typeof switchFn==="function" && !switchFn.__vpBottomWalletWrapped){
+    var wrapped=function(){
+      var out=switchFn.apply(this,arguments);
+      window.requestAnimationFrame(sync);
+      window.setTimeout(sync,80);
+      return out;
+    };
+    wrapped.__vpBottomWalletWrapped=true;
+    window.switchCasinoHubGame=wrapped;
+  }
+
+  document.addEventListener("click",function(e){
+    if(e.target.closest("#pageGamesHub .game-hub-tab-btn")) window.setTimeout(sync,50);
+  });
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",sync);
+  else sync();
+
+  var root=document.getElementById("pageGamesHub")||document.body;
+  var observer=new MutationObserver(function(){sync();});
+  observer.observe(root,{childList:true,subtree:true});
+  window.addEventListener("load",sync);
+})();
+</script>
+
 </body>
 
 </html>
