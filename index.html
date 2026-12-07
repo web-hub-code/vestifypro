@@ -4976,7 +4976,7 @@ let cachedBonusHistoryLogs = [];
         window.calculateWithdrawTaxPreview = function() {
             const amt = parseFloat(document.getElementById("withdrawAmount").value) || 0;
             const isWeekend = isWeekendFreeWithdrawal();
-            const taxPct = isWeekend ? 0 : (systemSettings.weekdayTaxPercent || 10);
+            const taxPct = isWeekend ? 0 : (Number.isFinite(Number(systemSettings.weekdayTaxPercent)) ? Number(systemSettings.weekdayTaxPercent) : 10);
             const taxAmt = (amt * taxPct) / 100;
             const netAmt = Math.max(0, amt - taxAmt);
 
@@ -5005,7 +5005,7 @@ let cachedBonusHistoryLogs = [];
             if (amt > userWithdrawableBalance) { triggerToastDisplay("Insufficient Withdrawable Cash!"); return; }
 
             const isWeekend = isWeekendFreeWithdrawal();
-            const taxPct = isWeekend ? 0 : (systemSettings.weekdayTaxPercent || 10);
+            const taxPct = isWeekend ? 0 : (Number.isFinite(Number(systemSettings.weekdayTaxPercent)) ? Number(systemSettings.weekdayTaxPercent) : 10);
             const taxAmt = (amt * taxPct) / 100;
             const netPayout = amt - taxAmt;
             const fullMethodLabel = method === "Bank Transfer" ? `Bank (${bankName})` : method;
