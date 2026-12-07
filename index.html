@@ -13648,6 +13648,95 @@ html[data-theme] :is(.vestify-header,.bottom-nav){font-size:13px}
 }
 </style>
 
+
+<style id="vp-unified-charcoal-neon-theme-v4">
+/* One coherent charcoal + restrained red/blue/green palette. No white card islands. */
+html[data-theme="light"],html[data-theme="dark"]{
+ color-scheme:dark!important;
+ --vp-bg:#090d14;--vp-bg-elevated:#101722;--vp-surface:#141d29;--vp-surface-2:#1b2735;
+ --vp-text:#e8edf4;--vp-muted:#a5b2c2;--vp-faint:#8292a5;
+ --vp-red:#df5368;--vp-red-deep:#b93d53;--vp-blue:#3999e8;--vp-blue-deep:#2477bd;
+ --vp-green:#35ad7c;--vp-line:rgba(135,163,192,.18);
+ --bg-main:#090d14;--bg-header:rgba(15,22,32,.96);--bg-card:#141d29;--bg-card-solid:#141d29;
+ --bg-sub:#1b2735;--border-color:var(--vp-line);--text-main:#e8edf4;--text-muted:#a5b2c2;
+ --input-bg:#101925;--sky-primary:#3999e8;--sky-light:#55b6fa;--sky-dark:#2477bd;
+ --sky-glow:rgba(57,153,232,.16);
+}
+html[data-theme="light"],html[data-theme="dark"],
+html[data-theme="light"] body,html[data-theme="dark"] body,
+html[data-theme="light"] #app,html[data-theme="dark"] #app,
+html[data-theme="light"] main,html[data-theme="dark"] main{
+ background-color:#090d14!important;color:#e8edf4!important;
+}
+html[data-theme="light"] body,html[data-theme="dark"] body{
+ background-image:radial-gradient(ellipse at 8% 0%,rgba(57,153,232,.10),transparent 34%),
+ radial-gradient(ellipse at 92% 8%,rgba(223,83,104,.085),transparent 30%),
+ radial-gradient(ellipse at 55% 100%,rgba(53,173,124,.055),transparent 36%)!important;
+}
+html[data-theme] :is(header,.vestify-header,.app-header,.top-header,.main-header,.header-bar,.bottom-nav){
+ background:rgba(15,22,32,.97)!important;color:#e8edf4!important;
+ border-color:var(--vp-line)!important;box-shadow:0 8px 24px rgba(0,0,0,.22)!important;
+}
+html[data-theme] .app-view-page,
+html[data-theme] .app-view-page :is(h1,h2,h3,h4,h5,h6,strong,b,.section-title,.card-title,.page-title,.stat-value,.balance-amount){
+ color:#e8edf4!important;
+}
+html[data-theme] .app-view-page :is(p,li,label,small,span,.subtitle,.muted,.text-muted,.description,.helper-text,.form-label,.field-label,.stat-label){
+ color:#a5b2c2;
+}
+/* Catch common cards, panels and boxes across all app sections. */
+html[data-theme] .app-view-page :where(div,section,article,aside)[class*="card"],
+html[data-theme] .app-view-page :where(div,section,article,aside)[class*="panel"],
+html[data-theme] .app-view-page :where(div,section,article,aside)[class*="box"],
+html[data-theme] .app-view-page :is(.info-card,.history-card,.stats-dashboard,.vp-pro-box,.wallet-card,.settings-card,
+.support-card,.profile-card,.faq-item,.referral-card,.stat-card,.balance-card,.node-card,.deposit-card,.withdraw-card,
+.transaction-card,.ticket-card,.modal-content,.modal-box,.plan-card,.wallet-sub-box,.task-card,.user-info-card,
+.quick-action-card,.feature-card,.empty-state,.table-wrap,.table-container,.spin-box-card,.games-hub-tabs,
+.aviator-topbar,.aviator-bet-card){
+ background:linear-gradient(145deg,#182331,#111a26)!important;
+ color:#e8edf4!important;border:1px solid rgba(135,163,192,.19)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.20)!important;
+}
+html[data-theme] .app-view-page :is(input,select,textarea,.modal-input),
+html[data-theme] #authScreen :is(input,select,textarea){
+ background:#0e1722!important;color:#e8edf4!important;
+ border:1px solid rgba(135,163,192,.26)!important;
+}
+html[data-theme] :is(input,textarea)::placeholder{color:#8292a5!important;opacity:1!important}
+html[data-theme] .app-view-page :is(input,select,textarea):focus{
+ border-color:#3999e8!important;outline:3px solid rgba(57,153,232,.14)!important;
+}
+html[data-theme] .app-view-page a{color:#65baff!important}
+html[data-theme] .app-view-page :is(button,.btn,.primary-btn,.btn-primary,.buy-plan-btn,.action-btn,
+.vp-auth-submit,.vp-auth-primary,.auth-submit-btn,.plan-tab-trigger.active-tab,
+.game-hub-tab-btn.active,.aviator-subtab-btn.active,#aviatorActionBtn){
+ color:#fff!important;border-color:transparent!important;
+ background:linear-gradient(110deg,#2477bd 0%,#328fd1 48%,#bd465d 100%)!important;
+ box-shadow:0 5px 16px rgba(36,119,189,.16)!important;
+}
+html[data-theme] .app-view-page :is(.btn-deposit,.text-success,.success-text,.status-success){color:#52c995!important}
+html[data-theme] .app-view-page :is(.btn-withdraw,.text-info,.status-info){color:#65baff!important}
+html[data-theme] .app-view-page :is(.btn-danger,.text-danger,.status-danger){color:#f07887!important}
+html[data-theme] .bottom-nav .nav-item{color:#a5b2c2!important}
+html[data-theme] .bottom-nav .nav-item.active{background:rgba(57,153,232,.14)!important;color:#65baff!important;border-radius:12px!important}
+html[data-theme] #authScreen,
+html[data-theme] #authScreen :is(.vp-auth-card,.vp-auth-ticker,.auth-container){
+ background:linear-gradient(145deg,#141e2b,#0e1621)!important;color:#e8edf4!important;
+ border-color:var(--vp-line)!important;
+}
+html[data-theme] #authScreen :is(h1,h2,h3,h4,label,p){color:#e8edf4!important}
+html[data-theme] #pageGamesHub .games-hub-tabs{background:#111b27!important;border-color:var(--vp-line)!important}
+html[data-theme] #pageGamesHub .game-hub-tab-btn{background:#1a2634!important;color:#a5b2c2!important}
+html[data-theme] #pageGamesHub .game-hub-tab-btn.active{color:#fff!important}
+html[data-theme] #pageAviator :is(.aviator-topbar,.aviator-bet-card){background:#141e2b!important;color:#e8edf4!important}
+html[data-theme] #pageAviator .aviator-bet-card :is(label,span,b,strong){color:#c0ccda!important}
+html[data-theme] :where(button,a,input,select,textarea,[role="button"]):focus-visible{
+ outline:3px solid rgba(57,153,232,.72)!important;outline-offset:2px;
+}
+html[data-theme] .app-view-page{max-width:1280px;margin-inline:auto;padding-inline:clamp(14px,2.4vw,28px)}
+@media(max-width:700px){html[data-theme] .app-view-page{padding-inline:12px}}
+</style>
+
 </body>
 
 </html>
