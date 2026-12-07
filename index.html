@@ -963,6 +963,54 @@
   }
 </style>
 
+
+<style id="vp-casino-motion-layer-v1">
+/* Presentation-only casino motion. Existing game outcomes, bets and wallet logic are untouched. */
+#gamePaneDT .playing-card-slot.revealed,
+#gamePaneAB .playing-card-slot.revealed,
+#gamePaneAB .mini-deal-card {
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  animation:vpCasinoCardDeal .62s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes vpCasinoCardDeal {
+  0% { opacity:0; transform:translateY(-24px) rotateY(88deg) scale(.88); }
+  65% { opacity:1; transform:translateY(3px) rotateY(-8deg) scale(1.035); }
+  100% { opacity:1; transform:translateY(0) rotateY(0) scale(1); }
+}
+#gamePaneDT .table-bet-zone.vp-bet-placed,
+#gamePaneAB .table-bet-zone.vp-bet-placed,
+#gamePaneHT .table-bet-zone.vp-bet-placed {
+  border-color:rgba(250,204,21,.95)!important;
+  box-shadow:0 0 0 2px rgba(250,204,21,.18),0 0 22px rgba(250,204,21,.28)!important;
+  animation:vpBetPulse 1.25s ease-in-out infinite;
+}
+@keyframes vpBetPulse { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+#gamePaneDT .table-bet-zone.winner-glow,
+#gamePaneAB .table-bet-zone.winner-glow {
+  animation:vpWinnerBurst .9s ease-in-out 2;
+}
+@keyframes vpWinnerBurst { 0%,100%{filter:brightness(1)} 50%{filter:brightness(1.85);transform:scale(1.035)} }
+#gamePaneMines .mine-tile { transition:transform .22s ease,filter .22s ease,box-shadow .22s ease; transform-style:preserve-3d; }
+#gamePaneMines .mine-tile.safe-revealed { animation:vpGemReveal .48s cubic-bezier(.2,.8,.2,1) both; }
+#gamePaneMines .mine-tile.bomb-revealed { animation:vpMineReveal .48s ease-out both; }
+@keyframes vpGemReveal { 0%{transform:rotateY(90deg) scale(.72);filter:brightness(1)} 65%{transform:rotateY(-12deg) scale(1.12);filter:brightness(1.8)} 100%{transform:rotateY(0) scale(1);filter:brightness(1.15)} }
+@keyframes vpMineReveal { 0%{transform:scale(.65) rotate(-12deg);filter:brightness(1)} 55%{transform:scale(1.18) rotate(5deg);filter:brightness(2)} 100%{transform:scale(1) rotate(0);filter:brightness(1.2)} }
+#gamePaneHT #htCoinVisual { transform-style:preserve-3d; backface-visibility:hidden; transition:transform .9s cubic-bezier(.2,.75,.25,1),filter .35s ease; }
+#gamePaneHT #htCoinVisual.vp-coin-flipping { animation:vpCoinFlip .95s cubic-bezier(.2,.7,.2,1); }
+@keyframes vpCoinFlip { 0%{transform:rotateY(0) translateY(0)} 35%{transform:rotateY(540deg) translateY(-24px) scale(1.08)} 70%{transform:rotateY(1080deg) translateY(-8px) scale(1.04)} 100%{transform:rotateY(1440deg) translateY(0) scale(1)} }
+#gamePaneMC .mc-reel-slot.vp-mc-reel-spin,
+#gamePaneMC .mc-reel-slot.mc-spinning { will-change:transform,filter; filter:drop-shadow(0 0 10px rgba(56,189,248,.45)); }
+@media(prefers-reduced-motion:reduce) {
+  #gamePaneDT .playing-card-slot.revealed,#gamePaneAB .playing-card-slot.revealed,#gamePaneAB .mini-deal-card,
+  #gamePaneDT .table-bet-zone.vp-bet-placed,#gamePaneAB .table-bet-zone.vp-bet-placed,#gamePaneHT .table-bet-zone.vp-bet-placed,
+  #gamePaneDT .table-bet-zone.winner-glow,#gamePaneAB .table-bet-zone.winner-glow,
+  #gamePaneMines .mine-tile.safe-revealed,#gamePaneMines .mine-tile.bomb-revealed,#gamePaneHT #htCoinVisual.vp-coin-flipping {
+    animation:none!important; transition:none!important;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -11989,6 +12037,44 @@ html[data-theme="light"] .bottom-nav .nav-item.active{color:#087e78!important;ba
  }
  const mc=document.getElementById("mcReelDisplay");
  if(mc) new MutationObserver(()=>replay(mc,"vp-round-result")).observe(mc,{childList:true,characterData:true,subtree:true});
+})();
+</script>
+
+
+<script id="vp-casino-motion-layer-script-v1">
+(function(){
+  if (window.__vpCasinoMotionLayerV1) return;
+  window.__vpCasinoMotionLayerV1 = true;
+  function watchBetLabel(labelId, zoneId) {
+    var label=document.getElementById(labelId), zone=document.getElementById(zoneId);
+    if(!label||!zone) return;
+    function sync(){
+      var value=(label.textContent||"").replace(/[,\s]/g,"");
+      zone.classList.toggle("vp-bet-placed", !!value && !/^Rs\.?0(?:\.00)?$/i.test(value));
+    }
+    sync();
+    new MutationObserver(sync).observe(label,{childList:true,subtree:true,characterData:true});
+  }
+  [
+    ["dtBetLblDragon","dtZoneDragon"],["dtBetLblTiger","dtZoneTiger"],["dtBetLblTie","dtZoneTie"],
+    ["abBetLblAndar","abZoneAndar"],["abBetLblBahar","abZoneBahar"],
+    ["htBetLblHead","htZoneHead"],["htBetLblTail","htZoneTail"],["htBetLblEdge","htZoneEdge"]
+  ].forEach(function(pair){watchBetLabel(pair[0],pair[1]);});
+  function watchCoin(){
+    var coin=document.getElementById("htCoinVisual");
+    if(!coin) return;
+    var observer=new MutationObserver(function(records){
+      if(records.some(function(r){return r.attributeName==="style" || r.attributeName==="class";})){
+        coin.classList.remove("vp-coin-flipping");
+        void coin.offsetWidth;
+        coin.classList.add("vp-coin-flipping");
+        window.setTimeout(function(){coin.classList.remove("vp-coin-flipping");},1050);
+      }
+    });
+    observer.observe(coin,{attributes:true,attributeFilter:["style","class"]});
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",watchCoin,{once:true});
+  else watchCoin();
 })();
 </script>
 
