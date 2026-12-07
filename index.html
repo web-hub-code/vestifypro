@@ -1182,16 +1182,16 @@
                     <button id="authPassEye" class="vp-auth-eye" type="button" aria-label="Show password" onclick="const p=document.getElementById('authPassword'); p.type=p.type==='password'?'text':'password'; const icon=this.querySelector('i'); if(icon){icon.classList.toggle('fa-eye-slash');icon.classList.toggle('fa-eye');}"><i class="fa-solid fa-eye"></i></button>
                 </div>
 
-                <label class="vp-auth-field-label" for="authReferralInput">Referral code <span>(optional)</span></label>
-                <div class="vp-auth-input-wrap">
+                <label id="vpAuthReferralLabel" class="vp-auth-field-label" for="authReferralInput" style="display:none;">Referral code <span>(optional)</span></label>
+                <div id="vpAuthReferralWrap" class="vp-auth-input-wrap" style="display:none;">
                     <i class="fa-solid fa-ticket"></i>
                     <input type="text" id="authReferralInput" class="modal-input" placeholder="Enter referral code">
                 </div>
             </div>
 
             <div class="vp-auth-options">
-                <label><input type="checkbox" id="authRememberDevice" checked> <span>Remember me</span></label>
-                <a href="javascript:void(0)" onclick="openForgotPasswordModal()">Forgot password?</a>
+                <label id="vpAuthRememberOption"><input type="checkbox" id="authRememberDevice" checked> <span>Remember me</span></label>
+                <a id="vpAuthForgotLink" href="javascript:void(0)" onclick="openForgotPasswordModal()">Forgot password?</a>
             </div>
 
             <button class="buy-plan-btn vp-auth-submit" type="button" onclick="handleAuthAction()">Continue <i class="fa-solid fa-arrow-right"></i></button>
@@ -4375,12 +4375,42 @@ let cachedBonusHistoryLogs = [];
 
 
         window.switchAuthTab = function(mode) {
-            currentAuthTabMode = mode;
-            document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
-            document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
-            document.getElementById('authUsername').style.display = mode === 'register' ? 'block' : 'none';
+            const isRegister = mode === 'register';
+            currentAuthTabMode = isRegister ? 'register' : 'login';
+
+            document.getElementById('tabLogin').classList.toggle('active', !isRegister);
+            document.getElementById('tabRegister').classList.toggle('active', isRegister);
+
+            const username = document.getElementById('authUsername');
             const usernameLabel = document.getElementById('vpAuthUsernameLabel');
-            if (usernameLabel) usernameLabel.style.display = mode === 'register' ? 'block' : 'none';
+            if (username) username.style.display = isRegister ? 'block' : 'none';
+            if (usernameLabel) usernameLabel.style.display = isRegister ? 'block' : 'none';
+
+            const heading = document.querySelector('.vp-auth-card-copy h2');
+            const description = document.querySelector('.vp-auth-card-copy p');
+            const password = document.getElementById('authPassword');
+            const submit = document.querySelector('.vp-auth-submit');
+            const referralLabel = document.getElementById('vpAuthReferralLabel');
+            const referralWrap = document.getElementById('vpAuthReferralWrap');
+            const rememberOption = document.getElementById('vpAuthRememberOption');
+            const forgotLink = document.getElementById('vpAuthForgotLink');
+
+            if (heading) heading.textContent = isRegister ? 'Create your account' : 'Welcome back';
+            if (description) description.textContent = isRegister
+                ? 'Add your details to get started with Vestify Pro.'
+                : 'Enter your details to access your account.';
+            if (password) {
+                password.autocomplete = isRegister ? 'new-password' : 'current-password';
+                password.placeholder = isRegister ? 'Create a password' : 'Enter your password';
+            }
+            if (submit) submit.innerHTML = isRegister
+                ? 'Create Account <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>'
+                : 'Continue <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+
+            if (referralLabel) referralLabel.style.display = isRegister ? '' : 'none';
+            if (referralWrap) referralWrap.style.display = isRegister ? '' : 'none';
+            if (rememberOption) rememberOption.style.display = isRegister ? 'none' : '';
+            if (forgotLink) forgotLink.style.display = isRegister ? 'none' : '';
         };
 
         window.handleAuthAction = function() {
@@ -13166,6 +13196,106 @@ body,button,input,select,textarea{font-family:inherit}
       transition-duration: 0.01ms !important;
     }
   }
+</style>
+
+
+<style id="vp-auth-light-theme-and-mode-fix">
+/* Keep the sign-in/sign-up screen aligned with the selected light palette. */
+html[data-theme="light"] #authScreen.vp-auth-modern{
+  background:linear-gradient(145deg,#fafdff 0%,#eaf8ff 55%,#dff4ff 100%)!important;
+  color:#153b54!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern:after{
+  background:linear-gradient(120deg,rgba(250,253,255,.76),rgba(229,247,255,.42) 58%,rgba(240,250,255,.82))!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-ticker,
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-card{
+  background:rgba(255,255,255,.96)!important;
+  color:#153b54!important;
+  border:1px solid rgba(22,157,211,.24)!important;
+  box-shadow:0 18px 48px rgba(26,116,157,.12)!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-brand,
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-intro h1,
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-card-heading h2{
+  color:#153b54!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-intro h1 em,
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-eyebrow,
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-feature-icon,
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-card-mark{
+  color:#078fc9!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-lead,
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-card-heading p,
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-terms,
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-footer{
+  color:#587b91!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-feature,
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-note{
+  background:rgba(255,255,255,.78)!important;
+  border:1px solid rgba(22,157,211,.2)!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-feature b,
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-note b{
+  color:#153b54!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-feature small,
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-note small{
+  color:#587b91!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-tabs{
+  background:#eaf8ff!important;
+  border:1px solid rgba(22,157,211,.2)!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .auth-tab-btn{
+  color:#52758a!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .auth-tab-btn.active{
+  background:linear-gradient(135deg,#25c4ff,#078fc9)!important;
+  color:#fff!important;
+  box-shadow:0 5px 15px rgba(22,157,211,.2)!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-field-label,
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-options,
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-options span{
+  color:#345c73!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-input-wrap{
+  background:#fff!important;
+  border:1px solid rgba(22,157,211,.3)!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-input-wrap>i{
+  color:#078fc9!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-input-wrap input{
+  background:transparent!important;
+  color:#153b54!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-input-wrap input::placeholder{
+  color:#819bad!important;
+  opacity:1!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-options a{
+  color:#087fb8!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-submit{
+  background:linear-gradient(135deg,#25c4ff,#078fc9)!important;
+  color:#fff!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-google{
+  background:#fff!important;
+  color:#345c73!important;
+  border:1px solid rgba(22,157,211,.25)!important;
+}
+html[data-theme="light"] #authScreen.vp-auth-modern .vp-auth-bg-slide{
+  filter:saturate(.82) brightness(.96)!important;
+}
+@media(max-width:700px){
+  #authScreen.vp-auth-modern .vp-auth-layout{width:100%;padding:26px 14px 22px!important}
+  #authScreen.vp-auth-modern .vp-auth-card{width:100%;max-width:520px}
+}
 </style>
 
 </body>
