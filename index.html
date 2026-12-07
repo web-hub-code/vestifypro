@@ -14745,6 +14745,52 @@ html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-google{backgrou
   color:#1c2630!important;
 }
 </style>
+<style id="vp-games-light-theme-only-palette-v45">
+/*
+ * Light-theme-only correction. v44 supplied dark game tokens to both themes,
+ * causing dark cards to remain inside the white site theme. Restore white
+ * control/card surfaces and dark readable text only when theme is not dark.
+ * Casino felt/stages keep their game-specific dark artwork and accent colours.
+ */
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane{
+  --bg-card:#ffffff!important;
+  --bg-card-solid:#ffffff!important;
+  --bg-sub:#f0f7fb!important;
+  --border-color:#c5dce9!important;
+  --text-main:#173247!important;
+  --text-muted:#496579!important;
+  --input-bg:#ffffff!important;
+  --sky-primary:#247eae!important;
+  --sky-light:#e6f4fc!important;
+  --sky-dark:#176b99!important;
+  color:#173247!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane :is(input,select,textarea){
+  background:#ffffff!important;
+  color:#173247!important;
+  -webkit-text-fill-color:#173247!important;
+  border:1px solid #b9d7e8!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane :is(input,select,textarea)::placeholder{
+  color:#607b8e!important;
+  -webkit-text-fill-color:#607b8e!important;
+  opacity:1!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane :is(.vp-standard-chip-tray,.vp-av-parity-bar,#vpDtExtras,#vpAbExtras,.vp-pro-hist){
+  background:#ffffff!important;
+  color:#173247!important;
+  border-color:#c5dce9!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane :is(.vp-standard-chip-tray,.vp-av-parity-bar,#vpDtExtras,#vpAbExtras,.vp-pro-hist) :is(label,span,p,small,b,strong,div){
+  color:#29485e;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane :is(.casino-table-felt,.dt-table-felt,.mc-jili-stage,.vp-3d-creature-arena){
+  color:#f4f7fa;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane .casino-table-felt :is(h1,h2,h3,h4,h5,h6,p,small,label){
+  color:#f4f7fa;
+}
+</style>
 </body>
 
 </html>
