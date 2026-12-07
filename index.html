@@ -14568,6 +14568,105 @@ html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-google{backgrou
  #gamePaneAB .vp-av-parity-bar :is(label,span){font-size:11px!important}
 }
 </style>
+
+<style id="vp-individual-game-brand-colours-v40">
+/* Each game gets its own clear casino identity, with Aviator-like contrast discipline. */
+#pageGamesHub #gamePaneDT{
+ --g-accent:#ef4653;--g-accent-soft:#5b2028;--g-glow:rgba(239,70,83,.22);
+ --g-surface:#1b171b;--g-surface2:#251c21;--g-text:#f7f3f4;--g-muted:#d0bfc3;
+ background:linear-gradient(160deg,#170d11,#090c10 72%)!important;
+ border:1px solid #71323b!important;color:var(--g-text)!important;
+}
+#pageGamesHub #gamePaneDT .casino-table-felt{
+ background:radial-gradient(ellipse at 50% 10%,#55212a 0%,#2c1119 52%,#10090d 100%)!important;
+ border:1px solid #9a424b!important;color:#fff!important;
+ box-shadow:inset 0 0 42px rgba(0,0,0,.48),0 10px 26px rgba(0,0,0,.3)!important
+}
+#pageGamesHub #gamePaneDT .dt-table-felt{background:radial-gradient(ellipse at 50% 10%,#67232c,#2b1018 58%,#10080b)!important}
+#pageGamesHub #gamePaneDT .casino-table-felt>div:first-child>span:first-child,
+#pageGamesHub #gamePaneDT .vp-3d-dragon b,#pageGamesHub #gamePaneDT #dtZoneDragon b{color:#ff737d!important}
+#pageGamesHub #gamePaneDT .vp-3d-tiger b,
+#pageGamesHub #gamePaneDT #dtZoneTiger b{color:#f3c96b!important}
+#pageGamesHub #gamePaneDT #dtZoneTie b{color:#63d6b0!important}
+#pageGamesHub #gamePaneDT .vp-3d-creature-arena{
+ background:radial-gradient(ellipse at 18% 55%,rgba(220,53,68,.38),transparent 43%),radial-gradient(ellipse at 82% 55%,rgba(213,164,67,.3),transparent 43%),linear-gradient(145deg,#1b1015,#25171b 52%,#17130e)!important;
+ border:1px solid #86505a!important
+}
+#pageGamesHub #gamePaneDT .table-bet-zone{
+ background:linear-gradient(145deg,#39252b,#1b151a)!important;border:1px solid #80505a!important;color:#fff!important
+}
+#pageGamesHub #gamePaneDT .table-bet-zone.vp-bet-selected,
+#pageGamesHub #gamePaneDT .table-bet-zone.winner-glow{border-color:#f0c96d!important;box-shadow:0 0 0 1px rgba(240,201,109,.35),0 0 18px rgba(240,201,109,.2)!important}
+#pageGamesHub #gamePaneDT #dtTimerBadge{background:#f0c96d!important;color:#23180b!important}
+#pageGamesHub #gamePaneDT .poker-chip.selected{outline-color:#fff!important;box-shadow:0 0 0 3px rgba(255,255,255,.2),0 0 16px var(--g-glow)!important}
+#pageGamesHub #gamePaneDT #dtStatusBanner{background:#27171d!important;border-color:#8c3d49!important;color:#fff!important}
+
+#pageGamesHub #gamePaneAB{
+ --g-accent:#22b981;--g-surface:#10251f;--g-surface2:#17352b;
+ background:linear-gradient(160deg,#081b15,#09100e 75%)!important;
+ border:1px solid #287b5c!important;color:#f0fff8!important
+}
+#pageGamesHub #gamePaneAB .casino-table-felt{
+ background:radial-gradient(ellipse at 50% 8%,#176044 0%,#0d392a 52%,#071a13 100%)!important;
+ border:1px solid #36a879!important;color:#f4fff9!important;
+ box-shadow:inset 0 0 42px rgba(0,0,0,.38),0 10px 26px rgba(0,0,0,.28)!important
+}
+#pageGamesHub #gamePaneAB .casino-table-felt>div:first-child>span:first-child{color:#69e3ae!important}
+#pageGamesHub #gamePaneAB .table-bet-zone{
+ background:linear-gradient(145deg,#1b4938,#10271f)!important;border:1px solid #368a68!important;color:#f4fff9!important
+}
+#pageGamesHub #gamePaneAB .table-bet-zone b{color:#7aebba!important}
+#pageGamesHub #gamePaneAB .table-bet-zone.vp-bet-selected,
+#pageGamesHub #gamePaneAB .table-bet-zone.winner-glow{border-color:#f1cf73!important;box-shadow:0 0 0 1px rgba(241,207,115,.3),0 0 17px rgba(241,207,115,.18)!important}
+#pageGamesHub #gamePaneAB #abTimerBadge{background:#f1cf73!important;color:#1b2418!important}
+#pageGamesHub #gamePaneAB #abStatusBanner{background:#103528!important;border-color:#31956c!important;color:#fff!important}
+
+#pageGamesHub #gamePaneMines{
+ background:linear-gradient(160deg,#0b2026,#091217)!important;border:1px solid #247b83!important;color:#edffff!important
+}
+#pageGamesHub #gamePaneMines .casino-table-felt,
+#pageGamesHub #gamePaneMines .mines-grid-5x5{background:radial-gradient(ellipse at top,#174b50,#0d282e 70%)!important;border-color:#287e83!important}
+#pageGamesHub #gamePaneMines .mine-tile{background:linear-gradient(145deg,#24545a,#142f36)!important;border-color:#438a8c!important;color:#f1ffff!important}
+#pageGamesHub #gamePaneMines .mine-tile.safe-revealed{background:linear-gradient(145deg,#25b77d,#126044)!important}
+#pageGamesHub #gamePaneMines .mine-tile.bomb-revealed{background:linear-gradient(145deg,#ef5960,#762632)!important}
+
+#pageGamesHub #gamePaneMC{
+ background:linear-gradient(160deg,#2a1b08,#100e0a)!important;border:1px solid #a4772b!important;color:#fff8e9!important
+}
+#pageGamesHub #gamePaneMC .casino-table-felt{background:radial-gradient(ellipse at top,#654719,#30200d 68%,#171006)!important;border-color:#bd9142!important;color:#fff8e9!important}
+#pageGamesHub #gamePaneMC .table-bet-zone{background:linear-gradient(145deg,#503a19,#291d0d)!important;border-color:#b78a3e!important;color:#fff8e9!important}
+#pageGamesHub #gamePaneMC .table-bet-zone b{color:#ffd477!important}
+
+#pageGamesHub #gamePaneHT{
+ background:linear-gradient(160deg,#0b1d34,#090f19)!important;border:1px solid #397fc1!important;color:#f1f7ff!important
+}
+#pageGamesHub #gamePaneHT .casino-table-felt{background:radial-gradient(ellipse at top,#1b4d79,#102d4c 62%,#091a2d)!important;border-color:#4b91ca!important;color:#f4f9ff!important}
+#pageGamesHub #gamePaneHT .table-bet-zone{background:linear-gradient(145deg,#1e4a70,#102a45)!important;border-color:#4b8fc2!important;color:#f4f9ff!important}
+#pageGamesHub #gamePaneHT .table-bet-zone b{color:#80d7ff!important}
+
+/* Readability contract for all game-specific panels: never inherit dark text on dark surfaces. */
+#pageGamesHub #gamePaneDT :is(.casino-table-felt,.live-table-bets-box,#vpDtExtras,.vp-pro-box),
+#pageGamesHub #gamePaneAB :is(.casino-table-felt,.live-table-bets-box,#vpAbExtras,.vp-pro-box),
+#pageGamesHub #gamePaneMines,#pageGamesHub #gamePaneMC,#pageGamesHub #gamePaneHT{color:#f4f7fa!important}
+#pageGamesHub #gamePaneDT .casino-table-felt :is(p,span,label,small,strong),
+#pageGamesHub #gamePaneAB .casino-table-felt :is(p,span,label,small,strong),
+#pageGamesHub #gamePaneMines :is(p,span,label,small,strong),
+#pageGamesHub #gamePaneMC :is(p,span,label,small,strong),
+#pageGamesHub #gamePaneHT :is(p,span,label,small,strong){color:inherit}
+#pageGamesHub #gamePaneDT .vp-av-parity-bar,
+#pageGamesHub #gamePaneAB .vp-av-parity-bar{background:#17232b!important;border:1px solid #52636d!important;color:#f5f8fa!important}
+#pageGamesHub #gamePaneDT .vp-av-parity-bar :is(label,span),
+#pageGamesHub #gamePaneAB .vp-av-parity-bar :is(label,span){color:#f1f5f7!important}
+#pageGamesHub #gamePaneDT .vp-av-parity-bar input,
+#pageGamesHub #gamePaneAB .vp-av-parity-bar input{background:#091219!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+@media(max-width:600px){
+ #pageGamesHub #gamePaneDT .casino-table-felt,
+ #pageGamesHub #gamePaneAB .casino-table-felt,
+ #pageGamesHub #gamePaneMines .casino-table-felt,
+ #pageGamesHub #gamePaneMC .casino-table-felt,
+ #pageGamesHub #gamePaneHT .casino-table-felt{padding:9px!important}
+}
+</style>
 </body>
 
 </html>
