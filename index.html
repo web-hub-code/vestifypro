@@ -2065,18 +2065,18 @@
                 <!-- Trend Strip -->
                 <div id="dtTrendStrip" style="display:flex; gap:5px; overflow-x:auto; padding:6px; background:rgba(0,0,0,0.3); border-radius:10px; margin-bottom:12px;"></div>
 
-                <!-- 3D DRAGON VS TIGER SHOWCASE (visual only) -->
-                <div class="vp-3d-creature-arena" aria-label="Animated 3D-style Dragon versus Tiger arena">
+                <!-- PREMIUM CASINO DRAGON VS TIGER TABLE (no cartoon icons) -->
+                <div class="vp-3d-creature-arena" aria-label="Premium Dragon versus Tiger casino table">
                     <div class="vp-3d-creature vp-3d-dragon" id="vp3dDragon">
                         <div class="vp-3d-creature-aura"></div>
-                        <i class="fa-solid fa-dragon" aria-hidden="true"></i>
-                        <b>DRAGON</b><small>FIRE SIDE</small>
+                        <span class="vp-arena-overline">FIRE • CRIMSON</span>
+                        <b>DRAGON</b><small>PLAYER ONE</small>
                     </div>
-                    <div class="vp-3d-versus"><span>VS</span><i class="fa-solid fa-bolt"></i></div>
+                    <div class="vp-3d-versus"><span>VS</span><i class="fa-solid fa-gem"></i></div>
                     <div class="vp-3d-creature vp-3d-tiger" id="vp3dTiger">
                         <div class="vp-3d-creature-aura"></div>
-                        <i class="fa-solid fa-paw" aria-hidden="true"></i>
-                        <b>TIGER</b><small>GOLD SIDE</small>
+                        <span class="vp-arena-overline">GOLD • AMBER</span>
+                        <b>TIGER</b><small>PLAYER TWO</small>
                     </div>
                 </div>
 
@@ -12183,6 +12183,81 @@ html[data-theme="light"] .bottom-nav .nav-item.active{color:#087e78!important;ba
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
 </script>
+
+
+<style id="vp-premium-casino-typography-and-arena-v2">
+/* Premium casino presentation: cinematic table styling, not cartoon artwork. */
+#pageGamesHub .vp-3d-creature-arena{
+ display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:stretch;gap:10px;
+ min-height:154px;margin:10px 0 16px;padding:12px;overflow:hidden;position:relative;
+ border-radius:18px;border:1px solid rgba(207,174,104,.34);
+ background:
+ radial-gradient(ellipse at 18% 48%,rgba(153,35,29,.42),transparent 48%),
+ radial-gradient(ellipse at 82% 48%,rgba(179,133,39,.34),transparent 48%),
+ linear-gradient(135deg,#080d13 0%,#14231e 48%,#100e0b 100%);
+ box-shadow:inset 0 1px rgba(255,255,255,.09),inset 0 -28px 55px rgba(0,0,0,.45),0 14px 30px rgba(0,0,0,.24);
+ perspective:1000px
+}
+#pageGamesHub .vp-3d-creature{
+ min-width:0;min-height:128px;position:relative;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:7px;overflow:hidden;border-radius:13px;
+ border:1px solid rgba(255,255,255,.11);transform-style:preserve-3d;
+ background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(0,0,0,.22));
+ animation:vpCasinoSideFloat 4.8s ease-in-out infinite
+}
+#pageGamesHub .vp-3d-dragon{border-color:rgba(229,91,72,.35);box-shadow:inset 0 0 34px rgba(161,38,29,.19),0 8px 24px rgba(0,0,0,.2)}
+#pageGamesHub .vp-3d-tiger{border-color:rgba(226,181,83,.36);box-shadow:inset 0 0 34px rgba(181,130,31,.17),0 8px 24px rgba(0,0,0,.2);animation-delay:-2.4s}
+#pageGamesHub .vp-3d-creature-aura{position:absolute;inset:12% 8%;border-radius:50%;filter:blur(13px);opacity:.7;pointer-events:none}
+#pageGamesHub .vp-3d-dragon .vp-3d-creature-aura{background:radial-gradient(ellipse,rgba(227,67,49,.33),transparent 70%)}
+#pageGamesHub .vp-3d-tiger .vp-3d-creature-aura{background:radial-gradient(ellipse,rgba(232,181,69,.3),transparent 70%)}
+#pageGamesHub .vp-arena-overline{z-index:1;font-size:9px;font-weight:800;letter-spacing:2px;color:#e4cda2}
+#pageGamesHub .vp-3d-dragon>b,#pageGamesHub .vp-3d-tiger>b{
+ z-index:1;font-family:Georgia,serif;font-size:clamp(20px,4vw,30px);line-height:1;
+ letter-spacing:2px;color:#fff4e6;text-shadow:0 2px 0 rgba(0,0,0,.65),0 5px 18px rgba(0,0,0,.8);
+ transform:translateZ(18px)
+}
+#pageGamesHub .vp-3d-dragon>b{color:#ffd0c5}
+#pageGamesHub .vp-3d-tiger>b{color:#ffe3a0}
+#pageGamesHub .vp-3d-creature>small{z-index:1;font-size:9px;font-weight:700;letter-spacing:1.8px;color:rgba(242,235,220,.68)}
+#pageGamesHub .vp-3d-versus{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+ color:#e7ca8d;text-shadow:0 2px 14px rgba(234,179,8,.3);font-size:11px;font-weight:1000;letter-spacing:1.5px}
+#pageGamesHub .vp-3d-versus i{font-size:18px}
+#pageGamesHub .vp-3d-creature.vp-3d-winner{animation:vpCasinoWinner 1.1s ease-in-out 2}
+@keyframes vpCasinoSideFloat{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-3px) rotateX(1.5deg)}}
+@keyframes vpCasinoWinner{0%,100%{filter:brightness(1);transform:translateY(0) scale(1)}45%{filter:brightness(1.42);transform:translateY(-5px) scale(1.035)}}
+
+/* Normalize page scaling and establish one readable type scale across app views. */
+html,body{zoom:1!important}
+.app-view-page{font-size:14px!important;line-height:1.5!important;letter-spacing:normal!important}
+.app-view-page p,.app-view-page li{font-size:13px!important;line-height:1.55!important}
+.app-view-page label{font-size:12px!important;line-height:1.4!important}
+.app-view-page small{font-size:11px!important;line-height:1.45!important}
+.app-view-page h1{font-size:clamp(23px,3vw,28px)!important;line-height:1.2!important;letter-spacing:-.45px!important}
+.app-view-page h2{font-size:clamp(20px,2.5vw,24px)!important;line-height:1.25!important;letter-spacing:-.35px!important}
+.app-view-page h3{font-size:18px!important;line-height:1.3!important}
+.app-view-page h4{font-size:15px!important;line-height:1.35!important}
+.app-view-page .section-title{font-size:16px!important;line-height:1.35!important}
+.app-view-page button,.app-view-page .action-btn,.app-view-page .buy-plan-btn,
+.app-view-page .game-hub-tab-btn,.app-view-page .aviator-subtab-btn{
+ font-size:13px!important;line-height:1.3!important
+}
+.app-view-page input,.app-view-page select,.app-view-page textarea{font-size:14px!important;line-height:1.4!important}
+.app-view-page .balance-amount,.app-view-page .wallet-balance,.app-view-page .stat-value,
+.app-view-page .vp-stat-value{font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ .app-view-page{font-size:14px!important;padding-left:13px!important;padding-right:13px!important}
+ .app-view-page p,.app-view-page li{font-size:13px!important}
+ .app-view-page h1{font-size:23px!important}
+ .app-view-page h2{font-size:20px!important}
+ .app-view-page h3{font-size:17px!important}
+ #pageGamesHub .vp-3d-creature-arena{min-height:136px;padding:8px;gap:6px}
+ #pageGamesHub .vp-3d-creature{min-height:112px}
+ #pageGamesHub .vp-3d-versus{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ #pageGamesHub .vp-3d-creature{animation:none!important}
+}
+</style>
 
 </body>
 
