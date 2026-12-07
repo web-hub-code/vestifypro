@@ -14090,46 +14090,59 @@ html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-google{backgrou
 
 
 
-<style id="vp-aviator-classic-complete-v36">
-/* One complete, consistent Classic Aviator skin. Scoped to Aviator; visual CSS only. */
-#pageAviator{background:#090a0c!important;color:#f5f5f5!important;border:1px solid #25282c!important}
-#pageAviator .aviator-wrap{background:#101214!important;color:#f3f4f5!important;border:1px solid #303438!important;border-radius:18px!important;box-shadow:0 16px 38px rgba(0,0,0,.42)!important}
-#pageAviator .aviator-topbar,#pageAviator .aviator-bet-card,#pageAviator .aviator-subtabs,#pageAviator .aviator-wrap>div[style*="border-radius"]{background:#191c1f!important;color:#f2f3f4!important;border:1px solid #353a3e!important;box-shadow:0 5px 16px rgba(0,0,0,.26)!important}
-#pageAviator .aviator-wrap h1,#pageAviator .aviator-wrap h2,#pageAviator .aviator-wrap h3,#pageAviator .aviator-wrap h4,#pageAviator .aviator-wrap p,#pageAviator .aviator-wrap label,#pageAviator .aviator-wrap span,#pageAviator .aviator-wrap b,#pageAviator .aviator-wrap strong,#pageAviator .aviator-wrap small{text-shadow:none!important}
-#pageAviator .aviator-wrap{--text-main:#f3f4f5;--text-muted:#b9bec3;--bg-card:#191c1f;--bg-sub:#22272b;--border-color:#3a4045}
-#pageAviator .aviator-topbar h3,#pageAviator .aviator-bet-card>div:first-child>span:first-child{color:#ff515c!important}
-#pageAviator .aviator-stage{background:#080a0c!important;border:1px solid #3b4045!important;border-radius:20px!important;box-shadow:inset 0 0 46px rgba(0,0,0,.78)!important}
-#pageAviator .aviator-grid-bg{background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px)!important;background-size:34px 34px!important}
-#pageAviator #aviatorCurveFill stop:first-child{stop-color:#ed3946!important;stop-opacity:.3!important}
-#pageAviator #aviatorCurveFill stop:last-child{stop-color:#ed3946!important;stop-opacity:0!important}
-#pageAviator #aviatorFlightCurvePath{stroke:#ff3545!important;filter:drop-shadow(0 0 5px rgba(255,45,60,.5))!important}
+
+
+<style id="vp-aviator-classic-polished-v37">
+/* Classic Aviator: unified dark game surface, red flight identity, green actions. */
+#pageAviator{background:#090b0d!important;color:#f5f6f7!important;border:1px solid #292d31!important;border-radius:18px!important}
+#pageAviator .aviator-wrap{background:#101315!important;color:#f4f5f6!important;border:1px solid #30363b!important;border-radius:18px!important;padding:12px!important;gap:11px!important;box-shadow:0 14px 34px rgba(0,0,0,.38)!important}
+#pageAviator .aviator-topbar,#pageAviator #aviatorPanelCard1,#pageAviator #aviatorPanelCard2,#pageAviator .aviator-subtabs,#pageAviator #avSectionLive,#pageAviator #avSectionMyBets,#pageAviator #avSectionStats{background:#191e22!important;color:#f2f4f5!important;border:1px solid #343c42!important;border-radius:14px!important;box-shadow:0 5px 15px rgba(0,0,0,.2)!important}
+#pageAviator #aviatorPanelCard1,#pageAviator #aviatorPanelCard2{padding:12px!important;gap:9px!important}
+#pageAviator #aviatorPanelCard1>div:first-child,#pageAviator #aviatorPanelCard2>div:first-child{padding-bottom:7px!important;border-bottom:1px solid #343c42!important}
+#pageAviator #aviatorPanelCard1>div:first-child>span:first-child,#pageAviator #aviatorPanelCard2>div:first-child>span:first-child{color:#ff5964!important;letter-spacing:.45px!important}
+#pageAviator #panel1StatusTag,#pageAviator #panel2StatusTag{background:#252c31!important;color:#cbd2d7!important;border:1px solid #414b52!important}
+#pageAviator .aviator-wrap h1,#pageAviator .aviator-wrap h2,#pageAviator .aviator-wrap h3,#pageAviator .aviator-wrap h4,#pageAviator .aviator-wrap p,#pageAviator .aviator-wrap label,#pageAviator .aviator-wrap span,#pageAviator .aviator-wrap b,#pageAviator .aviator-wrap strong,#pageAviator .aviator-wrap small{ text-shadow:none!important}
+#pageAviator .aviator-wrap{--text-main:#f1f3f4;--text-muted:#b6c0c6;--bg-card:#191e22;--bg-sub:#252c31;--border-color:#3b454c;--input-bg:#0c1013}
+#pageAviator .aviator-stage{background:radial-gradient(ellipse at 50% 55%,#17191b 0%,#090b0d 78%)!important;border:1px solid #3a4147!important;border-radius:17px!important;box-shadow:inset 0 0 44px rgba(0,0,0,.8)!important}
+#pageAviator .aviator-grid-bg{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px)!important;background-size:34px 34px!important}
+#pageAviator #aviatorCurveFill stop:first-child{stop-color:#f13d4d!important;stop-opacity:.28!important}
+#pageAviator #aviatorCurveFill stop:last-child{stop-color:#f13d4d!important;stop-opacity:0!important}
+#pageAviator #aviatorFlightCurvePath{stroke:#ff3949!important;stroke-width:3.5!important;filter:drop-shadow(0 0 5px rgba(255,57,73,.48))!important}
 #pageAviator #aviatorMultiplierDisplay{color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.9)!important}
-#pageAviator #aviatorSubBannerText{color:#ff606b!important}
-#pageAviator #aviatorStatusText{color:#d0d3d6!important}
-#pageAviator #aviatorPlaneIcon i{color:#ff3948!important;filter:drop-shadow(0 0 9px rgba(255,57,72,.6))!important}
-#pageAviator .aviator-countdown-bar-wrap,#pageAviator .salary-bar-container{background:#34393e!important}
-#pageAviator .aviator-countdown-bar-fill,#pageAviator .salary-bar-fill{background:#27bd70!important}
-#pageAviator .aviator-chip-btn,#pageAviator .aviator-icon-btn,#pageAviator .aviator-subtab-btn,#pageAviator .aviator-quick-grid button{background:#252a2e!important;color:#f0f1f2!important;border:1px solid #454c52!important}
-#pageAviator .aviator-chip-btn:hover,#pageAviator .aviator-chip-btn:focus-visible,#pageAviator .aviator-icon-btn:hover,#pageAviator .aviator-subtab-btn.active{background:#30363b!important;color:#fff!important;border-color:#69737b!important}
-#pageAviator .aviator-wrap .buy-plan-btn,#pageAviator .aviator-wrap button[id^="aviatorActionBtn"]{background:#159653!important;color:#fff!important;border:1px solid #28c875!important;box-shadow:0 4px 14px rgba(21,150,83,.24)!important}
-#pageAviator .aviator-wrap .buy-plan-btn:hover,#pageAviator .aviator-wrap button[id^="aviatorActionBtn"]:hover{background:#17aa5e!important}
-#pageAviator .aviator-wrap button[id^="aviatorActionBtn"] *{color:#fff!important}
-#pageAviator .aviator-wrap input,#pageAviator .aviator-wrap select,#pageAviator .aviator-wrap .modal-input,#pageAviator .auto-mini-input{background:#0c0e10!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #454c52!important;caret-color:#fff!important;opacity:1!important}
-#pageAviator #aviatorBetAmountInput,#pageAviator #aviatorBetAmountInput2{background:#0b0d0f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #596168!important;font-weight:800!important;opacity:1!important}
-#pageAviator .aviator-wrap input::placeholder{color:#a5abb0!important;opacity:1!important}
-#pageAviator .aviator-wrap [style*="color:var(--text-main)"],#pageAviator .aviator-wrap [style*="color: var(--text-main)"]{color:#f1f2f3!important}
-#pageAviator .aviator-wrap [style*="color:var(--text-muted)"],#pageAviator .aviator-wrap [style*="color: var(--text-muted)"],#pageAviator .aviator-wrap .auto-row label{color:#b9c0c5!important}
-#pageAviator .aviator-wrap [style*="color:#10b981"],#pageAviator .aviator-wrap [style*="color: #10b981"],#pageAviator .aviator-wrap [style*="color:#22c55e"],#pageAviator .aviator-wrap [style*="color: #22c55e"],#pageAviator #avCashSubLbl{color:#42d68a!important}
-#pageAviator .aviator-wrap [style*="color:#ef4444"],#pageAviator .aviator-wrap [style*="color: #ef4444"],#pageAviator .aviator-wrap [style*="color:#f87171"],#pageAviator .aviator-wrap [style*="color: #f87171"]{color:#ff626d!important}
-#pageAviator #avBonusSubLbl{color:#f0c36c!important}
-#pageAviator .aviator-status-open{background:rgba(34,190,111,.13)!important;color:#52dc91!important;border-color:rgba(34,190,111,.42)!important}
-#pageAviator .aviator-status-closed{background:rgba(255,190,70,.12)!important;color:#f0c36c!important;border-color:rgba(255,190,70,.32)!important}
-#pageAviator .aviator-status-crashed{background:rgba(255,55,69,.14)!important;color:#ff737c!important;border-color:rgba(255,55,69,.42)!important}
-#pageAviator #aviatorTopUpPromptBox{background:rgba(255,55,69,.1)!important;border-color:rgba(255,55,69,.4)!important}
-#pageAviator #aviatorTopUpPromptBox p{color:#ff8790!important}
-#pageAviator .aviator-wrap button:disabled{opacity:.68!important;cursor:not-allowed!important}
-#pageAviator .aviator-wrap button:focus-visible,#pageAviator .aviator-wrap input:focus-visible,#pageAviator .aviator-wrap select:focus-visible{outline:2px solid #55d98e!important;outline-offset:2px!important}
-@media(max-width:520px){#pageAviator{padding:7px!important}#pageAviator .aviator-wrap{padding:8px!important}#pageAviator .aviator-stage{height:225px!important}}
+#pageAviator #aviatorPlaneIcon i{color:#ff3949!important;filter:drop-shadow(0 0 8px rgba(255,57,73,.55))!important}
+#pageAviator #aviatorSubBannerText{color:#ff6974!important}
+#pageAviator #aviatorStatusText{color:#d1d7db!important}
+#pageAviator .aviator-bet-card>div:first-child span:first-child{color:#ff626d!important}
+#pageAviator #aviatorPanelCard1 input,#pageAviator #aviatorPanelCard2 input,#pageAviator #aviatorPanelCard1 select,#pageAviator #aviatorPanelCard2 select{background:#0b0f12!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #4a555d!important;border-radius:9px!important;caret-color:#fff!important;opacity:1!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.35)!important}
+#pageAviator #aviatorBetAmountInput,#pageAviator #aviatorBetAmountInput2{font-size:16px!important;font-weight:800!important;min-height:42px!important}
+#pageAviator .auto-controls-box{background:#22292e!important;border:1px solid #3a454c!important;border-radius:11px!important;padding:9px!important}
+#pageAviator .auto-row,#pageAviator .auto-row label{color:#dce2e6!important}
+#pageAviator .auto-row label{font-size:11px!important;font-weight:650!important}
+#pageAviator .auto-mini-input{background:#0b0f12!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #4a555d!important}
+#pageAviator .aviator-quick-grid{gap:6px!important}
+#pageAviator .aviator-chip-btn,#pageAviator .aviator-icon-btn,#pageAviator .aviator-subtab-btn{background:#293137!important;color:#edf1f3!important;border:1px solid #465159!important;border-radius:9px!important}
+#pageAviator .aviator-chip-btn{min-height:34px!important;font-weight:750!important}
+#pageAviator .aviator-chip-btn:hover,#pageAviator .aviator-chip-btn:focus-visible,#pageAviator .aviator-icon-btn:hover{background:#343e45!important;color:#fff!important;border-color:#697780!important}
+#pageAviator .aviator-subtab-btn.active{background:#b82d39!important;color:#fff!important;border:1px solid #e34b57!important}
+#pageAviator #aviatorActionBtn,#pageAviator #aviatorActionBtn2{background:#159653!important;color:#fff!important;border:1px solid #29c875!important;border-radius:10px!important;min-height:44px!important;font-weight:850!important;letter-spacing:.35px!important;box-shadow:0 4px 13px rgba(21,150,83,.22)!important}
+#pageAviator #aviatorActionBtn:disabled,#pageAviator #aviatorActionBtn2:disabled{background:#39434a!important;color:#c0c8cd!important;border-color:#4a555d!important;box-shadow:none!important;opacity:1!important}
+#pageAviator #aviatorActionBtn:not(:disabled):hover,#pageAviator #aviatorActionBtn2:not(:disabled):hover{background:#18a85e!important}
+#pageAviator #aviatorActionBtn * ,#pageAviator #aviatorActionBtn2 *{color:#fff!important}
+#pageAviator .aviator-wrap input::placeholder{color:#aab4bb!important;opacity:1!important}
+#pageAviator .aviator-wrap [style*="color:var(--text-main)"],#pageAviator .aviator-wrap [style*="color: var(--text-main)"]{color:#edf1f3!important}
+#pageAviator .aviator-wrap [style*="color:var(--text-muted)"],#pageAviator .aviator-wrap [style*="color: var(--text-muted)"]{color:#b6c0c6!important}
+#pageAviator #aviatorLivePlayersFeed{color:#e1e6e9!important}
+#pageAviator #avSectionLive>div:first-child{color:#b8c2c8!important;border-color:#3b454c!important}
+#pageAviator .aviator-status-open{background:rgba(28,174,99,.14)!important;color:#53d991!important;border-color:rgba(48,200,120,.4)!important}
+#pageAviator .aviator-status-closed{background:rgba(219,164,54,.13)!important;color:#f0c36c!important;border-color:rgba(219,164,54,.35)!important}
+#pageAviator .aviator-status-crashed{background:rgba(235,57,72,.14)!important;color:#ff737d!important;border-color:rgba(235,57,72,.4)!important}
+#pageAviator .aviator-countdown-bar-wrap,#pageAviator .salary-bar-container{background:#343c42!important}
+#pageAviator .aviator-countdown-bar-fill,#pageAviator .salary-bar-fill{background:#25b96d!important}
+#pageAviator #aviatorTopUpPromptBox{background:rgba(235,57,72,.1)!important;border-color:rgba(235,57,72,.4)!important}
+#pageAviator .aviator-wrap button:focus-visible,#pageAviator .aviator-wrap input:focus-visible,#pageAviator .aviator-wrap select:focus-visible{outline:2px solid #36c77a!important;outline-offset:2px!important}
+@media(max-width:767px){#pageAviator .aviator-panels-grid{grid-template-columns:1fr!important;gap:10px!important}#pageAviator .aviator-stage{height:225px!important}#pageAviator .aviator-wrap{padding:9px!important}#pageAviator #aviatorPanelCard1,#pageAviator #aviatorPanelCard2{padding:10px!important}}
+@media(min-width:768px){#pageAviator .aviator-panels-grid{grid-template-columns:1fr 1fr!important}}
+@media(prefers-reduced-motion:reduce){#pageAviator .aviator-wrap *{scroll-behavior:auto!important;transition:none!important}}
 </style>
 
 </body>
