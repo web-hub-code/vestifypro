@@ -1910,31 +1910,17 @@
           section.appendChild(el);
           host.appendChild(section);
         }
-        /* Keep admin broadcasts visible at the very top of Home. */
+        /* Keep live social-proof win/payout popups at the very top of Home. */
+        var social=home.querySelector('.live-social-ticker');
+        if(social) home.insertBefore(social,home.firstChild);
+        /* Admin broadcasts remain directly below the social-proof ticker. */
         var broadcast=document.getElementById('liveBroadcastTickerContainer');
-        if(broadcast && broadcast.parentNode!==home) home.insertBefore(broadcast,home.firstChild);
-        else if(broadcast) home.insertBefore(broadcast,home.firstChild);
+        if(broadcast && broadcast.parentNode!==home) home.insertBefore(broadcast,social ? social.nextSibling : home.firstChild);
+        else if(broadcast) home.insertBefore(broadcast,social ? social.nextSibling : home.firstChild);
         ['vpCommandDashboard','vpGamingVisualLobby'].forEach(function(id){
           var el=document.getElementById(id);
           if(el&&home.contains(el)) host.appendChild(el);
         });
-        var social=home.querySelector('.live-social-ticker');
-        if(social) host.appendChild(social);
-        /* Surface in-app notification alerts on Home below the broadcast banner. */
-        var proHub=document.getElementById('vpUserProHub');
-        if(proHub){
-          var notificationHeading=proHub.querySelector('.vp-pro-hist-title');
-          var notificationList=document.getElementById('vpNotificationsList');
-          if(notificationHeading || notificationList){
-            var notificationPanel=document.createElement('section');
-            notificationPanel.id='vpHomeNotifications';
-            notificationPanel.className='vp-home-notifications';
-            if(notificationHeading) notificationPanel.appendChild(notificationHeading);
-            if(notificationList) notificationPanel.appendChild(notificationList);
-            if(broadcast && broadcast.parentNode===home) broadcast.insertAdjacentElement('afterend',notificationPanel);
-            else home.insertBefore(notificationPanel,home.firstChild);
-          }
-        }
         var quick=home.querySelector('.quick-actions');
         if(quick){
           var node=quick.nextElementSibling;
@@ -13776,12 +13762,10 @@ html body #notificationsInboxModal .vp-notification-card.is-pending.is-unread .v
 html body #notificationsInboxModal .vp-notification-card.is-processing.is-unread .vp-notification-read-state{background:var(--vp-status-info-bg)!important;color:var(--vp-status-info-text)!important;border-color:var(--vp-status-info-border)!important}
 </style>
 
-<style id="vp-home-broadcast-notifications-v25">
-#pageHome>#liveBroadcastTickerContainer{order:-3!important;margin:12px clamp(14px,2.5vw,34px) 8px!important}
-#pageHome>#vpHomeNotifications{order:-2!important;display:block!important;min-width:0;margin:0 clamp(14px,2.5vw,34px) 12px;padding:12px 14px;border:1px solid var(--border-color);border-radius:16px;background:var(--bg-card);box-shadow:0 6px 18px rgba(20,47,67,.06)}
-#vpHomeNotifications>.vp-pro-hist-title{display:block;margin:0 0 8px!important;color:var(--text-main)!important;font-size:13px!important;font-weight:800!important}
-#vpHomeNotifications>#vpNotificationsList{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto}
-@media(max-width:760px){#pageHome>#liveBroadcastTickerContainer{margin:10px 13px 7px!important}#pageHome>#vpHomeNotifications{margin:0 13px 10px;padding:10px 11px}}
+<style id="vp-home-social-proof-top-v26">
+#pageHome>.live-social-ticker{order:-4!important;display:flex!important;position:relative!important;margin:10px clamp(14px,2.5vw,34px) 8px!important;min-height:38px}
+#pageHome>#liveBroadcastTickerContainer{order:-3!important;margin:0 clamp(14px,2.5vw,34px) 10px!important}
+@media(max-width:760px){#pageHome>.live-social-ticker{margin:9px 13px 7px!important}#pageHome>#liveBroadcastTickerContainer{margin:0 13px 8px!important}}
 </style>
 </body>
 
