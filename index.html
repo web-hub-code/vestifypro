@@ -2065,6 +2065,21 @@
                 <!-- Trend Strip -->
                 <div id="dtTrendStrip" style="display:flex; gap:5px; overflow-x:auto; padding:6px; background:rgba(0,0,0,0.3); border-radius:10px; margin-bottom:12px;"></div>
 
+                <!-- 3D DRAGON VS TIGER SHOWCASE (visual only) -->
+                <div class="vp-3d-creature-arena" aria-label="Animated 3D-style Dragon versus Tiger arena">
+                    <div class="vp-3d-creature vp-3d-dragon" id="vp3dDragon">
+                        <div class="vp-3d-creature-aura"></div>
+                        <i class="fa-solid fa-dragon" aria-hidden="true"></i>
+                        <b>DRAGON</b><small>FIRE SIDE</small>
+                    </div>
+                    <div class="vp-3d-versus"><span>VS</span><i class="fa-solid fa-bolt"></i></div>
+                    <div class="vp-3d-creature vp-3d-tiger" id="vp3dTiger">
+                        <div class="vp-3d-creature-aura"></div>
+                        <i class="fa-solid fa-paw" aria-hidden="true"></i>
+                        <b>TIGER</b><small>GOLD SIDE</small>
+                    </div>
+                </div>
+
                 <!-- Card Table -->
                 <div style="display:flex; justify-content:space-around; align-items:center; padding:8px 0;">
                     <div style="text-align:center;">
@@ -12075,6 +12090,97 @@ html[data-theme="light"] .bottom-nav .nav-item.active{color:#087e78!important;ba
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",watchCoin,{once:true});
   else watchCoin();
+})();
+</script>
+
+
+<style id="vp-all-games-3d-system-v1">
+/* Lightweight CSS 3D presentation for every non-Aviator game; visual-only. */
+#pageGamesHub .game-module-pane:not(#gamePaneAviator) .casino-table-felt,
+#pageGamesHub .game-module-pane:not(#gamePaneAviator) .mc-jili-stage{perspective:1100px;transform-style:preserve-3d}
+#pageGamesHub .vp-3d-creature-arena{
+ display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);align-items:center;gap:8px;
+ min-height:164px;margin:8px 0 14px;padding:15px 12px;overflow:hidden;position:relative;
+ border-radius:22px;border:1px solid rgba(255,255,255,.16);
+ background:radial-gradient(ellipse at 22% 50%,rgba(239,68,68,.34),transparent 45%),
+ radial-gradient(ellipse at 80% 50%,rgba(250,204,21,.28),transparent 46%),
+ linear-gradient(135deg,#180d1b,#101b2b 52%,#19140c);
+ box-shadow:inset 0 1px rgba(255,255,255,.12),inset 0 -22px 45px rgba(0,0,0,.4),0 16px 32px rgba(0,0,0,.28);
+ perspective:900px
+}
+#pageGamesHub .vp-3d-creature{min-width:0;min-height:128px;position:relative;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:4px;transform-style:preserve-3d;animation:vpCreatureFloat 3.4s ease-in-out infinite}
+#pageGamesHub .vp-3d-dragon{color:#ff817d;filter:drop-shadow(0 8px 9px rgba(239,68,68,.45))}
+#pageGamesHub .vp-3d-tiger{color:#ffd76c;filter:drop-shadow(0 8px 9px rgba(234,179,8,.4));animation-delay:-1.7s}
+#pageGamesHub .vp-3d-creature>i{font-size:clamp(44px,9vw,72px);z-index:1;transform:translateZ(28px) rotateY(-12deg);
+ text-shadow:0 2px 0 rgba(255,255,255,.18),0 5px 0 rgba(0,0,0,.2),0 12px 18px rgba(0,0,0,.5)}
+#pageGamesHub .vp-3d-tiger>i{transform:translateZ(28px) rotateY(12deg)}
+#pageGamesHub .vp-3d-creature>b{font-size:11px;letter-spacing:1.8px;color:#fff;transform:translateZ(18px)}
+#pageGamesHub .vp-3d-creature>small{font-size:8px;letter-spacing:1.4px;opacity:.78;color:#e8edf5}
+#pageGamesHub .vp-3d-creature-aura{position:absolute;width:104px;height:104px;border-radius:50%;
+ background:radial-gradient(circle,rgba(248,90,75,.24),transparent 68%);transform:translateZ(-12px);animation:vpAuraPulse 2.6s ease-in-out infinite}
+#pageGamesHub .vp-3d-tiger .vp-3d-creature-aura{background:radial-gradient(circle,rgba(250,204,21,.24),transparent 68%)}
+#pageGamesHub .vp-3d-versus{display:flex;flex-direction:column;align-items:center;gap:6px;color:#f8d77a;
+ text-shadow:0 2px 12px rgba(250,204,21,.5);font-size:10px;font-weight:1000;letter-spacing:1px}
+#pageGamesHub .vp-3d-versus i{font-size:19px}
+#pageGamesHub .vp-3d-creature.vp-3d-winner{animation:vpCreatureWin 1s ease-in-out 2}
+#pageGamesHub .vp-3d-creature.vp-3d-winner>i{filter:drop-shadow(0 0 16px currentColor)}
+@keyframes vpCreatureFloat{0%,100%{transform:translateY(2px) rotateX(0) rotateY(-4deg)}50%{transform:translateY(-8px) rotateX(5deg) rotateY(4deg)}}
+@keyframes vpAuraPulse{0%,100%{opacity:.5;transform:translateZ(-12px) scale(.86)}50%{opacity:1;transform:translateZ(-12px) scale(1.12)}}
+@keyframes vpCreatureWin{0%,100%{transform:scale(1) translateY(0)}45%{transform:scale(1.13) translateY(-10px)}}
+#pageGamesHub .playing-card-slot{transform-style:preserve-3d;perspective:700px;transition:transform .35s,box-shadow .35s}
+#pageGamesHub .playing-card-slot.revealed{transform:rotateY(0) translateZ(10px);box-shadow:0 16px 25px rgba(0,0,0,.38),inset 0 1px #fff!important}
+#pageGamesHub .ab-cards-track .mini-deal-card{transform-style:preserve-3d;animation:vpCardDeal .62s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 10px 16px rgba(0,0,0,.34)}
+#pageGamesHub .mines-grid-5x5{perspective:1000px;transform-style:preserve-3d}
+#pageGamesHub .mines-grid-5x5 .mine-tile{transform-style:preserve-3d;transition:transform .3s,filter .3s,box-shadow .3s}
+#pageGamesHub .mines-grid-5x5 .mine-tile.safe-revealed,
+#pageGamesHub .mines-grid-5x5 .mine-tile.bomb-revealed{transform:rotateX(8deg) translateZ(8px);filter:drop-shadow(0 9px 7px rgba(0,0,0,.28))}
+#pageGamesHub .mc-reels-row{perspective:1000px;transform-style:preserve-3d}
+#pageGamesHub .mc-reel-slot{transform:rotateX(3deg) translateZ(8px);transform-style:preserve-3d;
+ border:1px solid rgba(255,222,140,.36)!important;background:linear-gradient(145deg,#fff8e5,#d9c18a 48%,#8d6428)!important}
+#pageGamesHub .mc-reel-slot .mc-reel-val{text-shadow:0 2px 0 rgba(255,255,255,.55),0 5px 7px rgba(0,0,0,.32)}
+#pageGamesHub #htCoinVisual{position:relative;transform-style:preserve-3d;backface-visibility:visible;
+ border:4px solid #ffe9a1!important;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18),0 9px 0 #8b5e08,0 18px 28px rgba(0,0,0,.38),0 0 28px rgba(250,204,21,.34)!important}
+#pageGamesHub #htCoinVisual::after{content:"";position:absolute;inset:5px;border:1px solid rgba(89,55,0,.5);border-radius:50%;pointer-events:none}
+#pageGamesHub .table-bet-zone{transform:translateZ(0);transition:transform .2s,box-shadow .2s}
+#pageGamesHub .table-bet-zone.vp-bet-selected{transform:translateY(-3px) translateZ(10px)}
+@media(max-width:560px){
+ #pageGamesHub .vp-3d-creature-arena{min-height:140px;padding:10px 7px;gap:3px}
+ #pageGamesHub .vp-3d-creature{min-height:112px}
+ #pageGamesHub .vp-3d-creature>i{font-size:48px}
+ #pageGamesHub .vp-3d-creature>b{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ #pageGamesHub .vp-3d-creature,#pageGamesHub .vp-3d-creature-aura{animation:none!important}
+}
+</style>
+
+
+<script id="vp-all-games-3d-system-hooks-v1">
+(function(){
+ if(window.__vpAllGames3DSystemV1)return;
+ window.__vpAllGames3DSystemV1=true;
+ function init(){
+  var dragonCard=document.getElementById("dtDragonCardSlot");
+  var tigerCard=document.getElementById("dtTigerCardSlot");
+  var dragon=document.getElementById("vp3dDragon");
+  var tiger=document.getElementById("vp3dTiger");
+  function syncWinner(){
+   if(dragon)dragon.classList.toggle("vp-3d-winner",!!(dragonCard&&dragonCard.classList.contains("winner-glow")));
+   if(tiger)tiger.classList.toggle("vp-3d-winner",!!(tigerCard&&tigerCard.classList.contains("winner-glow")));
+  }
+  [dragonCard,tigerCard].forEach(function(card){
+   if(card)new MutationObserver(syncWinner).observe(card,{attributes:true,attributeFilter:["class"]});
+  });
+  syncWinner();
+  var hub=document.getElementById("pageGamesHub");
+  if(hub){
+   hub.addEventListener("animationend",function(e){
+    if(e.target.matches(".vp-3d-creature"))e.target.style.willChange="auto";
+   });
+  }
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
 </script>
 
