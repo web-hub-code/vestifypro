@@ -980,185 +980,102 @@
     </div>
 
     <!-- ULTRA-MODERN HIGH-CONVERTING AUTHENTICATION SCREEN -->
-    <div id="authScreen">
-        <div class="auth-bg-slider">
-            <div class="auth-slide active" style="background-image: url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80');"></div>
-            <div class="auth-slide" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&auto=format&fit=crop&q=80');"></div>
-            <div class="auth-slide" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&auto=format&fit=crop&q=80');"></div>
-            <div class="auth-slide" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=80');"></div>
-        </div>
-        <div class="auth-bg-overlay"></div>
+    <div id="authScreen" class="vp-auth-modern">
+    <div class="vp-auth-orb vp-auth-orb-one"></div>
+    <div class="vp-auth-orb vp-auth-orb-two"></div>
 
-        <!-- LIVE PAYOUTS TICKER STRIP -->
-        <div class="auth-live-payout-strip">
-            <span class="pulse-dot"></span>
-            <span id="authLiveTickerMsg" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">0300****82 just withdrew Rs. 2,400 via EasyPaisa!</span>
-        </div>
-
-        <div class="auth-container">
-            <div style="width:50px; height:50px; background:linear-gradient(135deg, #0ea5e9, #0284c7); border-radius:16px; display:flex; align-items:center; justify-content:center; margin:0 auto 8px auto; font-size:22px; color:#fff; box-shadow:0 8px 25px rgba(14,165,233,0.4);">
-                <i class="fa-solid fa-cloud-bolt"></i>
-            </div>
-            <h2 style="font-weight: 800; color: #0f172a; letter-spacing: 0.8px; font-size: 20px;">VESTIFY PRO</h2>
-            <p style="font-size: 11px; color: #0284c7; margin-top: 2px; font-weight: 700;">Cloud Mining Nodes, Aviator & Live Casino Hub</p>
-
-            <!-- LIVE PLATFORM STATS BAR -->
-            <div class="auth-stats-bar">
-                <div class="auth-stat-item">
-                    <b>18,450+</b>
-                    <span>Active Miners</span>
-                </div>
-                <div class="auth-stat-item" style="border-left:1px solid rgba(255,255,255,0.25); border-right:1px solid rgba(255,255,255,0.25);">
-                    <b>Rs. 4.2M+</b>
-                    <span>Total Paid Out</span>
-                </div>
-                <div class="auth-stat-item">
-                    <b>500x</b>
-                    <span>Max Multiplier</span>
-                </div>
-            </div>
-
-            <!-- FEATURE PILLS -->
-            <div class="auth-feature-pills">
-                <div class="auth-pill-box">
-                    <b><i class="fa-solid fa-server"></i> Cloud Rigs</b>
-                    <span>Auto Daily Profit</span>
-                </div>
-                <div class="auth-pill-box">
-                    <b><i class="fa-solid fa-gamepad"></i> Live Games</b>
-                    <span>Aviator, DT, Mines</span>
-                </div>
-                <div class="auth-pill-box">
-                    <b><i class="fa-solid fa-wallet"></i> Fast Payout</b>
-                    <span>EasyPaisa / Jazz</span>
-                </div>
-            </div>
-
-            <!-- WELCOME BONUS BANNER -->
-            <div class="auth-promo-banner">
-                <i class="fa-solid fa-gift" style="color:#10b981; font-size:13px;"></i>
-                <span>Get 8% Deposit Bonus + Daily Free Lucky Spin!</span>
-            </div>
-            
-            <div class="auth-tabs">
-                <button id="tabLogin" class="auth-tab-btn active" onclick="switchAuthTab('login')">Sign In</button>
-                <button id="tabRegister" class="auth-tab-btn" onclick="switchAuthTab('register')">Create Account</button>
-            </div>
-            
-            <input type="text" id="authUsername" class="modal-input" placeholder="Choose Unique Username" style="margin-top:0; display:none;">
-            <input type="email" id="authEmail" class="modal-input" placeholder="Email Address">
-            
-            <div class="password-wrapper" style="position: relative; width: 100%;">
-                <input type="password" id="authPassword" class="modal-input" placeholder="Password" style="padding-right: 38px;">
-                <i id="authPassEye" class="fa-solid fa-eye" style="position: absolute; right: 12px; top: 58%; transform: translateY(-50%); color: #64748b; cursor: pointer; font-size: 14px;" onclick="const p=document.getElementById('authPassword'); p.type=p.type==='password'?'text':'password'; this.classList.toggle('fa-eye-slash');"></i>
-            </div>
-
-            <input type="text" id="authReferralInput" class="modal-input" placeholder="Referral Code (Optional)">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:11px;">
-                <label style="display:flex; align-items:center; gap:5px; color:#475569; font-weight:600; cursor:pointer;">
-                    <input type="checkbox" id="authRememberDevice" checked style="accent-color:#0284c7;"> Remember me
-                </label>
-                <a href="javascript:void(0)" onclick="openForgotPasswordModal()" style="color:#0284c7; font-weight:700; text-decoration:none;">Forgot Password?</a>
-            </div>
-
-            
-            <button class="buy-plan-btn" onclick="handleAuthAction()" style="width:100%; margin-top:15px; padding:13px; border-radius:12px; font-size:13px; letter-spacing:0.6px; background:linear-gradient(135deg, #0ea5e9, #0284c7); color:white; border:none; font-weight:800; cursor:pointer; box-shadow:0 6px 20px rgba(14,165,233,0.38);">
-                START EARNING NOW <i class="fa-solid fa-arrow-right"></i>
-            </button>
-            
-            <div style="margin: 12px 0; color: #64748b; font-size: 11px; font-weight: 700;">OR CONTINUE WITH</div>
-            
-            <button class="google-auth-btn" onclick="executeGoogleAuthenticationLink()">
-                <img src="https://img.icons8.com/color/48/000000/google-logo.png" width="18" alt=""> Continue with Google
-            </button>
-
-            <!-- HOW IT WORKS & UNSPLASH SHOWCASE ON SCROLLABLE LOGIN SCREEN -->
-            <div style="margin-top:16px; text-align:left; border-top:1px solid rgba(14,165,233,0.2); padding-top:14px;">
-                <div style="font-size:11px; font-weight:800; color:#0284c7; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
-                    <i class="fa-solid fa-layer-group"></i> How Vestify Pro Works
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; font-size:10px; margin-bottom:12px;">
-                    <div style="background:rgba(14,165,233,0.08); border:1px solid rgba(14,165,233,0.22); border-radius:10px; padding:8px;">
-                        <b style="color:#0284c7; display:block;">1. Fund & Claim</b>
-                        <span style="color:#475569;">Add PKR & get play bonus + daily spin.</span>
-                    </div>
-                    <div style="background:rgba(14,165,233,0.08); border:1px solid rgba(14,165,233,0.22); border-radius:10px; padding:8px;">
-                        <b style="color:#0284c7; display:block;">2. Mine & Play</b>
-                        <span style="color:#475569;">Lease rigs or play Aviator, DT, AB & Mines.</span>
-                    </div>
-                    <div style="background:rgba(14,165,233,0.08); border:1px solid rgba(14,165,233,0.22); border-radius:10px; padding:8px;">
-                        <b style="color:#0284c7; display:block;">3. Cash Out</b>
-                        <span style="color:#475569;">EasyPaisa, JazzCash & 0% weekend tax.</span>
-                    </div>
-                </div>
-
-                <div style="font-size:11px; font-weight:800; color:#0284c7; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
-                    <i class="fa-solid fa-images"></i> Platform & Mining Gallery
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; margin-bottom:12px;">
-                    <div style="position:relative; border-radius:12px; overflow:hidden; height:76px; border:1px solid rgba(14,165,233,0.25);">
-                        <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=600&auto=format&fit=crop&q=75" alt="Cloud Mining" style="width:100%; height:100%; object-fit:cover;">
-                        <span style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent, rgba(2,8,20,0.85)); color:#fff; font-size:9px; font-weight:700; padding:4px 6px;">Cloud Hash Nodes</span>
-                    </div>
-                    <div style="position:relative; border-radius:12px; overflow:hidden; height:76px; border:1px solid rgba(14,165,233,0.25);">
-                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&auto=format&fit=crop&q=75" alt="Data Rigs" style="width:100%; height:100%; object-fit:cover;">
-                        <span style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent, rgba(2,8,20,0.85)); color:#fff; font-size:9px; font-weight:700; padding:4px 6px;">High-Uptime Clusters</span>
-                    </div>
-                    <div style="position:relative; border-radius:12px; overflow:hidden; height:76px; border:1px solid rgba(14,165,233,0.25);">
-                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=75" alt="Hardware Chips" style="width:100%; height:100%; object-fit:cover;">
-                        <span style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent, rgba(2,8,20,0.85)); color:#fff; font-size:9px; font-weight:700; padding:4px 6px;">Dedicated Circuits</span>
-                    </div>
-                    <div style="position:relative; border-radius:12px; overflow:hidden; height:76px; border:1px solid rgba(14,165,233,0.25);">
-                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=75" alt="Global Network" style="width:100%; height:100%; object-fit:cover;">
-                        <span style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent, rgba(2,8,20,0.85)); color:#fff; font-size:9px; font-weight:700; padding:4px 6px;">Multi-Tier Network</span>
-                    </div>
-                </div>
-
-                <div style="background:rgba(14,165,233,0.07); border:1px solid rgba(14,165,233,0.2); border-radius:12px; padding:10px; font-size:10px; color:#334155; line-height:1.45;">
-                    <b style="color:#0f172a; display:block; margin-bottom:3px;"><i class="fa-solid fa-circle-info" style="color:#0284c7;"></i> Quick Member Highlights</b>
-                    • <b>Multi-Tier Referrals:</b> Earn 10% (Tier 1), 3% (Tier 2), and 1% (Tier 3) bonuses plus weekly/monthly salary targets.<br>
-                    • <b>Local Payouts:</b> EasyPaisa, JazzCash, Bank & USDT support with 0% tax on Saturdays and Sundays.<br>
-                    • <b>Fair Gaming:</b> Live Aviator, Dragon Tiger, Andar Bahar & Mines with round verification hashes.
-                </div>
-            </div>
-
-            <div style="display:flex; justify-content:center; gap:12px; margin-top:14px; font-size:10px; color:#475569; font-weight:600;">
-                <span><i class="fa-solid fa-shield-halved" style="color:#0284c7;"></i> 256-Bit SSL</span>
-                <span>•</span>
-                <span><i class="fa-solid fa-building" style="color:#0284c7;"></i> Singapore Reg.</span>
-            </div>
-        </div>
-
-        <!-- SCROLLABLE SHOWCASE & FEATURE GUIDE INSIDE AUTH SCREEN -->
-        <section id="vpAuthScrollShowcase" style="width: 100%; max-width: 470px; margin: 16px auto 12px auto; position: relative; z-index: 2;">
-          <div style="background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 20px; padding: 16px; color: #f8fafc;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <div>
-                <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.8px; color:#38bdf8; font-weight:800;">Platform Overview</div>
-                <div style="font-size:15px; font-weight:800;">Why Members Join Vestify Pro</div>
-              </div>
-              <span style="font-size:10px; background:rgba(16,185,129,0.16); color:#34d399; border:1px solid rgba(52,211,153,0.35); padding:4px 8px; border-radius:999px; font-weight:700;">Verified Hub</span>
-            </div>
-
-            <div style="display:flex; flex-direction:column; gap:8px; font-size:12px; color:#cbd5e1;">
-              <div style="background:rgba(255,255,255,0.05); padding:10px 12px; border-radius:12px; border-left:3px solid #38bdf8;">
-                <strong style="color:#fff;">1. Create Account or Sign In:</strong> Register in seconds with email/password or continue with Google.
-              </div>
-              <div style="background:rgba(255,255,255,0.05); padding:10px 12px; border-radius:12px; border-left:3px solid #10b981;">
-                <strong style="color:#fff;">2. Lease Rigs, Spin & Play:</strong> Track daily yields, streaks, gift codes, and arcade rounds in real time.
-              </div>
-              <div style="background:rgba(255,255,255,0.05); padding:10px 12px; border-radius:12px; border-left:3px solid #f59e0b;">
-                <strong style="color:#fff;">3. Community & Support:</strong> Join live announcements, check status updates, and request withdrawals smoothly.
-              </div>
-            </div>
-          </div>
-        </section>
+    <div class="auth-live-payout-strip vp-auth-ticker">
+        <span class="pulse-dot"></span>
+        <span id="authLiveTickerMsg">Welcome to Vestify Pro</span>
     </div>
 
-    
+    <main class="vp-auth-layout">
+        <section class="vp-auth-intro">
+            <div class="vp-auth-brand">
+                <span class="vp-auth-brand-icon"><i class="fa-solid fa-cloud-bolt"></i></span>
+                <span>VESTIFY <b>PRO</b></span>
+            </div>
+            <div class="vp-auth-eyebrow"><span></span> YOUR DIGITAL PLAYGROUND</div>
+            <h1>Everything you need.<br><em>One account.</em></h1>
+            <p class="vp-auth-lead">Sign in to continue to your Vestify Pro dashboard, explore platform features and manage your account in one place.</p>
 
+            <div class="vp-auth-feature-list">
+                <div class="vp-auth-feature">
+                    <span class="vp-auth-feature-icon"><i class="fa-solid fa-server"></i></span>
+                    <span><b>Cloud Nodes</b><small>Explore available cloud node features</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+                <div class="vp-auth-feature">
+                    <span class="vp-auth-feature-icon"><i class="fa-solid fa-gamepad"></i></span>
+                    <span><b>Games & Entertainment</b><small>Discover the games available on the platform</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+                <div class="vp-auth-feature">
+                    <span class="vp-auth-feature-icon"><i class="fa-solid fa-wallet"></i></span>
+                    <span><b>Account & Payments</b><small>Manage your balance and account activity</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
 
-                <!-- 1. LIVE TRACKER -->
+            <div class="vp-auth-note"><i class="fa-solid fa-shield-halved"></i><span><b>Your account, your control.</b><small>Use your registered email and keep your password private.</small></span></div>
+        </section>
+
+        <section class="auth-container vp-auth-card" aria-label="Sign in or create an account">
+            <div class="vp-auth-card-heading">
+                <div class="vp-auth-card-mark"><i class="fa-solid fa-user-lock"></i></div>
+                <div class="vp-auth-card-copy">
+                    <h2>Welcome back</h2>
+                    <p>Enter your details to access your account.</p>
+                </div>
+            </div>
+
+            <div class="auth-tabs vp-auth-tabs">
+                <button id="tabLogin" class="auth-tab-btn active" type="button" onclick="switchAuthTab('login')">Sign In</button>
+                <button id="tabRegister" class="auth-tab-btn" type="button" onclick="switchAuthTab('register')">Create Account</button>
+            </div>
+
+            <div class="vp-auth-form-fields">
+                <label class="vp-auth-field-label" for="authUsername">Username</label>
+                <input type="text" id="authUsername" class="modal-input" placeholder="Choose a username" autocomplete="username" style="margin-top:0; display:none;">
+
+                <label class="vp-auth-field-label" for="authEmail">Email address</label>
+                <div class="vp-auth-input-wrap">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="authEmail" class="modal-input" placeholder="you@example.com" autocomplete="email">
+                </div>
+
+                <label class="vp-auth-field-label" for="authPassword">Password</label>
+                <div class="password-wrapper vp-auth-input-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="authPassword" class="modal-input" placeholder="Enter your password" autocomplete="current-password" style="padding-right:48px;">
+                    <button id="authPassEye" class="vp-auth-eye" type="button" aria-label="Show password" onclick="const p=document.getElementById('authPassword'); p.type=p.type==='password'?'text':'password'; this.classList.toggle('fa-eye-slash'); this.classList.toggle('fa-eye');"><i class="fa-solid fa-eye"></i></button>
+                </div>
+
+                <label class="vp-auth-field-label" for="authReferralInput">Referral code <span>(optional)</span></label>
+                <div class="vp-auth-input-wrap">
+                    <i class="fa-solid fa-ticket"></i>
+                    <input type="text" id="authReferralInput" class="modal-input" placeholder="Enter referral code">
+                </div>
+            </div>
+
+            <div class="vp-auth-options">
+                <label><input type="checkbox" id="authRememberDevice" checked> <span>Remember me</span></label>
+                <a href="javascript:void(0)" onclick="openForgotPasswordModal()">Forgot password?</a>
+            </div>
+
+            <button class="buy-plan-btn vp-auth-submit" type="button" onclick="handleAuthAction()">Continue <i class="fa-solid fa-arrow-right"></i></button>
+
+            <div class="vp-auth-divider"><span>OR</span></div>
+            <button class="google-auth-btn vp-auth-google" type="button" onclick="executeGoogleAuthenticationLink()">
+                <img src="https://img.icons8.com/color/48/000000/google-logo.png" width="19" alt=""> Continue with Google
+            </button>
+            <p class="vp-auth-terms">By continuing, you agree to use the platform responsibly and keep your sign-in details secure.</p>
+        </section>
+    </main>
+    <footer class="vp-auth-footer">© Vestify Pro · Secure account access</footer>
+</div>
+
+<!-- 1. LIVE TRACKER -->
                 <div id="adminTrackerSection">
                     <h5 style="font-size: 13px; color: #38bdf8; margin-bottom: 10px;"><i class="fa-solid fa-satellite-dish"></i> Active Online Users</h5>
                     <div id="adminLiveTrackerFeed" style="font-size: 12px; display: flex; flex-direction: column; gap: 8px;">Scanning active users...</div>
@@ -10963,6 +10880,95 @@ window.authenticateAdminSystemKey = function() {
   #authScreen *, #authScreen *::before, #authScreen *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 </style>
+<style id="vp-auth-premium-layout">
+#authScreen.vp-auth-modern{
+  --auth-ink:#101b32;--auth-muted:#71809a;--auth-blue:#2563eb;--auth-cyan:#38bdf8;
+  position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;z-index:99999;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:18px;padding:clamp(18px,3vh,34px) clamp(16px,4vw,54px) 24px;
+  overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+  background:radial-gradient(ellipse at 12% 12%,rgba(56,189,248,.20),transparent 35%),
+             radial-gradient(ellipse at 90% 86%,rgba(37,99,235,.14),transparent 34%),
+             linear-gradient(135deg,#f8fbff 0%,#edf5ff 52%,#f4f8ff 100%);
+  color:var(--auth-ink);
+}
+#authScreen.vp-auth-modern .vp-auth-orb{position:fixed;pointer-events:none;border-radius:50%;filter:blur(1px);z-index:0}
+#authScreen.vp-auth-modern .vp-auth-orb-one{width:270px;height:270px;top:-130px;right:12%;background:rgba(56,189,248,.13)}
+#authScreen.vp-auth-modern .vp-auth-orb-two{width:340px;height:340px;bottom:-200px;left:-100px;background:rgba(37,99,235,.09)}
+#authScreen.vp-auth-modern .vp-auth-ticker{position:relative;z-index:2;flex:0 0 auto;width:min(100%,1120px);max-width:1120px;min-height:38px;margin:0 auto;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.78);border:1px solid #dce8f7;box-shadow:0 5px 18px rgba(31,72,130,.05);color:#52647f;font-size:11px}
+#authScreen.vp-auth-modern .vp-auth-layout{position:relative;z-index:2;width:min(100%,1120px);margin:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.85fr);align-items:center;gap:clamp(32px,7vw,92px)}
+#authScreen.vp-auth-modern .vp-auth-intro{padding:20px 0;color:var(--auth-ink)}
+#authScreen.vp-auth-modern .vp-auth-brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:900;letter-spacing:1.5px;color:#172b4d;margin-bottom:clamp(36px,7vh,72px)}
+#authScreen.vp-auth-modern .vp-auth-brand b{color:#2563eb}
+#authScreen.vp-auth-modern .vp-auth-brand-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:19px;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:0 9px 22px rgba(37,99,235,.22)}
+#authScreen.vp-auth-modern .vp-auth-eyebrow{display:flex;align-items:center;gap:9px;color:#2563eb;font-size:10px;font-weight:900;letter-spacing:1.7px;margin-bottom:17px}
+#authScreen.vp-auth-modern .vp-auth-eyebrow span{width:23px;height:2px;background:#38bdf8;border-radius:3px}
+#authScreen.vp-auth-modern .vp-auth-intro h1{font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-spacing:-2px;font-weight:900;color:#12213b;margin:0 0 18px}
+#authScreen.vp-auth-modern .vp-auth-intro h1 em{font-style:normal;color:#2563eb}
+#authScreen.vp-auth-modern .vp-auth-lead{max-width:490px;color:#65758e;font-size:14px;line-height:1.8;margin:0 0 30px}
+#authScreen.vp-auth-modern .vp-auth-feature-list{display:grid;gap:10px;max-width:490px}
+#authScreen.vp-auth-modern .vp-auth-feature{display:flex;align-items:center;gap:13px;padding:13px 15px;border:1px solid rgba(213,226,244,.9);border-radius:15px;background:rgba(255,255,255,.62);box-shadow:0 5px 16px rgba(31,72,130,.035)}
+#authScreen.vp-auth-modern .vp-auth-feature-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:11px;background:#eaf4ff;color:#2672d8;font-size:15px}
+#authScreen.vp-auth-modern .vp-auth-feature>span:nth-child(2){display:grid;gap:3px;flex:1}
+#authScreen.vp-auth-modern .vp-auth-feature b{font-size:12px;color:#243653}
+#authScreen.vp-auth-modern .vp-auth-feature small{font-size:10px;color:#7c8ba2}
+#authScreen.vp-auth-modern .vp-auth-feature>i{font-size:11px;color:#9aabc1}
+#authScreen.vp-auth-modern .vp-auth-note{display:flex;align-items:center;gap:11px;margin-top:26px;color:#2672d8}
+#authScreen.vp-auth-modern .vp-auth-note>i{font-size:19px}
+#authScreen.vp-auth-modern .vp-auth-note span{display:grid;gap:3px}
+#authScreen.vp-auth-modern .vp-auth-note b{font-size:11px;color:#334766}
+#authScreen.vp-auth-modern .vp-auth-note small{font-size:10px;color:#8290a5}
+#authScreen.vp-auth-modern .vp-auth-card{width:100%;max-width:440px;justify-self:end;box-sizing:border-box;margin:0;padding:clamp(23px,3vw,34px);border:1px solid rgba(219,231,247,.95);border-radius:25px;background:rgba(255,255,255,.94);box-shadow:0 24px 70px rgba(35,69,115,.13),0 3px 12px rgba(35,69,115,.05);backdrop-filter:blur(20px);text-align:left;color:#172b4d}
+#authScreen.vp-auth-modern .vp-auth-card-heading{display:flex;align-items:center;gap:13px;margin-bottom:24px}
+#authScreen.vp-auth-modern .vp-auth-card-mark{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:#eaf4ff;color:#2563eb;font-size:18px}
+#authScreen.vp-auth-modern .vp-auth-card-copy h2{font-size:21px;line-height:1.25;font-weight:850;color:#172b4d;margin:0}
+#authScreen.vp-auth-modern .vp-auth-card-copy p{font-size:11px;color:#7b8aa1;margin:5px 0 0}
+#authScreen.vp-auth-modern .vp-auth-tabs{display:flex;gap:5px;margin:0 0 22px;padding:5px;border-radius:12px;background:#f0f5fc}
+#authScreen.vp-auth-modern .vp-auth-tabs .auth-tab-btn{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;color:#71809a;font-size:12px;font-weight:750;cursor:pointer}
+#authScreen.vp-auth-modern .vp-auth-tabs .auth-tab-btn.active{background:#fff;color:#2563eb;box-shadow:0 3px 10px rgba(31,72,130,.10)}
+#authScreen.vp-auth-modern .vp-auth-form-fields{display:grid;gap:9px}
+#authScreen.vp-auth-modern .vp-auth-field-label{margin-top:4px;color:#344765;font-size:11px;font-weight:750}
+#authScreen.vp-auth-modern .vp-auth-field-label span{font-weight:500;color:#91a0b5}
+#authScreen.vp-auth-modern .vp-auth-input-wrap{position:relative;width:100%;display:flex;align-items:center}
+#authScreen.vp-auth-modern .vp-auth-input-wrap>i:first-child{position:absolute;left:14px;z-index:1;color:#91a2ba;font-size:13px;pointer-events:none}
+#authScreen.vp-auth-modern .vp-auth-input-wrap .modal-input{width:100%;height:47px;min-height:47px;margin:0;padding:0 42px 0 40px;border:1px solid #dfe8f3;border-radius:11px;background:#fbfdff;color:#172b4d;font-size:12px;outline:none;box-shadow:none}
+#authScreen.vp-auth-modern .vp-auth-input-wrap .modal-input:focus{border-color:#65a8f5;background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.09)}
+#authScreen.vp-auth-modern #authUsername{height:47px;min-height:47px;margin:0;padding:0 13px;border:1px solid #dfe8f3;border-radius:11px;background:#fbfdff;color:#172b4d;font-size:12px}
+#authScreen.vp-auth-modern .vp-auth-eye{position:absolute;right:10px;z-index:2;width:30px;height:30px;border:0;background:transparent;color:#8798b0;cursor:pointer}
+#authScreen.vp-auth-modern .vp-auth-options{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 19px;font-size:10px}
+#authScreen.vp-auth-modern .vp-auth-options label{display:flex;align-items:center;gap:7px;color:#687993;cursor:pointer}
+#authScreen.vp-auth-modern .vp-auth-options input{accent-color:#2563eb}
+#authScreen.vp-auth-modern .vp-auth-options a{color:#2563eb;font-weight:750;text-decoration:none}
+#authScreen.vp-auth-modern .vp-auth-submit{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:49px;margin:0;padding:12px 16px;border:0;border-radius:12px;background:linear-gradient(110deg,#2563eb,#168bdc);color:#fff;font-size:13px;font-weight:800;letter-spacing:.2px;box-shadow:0 9px 20px rgba(37,99,235,.22);cursor:pointer}
+#authScreen.vp-auth-modern .vp-auth-submit i{transition:transform .2s}
+#authScreen.vp-auth-modern .vp-auth-submit:hover i{transform:translateX(3px)}
+#authScreen.vp-auth-modern .vp-auth-divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:#a0aec0;font-size:9px;font-weight:800;letter-spacing:1px}
+#authScreen.vp-auth-modern .vp-auth-divider:before,#authScreen.vp-auth-modern .vp-auth-divider:after{content:"";height:1px;flex:1;background:#e8eef6}
+#authScreen.vp-auth-modern .vp-auth-google{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:0;padding:10px;border:1px solid #dfe8f3;border-radius:11px;background:#fff;color:#344765;font-size:12px;font-weight:750;box-shadow:none}
+#authScreen.vp-auth-modern .vp-auth-terms{margin:17px 5px 0;text-align:center;color:#9aa7b9;font-size:9px;line-height:1.6}
+#authScreen.vp-auth-modern .vp-auth-footer{position:relative;z-index:2;flex:0 0 auto;width:100%;text-align:center;color:#9aa9bd;font-size:10px;padding:2px 0 4px}
+@media(max-width:800px){
+ #authScreen.vp-auth-modern{gap:14px;padding:14px 14px max(22px,env(safe-area-inset-bottom))}
+ #authScreen.vp-auth-modern .vp-auth-layout{grid-template-columns:1fr;gap:16px;width:min(100%,520px);margin:0 auto}
+ #authScreen.vp-auth-modern .vp-auth-intro{padding:8px 2px 0}
+ #authScreen.vp-auth-modern .vp-auth-brand{margin-bottom:23px}
+ #authScreen.vp-auth-modern .vp-auth-intro h1{font-size:clamp(32px,8vw,45px);letter-spacing:-1.3px}
+ #authScreen.vp-auth-modern .vp-auth-lead{font-size:12px;margin-bottom:17px;line-height:1.65}
+ #authScreen.vp-auth-modern .vp-auth-feature-list{grid-template-columns:1fr;gap:7px}
+ #authScreen.vp-auth-modern .vp-auth-feature{padding:10px 12px}
+ #authScreen.vp-auth-modern .vp-auth-feature-icon{width:34px;height:34px;flex-basis:34px}
+ #authScreen.vp-auth-modern .vp-auth-note{margin-top:14px}
+ #authScreen.vp-auth-modern .vp-auth-card{justify-self:stretch;max-width:none;padding:22px 18px;border-radius:21px}
+ #authScreen.vp-auth-modern .vp-auth-ticker{font-size:10px}
+}
+@media(max-width:380px){
+ #authScreen.vp-auth-modern{padding-left:10px;padding-right:10px}
+ #authScreen.vp-auth-modern .vp-auth-card{padding:19px 14px}
+ #authScreen.vp-auth-modern .vp-auth-intro h1{font-size:31px}
+}
+@media(prefers-reduced-motion:reduce){#authScreen.vp-auth-modern *{transition:none!important;animation:none!important}}
+</style>
+
 
 
 </body>
