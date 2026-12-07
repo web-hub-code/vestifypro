@@ -2294,22 +2294,22 @@
 
     <!-- PAGE 2B: CASINO GAMES HUB (DRAGON TIGER, ANDAR BAHAR, MINES) -->
     <div id="pageGamesHub" class="app-view-page">
-        <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:16px; padding:12px 14px; margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+        <div id="vpGamesHubWalletCard" style="background:linear-gradient(145deg,#172a38,#101b25); border:1px solid #405666; border-radius:16px; padding:12px 14px; margin-top:14px; display:flex; justify-content:space-between; align-items:center; color:#f4f8fb;">
             <div>
-                <span style="font-size:10px; color:var(--text-muted); font-weight:700;">SHARED GAME WALLET</span>
-                <h4 style="font-size:16px; color:var(--sky-primary); font-weight:800;">Rs. <span id="hubSharedBalanceLbl">0.00</span></h4>
+                <span style="display:block;font-size:10px;color:#c3d3df;font-weight:800;letter-spacing:.6px;">SHARED GAME WALLET</span>
+                <h4 style="font-size:18px;color:#ffffff;font-weight:900;margin:5px 0 0;">Rs. <span id="hubSharedBalanceLbl" style="color:#ffffff;">0.00</span></h4>
             </div>
-            <button class="buy-plan-btn" onclick="openDepositModal()" style="padding:7px 14px; font-size:11px;">+ Add Funds</button>
+            <button class="buy-plan-btn" onclick="openDepositModal()" style="padding:9px 15px; font-size:12px; color:#ffffff; background:#197eaa; border:1px solid #53b8df; border-radius:11px; font-weight:800;">+ Add Funds</button>
         </div>
 
-        <section class="vp-casino-floor-intro" aria-label="Casino game lobby">
-            <div class="vp-casino-floor-mark"><i class="fa-solid fa-clover"></i></div>
-            <div class="vp-casino-floor-copy">
-                <span>VESTIFY PRO · GAME LOBBY</span>
-                <h2>Choose your table</h2>
-                <p>Pick a game, review the round and controls, then make your selection.</p>
+        <section class="vp-casino-floor-intro" aria-label="Casino game lobby" style="background:linear-gradient(125deg,#142b3c,#102131 65%,#15364a);border:1px solid #42677e;border-radius:17px;color:#f5f9fc;padding:14px;margin:10px 0 12px;box-shadow:0 8px 22px rgba(0,0,0,.22);">
+            <div class="vp-casino-floor-mark" style="background:#23617c;color:#ffffff;"><i class="fa-solid fa-clover"></i></div>
+            <div class="vp-casino-floor-copy" style="min-width:0;">
+                <span style="display:block;color:#9de4ff;font-size:10px;font-weight:900;letter-spacing:1px;">VESTIFY PRO · GAME LOBBY</span>
+                <h2 style="color:#ffffff;font-size:21px;font-weight:900;line-height:1.2;margin:5px 0;">Choose your game</h2>
+                <p style="color:#d2e0e9;font-size:12px;line-height:1.45;margin:0;">Select a game below to view its table and place your bet.</p>
             </div>
-            <div class="vp-casino-floor-count"><i class="fa-solid fa-layer-group"></i> 5 GAMES</div>
+            <div class="vp-casino-floor-count" style="background:#243d4d;color:#e8f7ff;border:1px solid #58788c;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:900;white-space:nowrap;"><i class="fa-solid fa-layer-group"></i> 5 GAMES</div>
         </section>
 
         <div class="games-hub-tabs">
@@ -9375,14 +9375,16 @@ window.authenticateAdminSystemKey = function() {
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "vp-game-back-home-btn";
-    btn.innerHTML = '<i class="fa-solid fa-arrow-left"></i><span>Back to Home</span>';
+    btn.style.cssText = "display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 14px;background:#1c536d;color:#ffffff;border:1px solid #66c8ec;border-radius:12px;font-size:14px;font-weight:900;line-height:1.2;box-shadow:0 4px 12px rgba(0,0,0,.18);";
+    btn.innerHTML = '<i class="fa-solid fa-arrow-left" style="color:#ffffff"></i><span style="color:#ffffff">Back to Home</span>';
     btn.onclick = function() {
       window.vpReturnDirectlyHome(label);
     };
 
     var tag = document.createElement("span");
     tag.className = "vp-game-back-tag";
-    tag.innerHTML = '<i class="fa-solid fa-gamepad"></i> ' + label;
+    tag.style.cssText = "display:inline-flex;align-items:center;gap:6px;color:#bfeaff;font-size:11px;font-weight:900;letter-spacing:.5px;";
+    tag.innerHTML = '<i class="fa-solid fa-gamepad" style="color:#8bdcff"></i> ' + label;
 
     bar.appendChild(btn);
     bar.appendChild(tag);
@@ -14665,6 +14667,24 @@ html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-google{backgrou
  #pageGamesHub #gamePaneMines .casino-table-felt,
  #pageGamesHub #gamePaneMC .casino-table-felt,
  #pageGamesHub #gamePaneHT .casino-table-felt{padding:9px!important}
+}
+</style>
+<style id="vp-games-hub-lobby-explicit-contrast-v41">
+#pageGamesHub #vpGamesHubWalletCard{background:linear-gradient(145deg,#172a38,#101b25)!important;color:#f4f8fb!important}
+#pageGamesHub #vpGamesHubWalletCard span,#pageGamesHub #vpGamesHubWalletCard h4{color:#fff!important}
+#pageGamesHub .vp-casino-floor-intro{background:linear-gradient(125deg,#142b3c,#102131 65%,#15364a)!important;color:#f5f9fc!important}
+#pageGamesHub .vp-casino-floor-copy span{color:#9de4ff!important}
+#pageGamesHub .vp-casino-floor-copy h2{color:#fff!important}
+#pageGamesHub .vp-casino-floor-copy p{color:#d2e0e9!important}
+#pageGamesHub .vp-casino-floor-count{color:#e8f7ff!important}
+#pageGamesHub .vp-game-top-back-bar{background:#17232d!important;border:1px solid #405666!important;border-radius:14px!important;padding:10px!important}
+#pageGamesHub .vp-game-back-home-btn{background:#1c536d!important;color:#fff!important;border:1px solid #66c8ec!important}
+#pageGamesHub .vp-game-back-tag{color:#bfeaff!important}
+@media(max-width:600px){
+ #pageGamesHub #vpGamesHubWalletCard{padding:11px!important}
+ #pageGamesHub .vp-casino-floor-intro{padding:12px!important;gap:9px!important}
+ #pageGamesHub .vp-casino-floor-copy h2{font-size:19px!important}
+ #pageGamesHub .vp-casino-floor-copy p{font-size:12px!important}
 }
 </style>
 </body>
