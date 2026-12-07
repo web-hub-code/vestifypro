@@ -14791,6 +14791,87 @@ html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane .casino-table
   color:#f4f7fa;
 }
 </style>
+<style id="vp-light-theme-lobby-and-game-surfaces-v46">
+/* Light theme: readable light lobby and control surfaces. Dark game stages stay dark. */
+html:not([data-theme="dark"]) body #pageGamesHub{
+  color:#173247!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub #vpGamesHubWalletCard{
+  background:#ffffff!important;border:1px solid #bfd8e7!important;color:#173247!important;
+  box-shadow:0 3px 12px rgba(23,50,71,.08)!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub #vpGamesHubWalletCard span,
+html:not([data-theme="dark"]) body #pageGamesHub #vpGamesHubWalletCard h4{
+  color:#173247!important;-webkit-text-fill-color:#173247!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub #vpGamesHubWalletCard button{
+  background:#247eae!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .vp-casino-floor-intro{
+  background:#ffffff!important;border:1px solid #bfd8e7!important;color:#173247!important;
+  box-shadow:0 3px 12px rgba(23,50,71,.08)!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .vp-casino-floor-copy :is(span,h1,h2,h3,p){
+  color:#173247!important;-webkit-text-fill-color:#173247!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .vp-casino-floor-count{
+  background:#eaf5fb!important;border:1px solid #bfd8e7!important;color:#24536e!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .vp-casino-floor-mark{
+  background:#e3f3fb!important;color:#176b99!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .vp-game-top-back-bar{
+  background:#ffffff!important;border:1px solid #bfd8e7!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .vp-game-back-home-btn{
+  background:#247eae!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .vp-game-back-tag{
+  color:#24536e!important;-webkit-text-fill-color:#24536e!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .games-hub-tabs .game-hub-tab-btn{
+  background:#ffffff!important;color:#29485e!important;border:1px solid #c5dce9!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .games-hub-tabs .game-hub-tab-btn span{
+  color:#29485e!important;-webkit-text-fill-color:#29485e!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .games-hub-tabs .game-hub-tab-btn.active{
+  background:#e5f4fc!important;border-color:#247eae!important;color:#145b83!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .games-hub-tabs .game-hub-tab-btn.active span{
+  color:#145b83!important;-webkit-text-fill-color:#145b83!important;
+}
+/* Ordinary controls/cards inside each game use white surfaces and dark copy. */
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane{
+  color:#173247!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane :is(label,.vp-pro-hist-title,.vp-pro-hist-title *, .section-title){
+  color:#29485e!important;-webkit-text-fill-color:#29485e!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane :is(.vp-standard-chip-tray,.vp-av-parity-bar,#vpDtExtras,#vpAbExtras,.vp-pro-hist,.live-table-bets-box){
+  background:#ffffff!important;color:#173247!important;border:1px solid #c5dce9!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane :is(.vp-standard-chip-tray,.vp-av-parity-bar,#vpDtExtras,#vpAbExtras,.vp-pro-hist,.live-table-bets-box) :is(label,span,p,small,b,strong,div){
+  color:#29485e!important;-webkit-text-fill-color:#29485e!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane :is(input,select,textarea){
+  background:#ffffff!important;color:#173247!important;-webkit-text-fill-color:#173247!important;border:1px solid #b9d7e8!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane :is(input,select,textarea)::placeholder{
+  color:#607b8e!important;-webkit-text-fill-color:#607b8e!important;opacity:1!important;
+}
+/* Preserve the intentional dark casino/table artwork and its light lettering. */
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane :is(.casino-table-felt,.mc-jili-stage,.vp-3d-creature-arena){
+  color:#f4f7fa!important;
+}
+html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane .casino-table-felt :is(h1,h2,h3,h4,h5,h6,p,small,label,span){
+  color:inherit;
+}
+@media(max-width:600px){
+ html:not([data-theme="dark"]) body #pageGamesHub .vp-casino-floor-intro{padding:12px!important}
+ html:not([data-theme="dark"]) body #pageGamesHub .vp-casino-floor-copy h2{font-size:19px!important}
+}
+</style>
 </body>
 
 </html>
