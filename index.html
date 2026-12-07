@@ -1525,6 +1525,10 @@
             <i class="fa-solid fa-bolt" style="color:var(--sky-primary);"></i>
             <span id="liveSocialProofText" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Loading live payouts...</span>
         </div>
+        <div id="vpCommunityActivityPreview" role="status" aria-live="polite" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 16px 0;padding:10px 13px;border:1px solid rgba(56,189,248,.3);border-radius:13px;background:linear-gradient(110deg,rgba(14,165,233,.12),rgba(16,185,129,.08));font-size:11px;">
+            <span style="display:flex;align-items:center;gap:8px;color:var(--text-main);font-weight:700;"><i class="fa-solid fa-users" style="color:var(--sky-primary);"></i> Community activity preview</span>
+            <span style="text-align:right;"><b id="vpCommunityActivityCount" style="font-size:16px;color:var(--sky-primary);font-variant-numeric:tabular-nums;">200</b><br><small style="color:var(--text-muted);font-size:9px;">Demo count · not live users</small></span>
+        </div>
 
         <div class="stats-dashboard">
             <span class="live-tag"><i class="fa-solid fa-satellite-dish"></i> Live Earning Active</span>
@@ -10848,6 +10852,18 @@ window.authenticateAdminSystemKey = function() {
     startUnreadListener();
   });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && document.querySelector("#communityChatModal.modal-open")) markChatRead(); });
+})();
+</script>
+
+<script id="vpCommunityActivityPreviewScript">
+(function () {
+  const countEl = document.getElementById("vpCommunityActivityCount");
+  if (!countEl) return;
+  function refreshCommunityPreview() {
+    countEl.textContent = String(Math.floor(Math.random() * 801) + 200);
+    window.setTimeout(refreshCommunityPreview, 18000 + Math.floor(Math.random() * 17000));
+  }
+  refreshCommunityPreview();
 })();
 </script>
 
