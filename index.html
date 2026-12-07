@@ -254,8 +254,8 @@
         .poker-chip { aspect-ratio: 1; border-radius: 50%; border: 3px dashed rgba(255,255,255,0.75); font-size: 10px; font-weight: 800; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s, box-shadow 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.35); }
         .poker-chip.selected { transform: translateY(-4px) scale(1.08); box-shadow: 0 0 0 3px #eab308, 0 6px 14px rgba(234,179,8,0.5); }
 
-        .ab-cards-track { display: flex; gap: 4px; overflow-x: auto; min-height: 44px; padding: 6px; background: rgba(0,0,0,0.28); border-radius: 10px; align-items: center; margin-top: 6px; }
-        .mini-deal-card { min-width: 30px; height: 40px; background: #fff; border-radius: 6px; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+        .ab-cards-track { display: flex; justify-content: center; align-items: center; overflow: hidden; min-width: 0; min-height: 76px; height: 76px; padding: 5px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; margin-top: 6px; }
+        .mini-deal-card { width: 46px; min-width: 46px; height: 64px; background: #fff; border-radius: 7px; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
 
         /* MINES 5x5 GRID */
         .mines-grid-5x5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; background: var(--bg-sub); border: 1px solid var(--border-color); padding: 12px; border-radius: 20px; }
@@ -2458,7 +2458,7 @@
                 <!-- Joker Center Card -->
                 <div style="display:flex; flex-direction:column; align-items:center; margin-bottom:10px;">
                     <span style="font-size:10px; font-weight:800; color:#fde68a; letter-spacing:0.6px; margin-bottom:4px;">JOKER (MIDDLE CARD)</span>
-                    <div id="abJokerCardSlot" class="playing-card-slot" style="width:64px; height:88px;"><i class="fa-solid fa-crown" style="font-size:20px; color:#eab308;"></i></div>
+                    <div id="abJokerCardSlot" class="playing-card-slot ab-joker-card-slot" style="width:72px; height:100px;"><div class="card-placeholder"><i class="fa-solid fa-crown" style="font-size:24px;color:#eab308;"></i><span>JOKER</span></div></div>
                 </div>
 
                 <!-- Dealt Cards Tracks -->
@@ -3563,11 +3563,12 @@ let cachedBonusHistoryLogs = [];
                             if (cardIndex < 0) cardIndex = deck.length - 1;
                             const card = deck.splice(cardIndex, 1)[0];
                             const track = side === "andar" ? andarTrack : baharTrack;
+                            // Keep only the latest revealed card on each side so the table never overflows.
                             const cardEl = document.createElement("div");
                             cardEl.className = "mini-deal-card card-3d-wrap";
+                            cardEl.setAttribute("aria-label", `${side.toUpperCase()} card ${card.label}${card.suit}`);
                             cardEl.innerHTML = makeCasinoCardMarkup(card, true);
-                            track.appendChild(cardEl);
-                            track.scrollLeft = track.scrollWidth;
+                            track.replaceChildren(cardEl);
                             const inner = cardEl.querySelector(".card-3d-inner");
                             requestAnimationFrame(() => requestAnimationFrame(() => inner?.classList.add("flipped")));
 
@@ -14872,6 +14873,17 @@ html:not([data-theme="dark"]) body #pageGamesHub .game-module-pane .casino-table
 @media(max-width:600px){
  html:not([data-theme="dark"]) body #pageGamesHub .vp-casino-floor-intro{padding:12px!important}
  html:not([data-theme="dark"]) body #pageGamesHub .vp-casino-floor-copy h2{font-size:19px!important}
+}
+</style>
+<style id="vp-andar-bahar-card-flow-v1">
+#pageGamesHub #gamePaneAB .ab-joker-card-slot{width:72px!important;height:100px!important;min-width:72px;overflow:hidden}
+#pageGamesHub #gamePaneAB .ab-cards-track{height:76px;min-height:76px;overflow:hidden}
+#pageGamesHub #gamePaneAB .mini-deal-card{width:46px;min-width:46px;height:64px}
+#pageGamesHub #gamePaneAB .mini-deal-card .card-3d-wrap,
+#pageGamesHub #gamePaneAB .mini-deal-card .card-3d-inner{width:100%;height:100%}
+@media(max-width:380px){
+ #pageGamesHub #gamePaneAB .ab-cards-track{height:70px;min-height:70px;padding:3px}
+ #pageGamesHub #gamePaneAB .mini-deal-card{width:42px;min-width:42px;height:60px}
 }
 </style>
 </body>
