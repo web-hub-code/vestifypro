@@ -1967,6 +1967,24 @@
               if(el && el.parentNode===taskSection) homePanel.appendChild(el);
             });
           }
+
+          /* Keep the user's active-node, lease-expiry and saved-payout cards on Home. */
+          var earningsPanel=document.createElement('section');
+          earningsPanel.id='vpHomeEarningsOverview';
+          earningsPanel.className='vp-home-earnings-overview';
+          var earningsTitle=document.createElement('h3');
+          earningsTitle.className='section-title';
+          earningsTitle.innerHTML='<i class="fa-solid fa-chart-line"></i> Nodes & Account Earnings';
+          earningsPanel.appendChild(earningsTitle);
+          if(homePanel.parentNode) homePanel.insertAdjacentElement('afterend',earningsPanel);
+          [
+            document.getElementById('myActiveNodesOverview'),
+            document.getElementById('userLeasesDetailedCard'),
+            document.getElementById('savedPayoutAccountsCard')
+          ].forEach(function(el){
+            if(el && el.parentNode===document.getElementById('vpMoreNodesSection')) earningsPanel.appendChild(el);
+          });
+
           moved.forEach(function(el){
             if(el.parentNode===home) host.appendChild(el);
           });
@@ -13577,6 +13595,34 @@ html body .vp-more-page-item:focus-visible{outline:2px solid var(--sky-primary)!
  #pageHome .vp-home-daily-rewards #userGiftCodeInput{font-size:12px!important}
 }
 </style>
+
+<style id="vp-home-earnings-overview-v20">
+#pageHome .vp-home-earnings-overview{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
+ margin:14px 13px 18px!important;padding:14px!important;
+ background:var(--bg-card)!important;color:var(--text-main)!important;
+ border:1px solid var(--border-color)!important;border-radius:18px!important;
+ box-shadow:0 4px 16px rgba(34,91,125,.07)!important;
+}
+#pageHome .vp-home-earnings-overview>.section-title{
+ margin:0 0 2px!important;padding:0!important;color:var(--text-main)!important;
+}
+#pageHome .vp-home-earnings-overview>#myActiveNodesOverview,
+#pageHome .vp-home-earnings-overview>#userLeasesDetailedCard,
+#pageHome .vp-home-earnings-overview>#savedPayoutAccountsCard{
+ min-width:0!important;width:100%!important;margin:0!important;
+}
+#pageHome .vp-home-earnings-overview>#myActiveNodesOverview{
+ background:#f2f9fd!important;color:#173b52!important;border-color:#b9d7e8!important;
+}
+html[data-theme="dark"] #pageHome .vp-home-earnings-overview>#myActiveNodesOverview{
+ background:var(--bg-sub)!important;color:var(--text-main)!important;border-color:var(--border-color)!important;
+}
+@media(max-width:420px){
+ #pageHome .vp-home-earnings-overview{margin-left:10px!important;margin-right:10px!important;padding:11px!important}
+}
+</style>
+
 
 </body>
 
