@@ -10855,6 +10855,116 @@ window.authenticateAdminSystemKey = function() {
 
 
 
+
+<style id="vp-modern-scrollable-auth">
+/* Modern, touch-friendly authentication page. Existing auth fields and handlers stay intact. */
+#authScreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  padding: max(22px, env(safe-area-inset-top)) 16px max(38px, env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-block: 20px 36px;
+}
+#authScreen .auth-bg-slider,
+#authScreen .auth-bg-overlay { position: fixed; }
+#authScreen > .auth-live-payout-strip,
+#authScreen > .auth-container {
+  flex: 0 0 auto;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+#authScreen > .auth-live-payout-strip {
+  max-width: 490px;
+  min-height: 40px;
+  margin-top: 2px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, .12);
+}
+#authScreen .auth-container {
+  max-width: 490px;
+  padding: clamp(22px, 4vw, 32px) clamp(18px, 4vw, 30px);
+  margin-top: 0;
+  margin-bottom: 10px;
+  border: 1px solid rgba(56, 189, 248, .38);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, .97);
+  box-shadow: 0 24px 70px rgba(3, 35, 67, .2), 0 4px 18px rgba(14, 165, 233, .12);
+  text-align: center;
+}
+#authScreen .auth-container > h2 { margin-top: 4px; font-size: 23px !important; letter-spacing: 1.2px !important; }
+#authScreen .auth-container > p { font-size: 12px !important; line-height: 1.5; }
+#authScreen .auth-stats-bar { gap: 8px; padding: 13px 8px; border-radius: 16px; }
+#authScreen .auth-stat-item b { font-size: clamp(12px, 3vw, 15px); }
+#authScreen .auth-stat-item span { font-size: 9px; letter-spacing: .25px; }
+#authScreen .auth-feature-pills { gap: 8px; margin: 14px 0; }
+#authScreen .auth-pill-box { min-width: 0; padding: 11px 5px; border-radius: 14px; }
+#authScreen .auth-pill-box b { font-size: 11px; line-height: 1.45; }
+#authScreen .auth-pill-box span { display: block; margin-top: 3px; font-size: 9px; line-height: 1.35; }
+#authScreen .auth-promo-banner { min-height: 40px; padding: 10px 12px; border-radius: 13px; line-height: 1.45; }
+#authScreen .auth-tabs { position: sticky; top: 0; z-index: 3; padding: 5px; border: 1px solid rgba(14,165,233,.12); border-radius: 15px; }
+#authScreen .auth-tab-btn { min-height: 43px; font-size: 13px; }
+#authScreen .modal-input {
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 13px;
+  font-size: 14px;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+#authScreen .modal-input:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14,165,233,.13);
+  background: #fff;
+}
+#authScreen .password-wrapper .modal-input { padding-right: 44px; }
+#authScreen .password-wrapper #authPassEye { top: 50% !important; }
+#authScreen .auth-container > button.buy-plan-btn {
+  min-height: 49px;
+  border-radius: 14px !important;
+  font-size: 13px !important;
+  box-shadow: 0 8px 22px rgba(14,165,233,.28) !important;
+}
+#authScreen .google-auth-btn { min-height: 47px; border-radius: 13px; font-size: 13px; }
+#authScreen .auth-container > div[style*="How Vestify Pro Works"] { line-height: 1.45; }
+#authScreen .auth-container img { max-width: 100%; }
+#authScreen .auth-container > div[style*="Platform & Mining Gallery"] + div img { transition: transform .25s ease; }
+#authScreen .auth-container > div[style*="Platform & Mining Gallery"] + div > div { min-height: 88px; }
+@media (max-width: 520px) {
+  #authScreen { padding-left: 12px; padding-right: 12px; }
+  #authScreen .auth-container { border-radius: 23px; padding: 21px 16px 24px; }
+  #authScreen .auth-feature-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  #authScreen .auth-pill-box b { font-size: 10px; }
+  #authScreen .auth-pill-box span { font-size: 8px; }
+  #authScreen .auth-container > div[style*="grid-template-columns:repeat(3, 1fr)"] { grid-template-columns: 1fr !important; }
+  #authScreen .auth-container > div[style*="grid-template-columns:repeat(2, 1fr)"] > div { height: 100px !important; }
+}
+@media (max-width: 360px) {
+  #authScreen .auth-stats-bar { gap: 4px; padding: 10px 4px; }
+  #authScreen .auth-stat-item b { font-size: 11px; }
+  #authScreen .auth-stat-item span { font-size: 8px; }
+  #authScreen .auth-container { padding-left: 13px; padding-right: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #authScreen *, #authScreen *::before, #authScreen *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+
+
 </body>
 
 </html>
