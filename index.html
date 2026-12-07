@@ -1444,6 +1444,41 @@
             </div>
         </div>
 
+        <!-- PREMIUM GAMING VISUAL LOBBY -->
+        <section id="vpGamingVisualLobby" aria-label="Featured games">
+            <div class="vp-gaming-hero">
+                <div class="vp-gaming-hero-copy">
+                    <span class="vp-gaming-kicker"><i class="fa-solid fa-gamepad"></i> VESTIFY PRO ARCADE</span>
+                    <h2>Choose Your <span>Next Game</span></h2>
+                    <p>Explore the game lobby and jump into your favourite games.</p>
+                    <button type="button" onclick="routeToView('pageGamesHub')" class="vp-gaming-hero-btn">Explore Games <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="vp-gaming-hero-art" aria-hidden="true"></div>
+            </div>
+            <div class="vp-gaming-section-head">
+                <div><span>PLAY YOUR WAY</span><h3>Featured Games</h3></div>
+                <button type="button" onclick="routeToView('pageGamesHub')">View all <i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="vp-game-art-grid">
+                <button type="button" class="vp-game-art-card vp-game-aviator" onclick="routeToView('pageAviator')" aria-label="Open Aviator game">
+                    <span class="vp-game-art-shade"></span><span class="vp-game-art-icon"><i class="fa-solid fa-plane-up"></i></span>
+                    <span class="vp-game-art-info"><b>AVIATOR</b><small>Crash Game</small></span><span class="vp-game-art-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </button>
+                <button type="button" class="vp-game-art-card vp-game-dragon" onclick="routeToView('pageGamesHub');switchCasinoHubGame('dt')" aria-label="Open Dragon Tiger game">
+                    <span class="vp-game-art-shade"></span><span class="vp-game-art-icon"><i class="fa-solid fa-dragon"></i></span>
+                    <span class="vp-game-art-info"><b>DRAGON TIGER</b><small>Card Table</small></span><span class="vp-game-art-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </button>
+                <button type="button" class="vp-game-art-card vp-game-andar" onclick="routeToView('pageGamesHub');switchCasinoHubGame('ab')" aria-label="Open Andar Bahar game">
+                    <span class="vp-game-art-shade"></span><span class="vp-game-art-icon"><i class="fa-solid fa-clone"></i></span>
+                    <span class="vp-game-art-info"><b>ANDAR BAHAR</b><small>Classic Cards</small></span><span class="vp-game-art-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </button>
+                <button type="button" class="vp-game-art-card vp-game-mines" onclick="routeToView('pageGamesHub');switchCasinoHubGame('mines')" aria-label="Open Mines game">
+                    <span class="vp-game-art-shade"></span><span class="vp-game-art-icon"><i class="fa-solid fa-gem"></i></span>
+                    <span class="vp-game-art-info"><b>MINES</b><small>Pick & Reveal</small></span><span class="vp-game-art-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </button>
+            </div>
+        </section>
+
         <!-- LIVE SOCIAL PROOF TICKER -->
         <div class="live-social-ticker">
             <i class="fa-solid fa-bolt" style="color:var(--sky-primary);"></i>
@@ -11133,6 +11168,40 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(77,141,255,.28)!i
  .nav-item span{font-size:7px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+
+
+<style id="vp-gaming-visual-lobby">
+#vpGamingVisualLobby{margin:14px 14px 20px;display:block}
+#vpGamingVisualLobby .vp-gaming-hero{position:relative;isolation:isolate;overflow:hidden;min-height:205px;border-radius:22px;padding:23px 20px;display:flex;align-items:center;background:linear-gradient(105deg,rgba(5,12,29,.98) 0%,rgba(7,22,48,.92) 48%,rgba(5,12,29,.24) 100%),url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85') center 48%/cover;border:1px solid rgba(96,165,250,.28);box-shadow:0 14px 36px rgba(0,0,0,.24)}
+#vpGamingVisualLobby .vp-gaming-hero-copy{position:relative;z-index:2;max-width:70%}
+#vpGamingVisualLobby .vp-gaming-kicker{font-size:9px;letter-spacing:1.8px;font-weight:900;color:#7dd3fc}
+#vpGamingVisualLobby .vp-gaming-hero h2{font-size:clamp(23px,5vw,34px);line-height:1.1;color:#fff;font-weight:900;margin:11px 0 7px}
+#vpGamingVisualLobby .vp-gaming-hero h2 span{color:#60c8ff}
+#vpGamingVisualLobby .vp-gaming-hero p{font-size:11px;line-height:1.6;color:#dbeafe;max-width:260px}
+#vpGamingVisualLobby .vp-gaming-hero-btn{margin-top:15px;border:0;border-radius:10px;padding:10px 14px;background:linear-gradient(100deg,#168cff,#16c4d9);color:#fff;font-size:11px;font-weight:900;box-shadow:0 7px 20px rgba(14,165,233,.3)}
+#vpGamingVisualLobby .vp-gaming-section-head{display:flex;align-items:end;justify-content:space-between;margin:19px 2px 10px}
+#vpGamingVisualLobby .vp-gaming-section-head span{font-size:8px;letter-spacing:1.6px;font-weight:900;color:#38bdf8}
+#vpGamingVisualLobby .vp-gaming-section-head h3{font-size:17px;font-weight:900;color:var(--text-main);margin-top:3px}
+#vpGamingVisualLobby .vp-gaming-section-head button{background:transparent;border:0;color:#60bfff;font-size:10px;font-weight:800;padding:5px}
+#vpGamingVisualLobby .vp-game-art-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#vpGamingVisualLobby .vp-game-art-card{position:relative;isolation:isolate;overflow:hidden;min-height:142px;border:1px solid rgba(148,190,255,.24);border-radius:17px;text-align:left;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;background-color:#101d35;background-position:center;background-size:cover;box-shadow:0 8px 22px rgba(0,0,0,.18);transition:transform .2s ease,border-color .2s ease}
+#vpGamingVisualLobby .vp-game-art-card:active{transform:scale(.98)}
+#vpGamingVisualLobby .vp-game-art-card:focus-visible{outline:2px solid #67d5ff;outline-offset:3px}
+#vpGamingVisualLobby .vp-game-art-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,8,20,.08) 5%,rgba(3,8,20,.35) 43%,rgba(3,8,20,.96) 100%)}
+#vpGamingVisualLobby .vp-game-art-icon{position:absolute;top:12px;left:13px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;background:rgba(6,18,38,.62);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);font-size:15px}
+#vpGamingVisualLobby .vp-game-art-info{display:flex;flex-direction:column;gap:3px;color:#fff}
+#vpGamingVisualLobby .vp-game-art-info b{font-size:12px;letter-spacing:.5px;font-weight:900}
+#vpGamingVisualLobby .vp-game-art-info small{font-size:9px;color:#d4e7ff}
+#vpGamingVisualLobby .vp-game-art-arrow{position:absolute;right:11px;bottom:13px;color:#a5e6ff;font-size:11px}
+#vpGamingVisualLobby .vp-game-aviator{background-image:url('https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=700&q=85')}
+#vpGamingVisualLobby .vp-game-dragon{background-image:url('https://images.unsplash.com/photo-1606167668584-78701c57f13d?auto=format&fit=crop&w=700&q=85')}
+#vpGamingVisualLobby .vp-game-andar{background-image:url('https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=700&q=85')}
+#vpGamingVisualLobby .vp-game-mines{background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85')}
+[data-theme="light"] #vpGamingVisualLobby .vp-gaming-section-head h3{color:#10233f}
+@media(min-width:700px){#vpGamingVisualLobby{margin:18px auto 24px;max-width:1120px;padding:0 18px}#vpGamingVisualLobby .vp-gaming-hero{min-height:245px;padding:32px 34px}#vpGamingVisualLobby .vp-game-art-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#vpGamingVisualLobby .vp-game-art-card{min-height:180px}#vpGamingVisualLobby .vp-gaming-hero-copy{max-width:48%}}
+@media(max-width:380px){#vpGamingVisualLobby .vp-gaming-hero{min-height:185px;padding:17px 14px}#vpGamingVisualLobby .vp-game-art-card{min-height:126px;padding:9px}#vpGamingVisualLobby .vp-game-art-info b{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#vpGamingVisualLobby .vp-game-art-card{transition:none}}
 </style>
 
 </body>
