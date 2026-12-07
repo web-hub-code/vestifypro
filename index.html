@@ -2739,6 +2739,21 @@ let cachedBonusHistoryLogs = [];
            CENTRALIZED GAME WALLET HELPER (SHARED BY AVIATOR, DT, AB, MINES)
            ========================================================================= */
         function placeSharedGameBet(amount) {
+            const gameAvailabilityPanes = [
+                ["dragonTiger", "gamePaneDT", "Dragon Tiger"],
+                ["andarBahar", "gamePaneAB", "Andar Bahar"],
+                ["mines", "gamePaneMines", "Mines"],
+                ["moneyComing", "gamePaneMC", "Money Coming"],
+                ["headTails", "gamePaneHT", "Head & Tails"]
+            ];
+            const activeGame = gameAvailabilityPanes.find(([, paneId]) => {
+                const pane = document.getElementById(paneId);
+                return pane && pane.classList.contains("active");
+            });
+            if (activeGame && systemSettings.gamesEnabled && systemSettings.gamesEnabled[activeGame[0]] === false) {
+                triggerToastDisplay(activeGame[2] + " is paused by Admin. Bets are disabled.");
+                return false;
+            }
             if (!currentUserId) {
                 triggerToastDisplay("Please sign in to play.");
                 return false;
@@ -3657,6 +3672,10 @@ let cachedBonusHistoryLogs = [];
         }
 
         function placeBetOnPanel(panel, isAuto = false) {
+            if (systemSettings.gamesEnabled && systemSettings.gamesEnabled.aviator === false) {
+                if (!isAuto) triggerToastDisplay("Aviator is paused by Admin. Bets are disabled.");
+                return false;
+            }
             if (!currentUserId) { triggerToastDisplay("Please sign in to play."); return false; }
             const pState = aviatorState.panels[panel];
             const input = document.getElementById(panel === 1 ? "aviatorBetAmountInput" : "aviatorBetAmountInput2");
