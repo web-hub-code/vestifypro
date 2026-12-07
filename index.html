@@ -9581,7 +9581,7 @@ window.authenticateAdminSystemKey = function() {
   }
 
   function buildChipSuite() {
-    const targets = ["gamePaneMC", "gamePaneHT", "gamePaneDT", "gamePaneAB"];
+    const targets = ["gamePaneMC", "gamePaneHT"];
     targets.forEach(paneId => {
       const pane = document.getElementById(paneId);
       if (!pane || pane.querySelector(".vp-v55-chip-suite")) return;
