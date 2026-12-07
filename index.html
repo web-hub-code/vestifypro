@@ -1941,6 +1941,32 @@
               if(belongs && el.parentNode) section.appendChild(el);
             });
           });
+          /* Bring the existing daily rewards controls onto Home without cloning IDs or handlers. */
+          var taskSection=document.getElementById('vpMoreTasksSection');
+          var homePanel=document.createElement('section');
+          homePanel.id='vpHomeDailyRewards';
+          homePanel.className='vp-home-daily-rewards';
+          var homePanelTitle=document.createElement('h3');
+          homePanelTitle.className='section-title';
+          homePanelTitle.innerHTML='<i class="fa-solid fa-gift"></i> Daily Rewards';
+          homePanel.appendChild(homePanelTitle);
+          var homeQuick=home.querySelector('.quick-actions');
+          if(homeQuick) homeQuick.insertAdjacentElement('afterend',homePanel);
+          if(taskSection){
+            var dailyHeading=Array.from(taskSection.children).find(function(el){
+              return el.classList.contains('section-title') && /Daily Tasks & Gift Code/.test(el.textContent);
+            });
+            var giftInput=document.getElementById('userGiftCodeInput');
+            var giftWrap=giftInput ? giftInput.parentElement : null;
+            var checkinButton=document.getElementById('btnDailyCheckin');
+            var fbButton=document.getElementById('btnFbTask');
+            var checkinCard=checkinButton ? checkinButton.closest('.task-card') : null;
+            var fbCard=fbButton ? fbButton.closest('.task-card') : null;
+            var spinCard=taskSection.querySelector('.spin-box-card');
+            [dailyHeading,giftWrap,checkinCard,fbCard,spinCard].forEach(function(el){
+              if(el && el.parentNode===taskSection) homePanel.appendChild(el);
+            });
+          }
           moved.forEach(function(el){
             if(el.parentNode===home) host.appendChild(el);
           });
@@ -13520,6 +13546,35 @@ html body .vp-more-page-item:focus-visible{outline:2px solid var(--sky-primary)!
  #pageMore .vp-more-page-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  html body .bottom-nav.vp-primary-bottom-nav{padding-left:6px!important;padding-right:6px!important}
  html body .bottom-nav.vp-primary-bottom-nav .nav-item span{font-size:9px!important}
+}
+</style>
+
+<style id="vp-home-daily-rewards-v19">
+#pageHome .vp-home-daily-rewards{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
+ margin:14px 13px 18px!important;padding:14px!important;
+ background:var(--bg-card)!important;color:var(--text-main)!important;
+ border:1px solid var(--border-color)!important;border-radius:18px!important;
+ box-shadow:0 4px 16px rgba(34,91,125,.07)!important;
+}
+#pageHome .vp-home-daily-rewards>.section-title{margin:0 0 2px!important;padding:0!important}
+#pageHome .vp-home-daily-rewards .section-title{color:var(--text-main)!important}
+#pageHome .vp-home-daily-rewards .task-card,
+#pageHome .vp-home-daily-rewards .spin-box-card{
+ min-width:0!important;margin:0!important;background:var(--bg-card)!important;
+ color:var(--text-main)!important;border:1px solid var(--border-color)!important;
+ border-radius:14px!important;box-shadow:none!important;
+}
+#pageHome .vp-home-daily-rewards .spin-box-card{padding:16px 12px!important}
+#pageHome .vp-home-daily-rewards #luckyBonusWheel{width:116px!important;height:116px!important}
+#pageHome .vp-home-daily-rewards #userGiftCodeInput{min-width:0!important;width:100%!important;color:var(--text-main)!important}
+#pageHome .vp-home-daily-rewards>div:has(>#userGiftCodeInput){display:flex!important;gap:8px!important;margin:0!important;min-width:0!important}
+#pageHome .vp-home-daily-rewards button{cursor:pointer!important;touch-action:manipulation!important}
+@media(max-width:420px){
+ #pageHome .vp-home-daily-rewards{margin-left:10px!important;margin-right:10px!important;padding:11px!important}
+ #pageHome .vp-home-daily-rewards .task-card{gap:8px!important;flex-wrap:wrap!important}
+ #pageHome .vp-home-daily-rewards .task-card .task-info{min-width:0!important;flex:1 1 150px!important}
+ #pageHome .vp-home-daily-rewards #userGiftCodeInput{font-size:12px!important}
 }
 </style>
 
