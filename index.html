@@ -14323,6 +14323,92 @@ html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-google{backgrou
  #gamePaneDT .timer-urgent,#gamePaneAB .timer-urgent{animation:none!important}
 }
 </style>
+
+<style id="vp-casino-mobile-readability-v37">
+/* Mobile-first casino table: restore contrast and make every control legible. */
+#gamePaneDT,#gamePaneAB{
+  color:#f8fafc!important;background:#080d12!important;
+  border:1px solid #53616d!important;border-radius:18px!important;
+  padding:12px!important;overflow:hidden!important;
+}
+#gamePaneDT *,#gamePaneAB *{text-shadow:none}
+#gamePaneDT .casino-table-felt,#gamePaneAB .casino-table-felt{
+  color:#f8fafc!important;padding:14px!important;
+  background:radial-gradient(ellipse at 50% 15%,#263b35 0%,#101d1a 56%,#080f0d 100%)!important;
+  border:1px solid rgba(226,190,112,.52)!important;
+}
+#gamePaneDT .dt-table-felt{background:radial-gradient(ellipse at 50% 12%,#431b21 0%,#251014 55%,#11090b 100%)!important}
+#gamePaneDT .casino-table-felt :is(span,b,strong,label,p,small,div),
+#gamePaneAB .casino-table-felt :is(span,b,strong,label,p,small,div),
+#gamePaneDT #vpDtExtras,#gamePaneAB #vpAbExtras{color:#f3f6f8}
+#gamePaneDT .casino-table-felt [style*="--text-muted"],
+#gamePaneAB .casino-table-felt [style*="--text-muted"]{color:#d2dce4!important}
+#gamePaneDT .vp-3d-creature b,#gamePaneDT .vp-3d-creature small{color:#fff!important}
+#gamePaneDT .vp-3d-versus{color:#fff!important}
+#gamePaneDT .playing-card-slot,#gamePaneAB .playing-card-slot{
+ width:88px!important;height:122px!important;min-width:88px!important;
+}
+#gamePaneAB #abJokerCardSlot{width:82px!important;height:114px!important;min-width:82px!important}
+#gamePaneDT .card-placeholder{color:#f0f4f7!important;background:rgba(255,255,255,.07)!important}
+#gamePaneDT .card-placeholder span{color:#f0f4f7!important;font-size:10px!important;font-weight:800!important}
+#gamePaneDT .table-bet-zone,#gamePaneAB .table-bet-zone{
+ color:#fff!important;background:linear-gradient(145deg,#30282a,#171719)!important;
+ border:1px solid rgba(255,255,255,.2)!important;min-height:82px!important;
+}
+#gamePaneDT .table-bet-zone :is(span,b,strong),#gamePaneAB .table-bet-zone :is(span,b,strong){color:#fff!important}
+#gamePaneDT .table-bet-zone .zone-my-chip,#gamePaneAB .table-bet-zone .zone-my-chip{
+ color:#171717!important;background:#facc15!important;font-weight:900!important;
+}
+#gamePaneDT .live-table-bets-box,#gamePaneAB .live-table-bets-box,
+#gamePaneDT #vpDtExtras,#gamePaneAB #vpAbExtras{
+ background:#131b22!important;color:#f3f6f8!important;
+ border:1px solid #3b4b57!important;border-radius:13px!important;
+}
+#gamePaneDT .live-table-bets-box>div:first-child,#gamePaneAB .live-table-bets-box>div:first-child,
+#gamePaneDT .vp-pro-hist-title,#gamePaneAB .vp-pro-hist-title{
+ color:#f6d58b!important;font-size:11px!important;font-weight:900!important;
+}
+#gamePaneDT .live-table-bet-row,#gamePaneAB .live-table-bet-row,
+#gamePaneDT .vp-pro-hist,#gamePaneAB .vp-pro-hist{color:#e5edf3!important}
+#gamePaneDT .vp-pro-pills,#gamePaneAB .vp-pro-pills{color:#f1f5f9!important}
+#gamePaneDT .vp-pro-qbtn,#gamePaneAB .vp-pro-qbtn,
+#gamePaneDT .aviator-chip-btn,#gamePaneAB .aviator-chip-btn{
+ color:#fff!important;background:#263541!important;border:1px solid #526575!important;
+}
+#gamePaneDT .poker-chip,#gamePaneAB .poker-chip{color:#fff!important;font-weight:900!important}
+#gamePaneDT .poker-chip.selected,#gamePaneAB .poker-chip.selected{
+ outline:3px solid #f8d56b!important;outline-offset:2px;transform:translateY(-2px)
+}
+#gamePaneDT #dtTimerBadge,#gamePaneAB #abTimerBadge{
+ color:#17130a!important;background:#f4cf63!important;font-size:11px!important;
+ padding:6px 10px!important;font-weight:900!important;
+}
+#gamePaneDT #dtStatusBanner,#gamePaneAB #abStatusBanner{
+ color:#fff!important;background:#17222a!important;border:1px solid #3a4b57!important;
+ padding:10px!important;border-radius:9px!important;font-weight:800!important;
+}
+#gamePaneDT .live-table-bet-row *,#gamePaneAB .live-table-bet-row *{color:#dce6ed!important}
+#gamePaneDT .vp-pro-box,#gamePaneAB .vp-pro-box{padding:12px!important;margin-top:12px!important}
+#gamePaneDT .vp-pro-qrow,#gamePaneAB .vp-pro-qrow{display:flex!important;gap:7px!important;flex-wrap:wrap!important}
+#gamePaneDT .vp-pro-qbtn,#gamePaneAB .vp-pro-qbtn{min-height:40px!important;min-width:42px!important;font-size:13px!important}
+#gamePaneDT .casino-card-corner{font-size:12px!important}
+@media(max-width:520px){
+ #gamePaneDT,#gamePaneAB{padding:8px!important;border-radius:14px!important}
+ #gamePaneDT .casino-table-felt,#gamePaneAB .casino-table-felt{padding:10px!important;border-radius:14px!important}
+ #gamePaneDT .vp-3d-creature-arena{min-height:100px!important;gap:6px!important}
+ #gamePaneDT .vp-3d-creature{min-height:82px!important}
+ #gamePaneDT .playing-card-slot{width:82px!important;height:114px!important;min-width:82px!important}
+ #gamePaneAB .ab-cards-track{min-height:88px!important;overflow-x:auto!important}
+ #gamePaneAB .mini-deal-card{width:46px!important;min-width:46px!important;height:66px!important}
+ #gamePaneDT .table-bet-zone,#gamePaneAB .table-bet-zone{min-height:78px!important;padding:9px 5px!important}
+ #gamePaneDT .live-table-bets-box,#gamePaneAB .live-table-bets-box{max-height:155px!important}
+ #gamePaneDT .poker-chips-row,#gamePaneAB .poker-chips-row{justify-content:center!important;gap:8px!important;flex-wrap:wrap!important}
+ #gamePaneDT .poker-chip,#gamePaneAB .poker-chip{min-width:43px!important;min-height:42px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #gamePaneDT *,#gamePaneAB *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
 </body>
 
 </html>
