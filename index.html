@@ -3315,47 +3315,87 @@ let cachedBonusHistoryLogs = [];
             el.innerHTML = rows.join("");
         }
 
+        function makeCasinoCardMarkup(card, compact = false) {
+            const rankSize = compact ? "14px" : "25px";
+            const suitSize = compact ? "12px" : "21px";
+            return `<div class="card-3d-inner">
+                <div class="card-face-side card-face-back"><span class="card-back-mark">VP</span><i class="fa-solid fa-crown"></i></div>
+                <div class="card-face-side card-face-front ${card.color}">
+                    <span class="casino-card-corner">${card.label}<small>${card.suit}</small></span>
+                    <b style="font-size:${rankSize};line-height:1">${card.label}</b>
+                    <span style="font-size:${suitSize};line-height:1">${card.suit}</span>
+                </div>
+            </div>`;
+        }
+
+        function revealCasinoCard(slot, card, compact = false, delay = 180) {
+            if (!slot) return;
+            slot.innerHTML = makeCasinoCardMarkup(card, compact);
+            slot.classList.add("casino-card-dealing");
+            const inner = slot.querySelector(".card-3d-inner");
+            setTimeout(() => {
+                if (inner && slot.isConnected) inner.classList.add("flipped");
+                slot.classList.add("revealed");
+            }, delay);
+        }
+
+        function createShuffledPlayingDeck() {
+            const deck = [];
+            cardSuits.forEach(suit => cardRanks.forEach(rank => {
+                deck.push({ label: rank.label, val: rank.val, suit: suit.symbol, color: suit.color });
+            }));
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            return deck;
+        }
+
+        function resetCasinoCardSlot(slot, icon, color) {
+            if (!slot) return;
+            slot.classList.remove("revealed", "casino-card-dealing");
+            slot.innerHTML = `<div class="card-placeholder"><i class="${icon}" style="font-size:24px;color:${color};opacity:.75"></i><span>WAITING</span></div>`;
+        }
+
         function startDragonTigerLoop() {
+            if (window.__vpDtLoopStarted) return;
+            window.__vpDtLoopStarted = true;
+            const dSlot = document.getElementById("dtDragonCardSlot");
+            const tSlot = document.getElementById("dtTigerCardSlot");
+            resetCasinoCardSlot(dSlot, "fa-solid fa-dragon", "#ef4444");
+            resetCasinoCardSlot(tSlot, "fa-solid fa-paw", "#fbbf24");
             renderCasinoTableLiveBets('dtLiveBetsFeed', ['DRAGON', 'TIGER', 'TIE']);
             renderDtTrends();
+
             setInterval(() => {
                 const badge = document.getElementById("dtTimerBadge");
                 const statusEl = document.getElementById("dtStatusBanner");
-                if (!badge) return;
+                if (!badge || !statusEl) return;
 
                 if (dtState.phase === "BETTING") {
-                    dtState.timeLeft--;
-                    badge.innerText = `Betting: ${dtState.timeLeft}s`;
-                    badge.style.background = "#eab308";
-
+                    dtState.timeLeft = Math.max(0, dtState.timeLeft - 1);
+                    badge.innerText = `BETS CLOSE IN ${dtState.timeLeft}s`;
+                    badge.classList.toggle("timer-urgent", dtState.timeLeft <= 5);
                     if (dtState.timeLeft <= 0) {
                         dtState.phase = "REVEAL";
-                        badge.innerText = "Dealing...";
-                        badge.style.background = "#ef4444";
-                        statusEl.innerText = "No more bets! Revealing cards...";
+                        badge.innerText = "DEALING CARDS";
+                        statusEl.innerText = "No more bets — cards are being dealt";
+                        const deck = createShuffledPlayingDeck();
+                        const dCard = deck.pop();
+                        const tCard = deck.pop();
 
-                        const dCard = drawRandomPlayingCard();
-                        const tCard = drawRandomPlayingCard();
+                        setTimeout(() => revealCasinoCard(dSlot, dCard, false, 120), 180);
+                        setTimeout(() => revealCasinoCard(tSlot, tCard, false, 120), 650);
 
                         setTimeout(() => {
-                            const dSlot = document.getElementById("dtDragonCardSlot");
-                            const tSlot = document.getElementById("dtTigerCardSlot");
-                            dSlot.classList.add("revealed");
-                            tSlot.classList.add("revealed");
-                            dSlot.innerHTML = `<span class="${dCard.color}" style="font-size:22px;">${dCard.label}</span><span class="${dCard.color}" style="font-size:20px;">${dCard.suit}</span>`;
-                            tSlot.innerHTML = `<span class="${tCard.color}" style="font-size:22px;">${tCard.label}</span><span class="${tCard.color}" style="font-size:20px;">${tCard.suit}</span>`;
-
-                            let winner = "tie";
-                            if (dCard.val > tCard.val) winner = "dragon";
-                            else if (tCard.val > dCard.val) winner = "tiger";
+                            let winner = dCard.val > tCard.val ? "dragon" : (tCard.val > dCard.val ? "tiger" : "tie");
                             if (systemSettings.forceDtWinner && systemSettings.forceDtWinner !== "AUTO") {
                                 winner = systemSettings.forceDtWinner;
-                                // persistent per-game mode
                             }
 
-                            document.getElementById("dtZoneDragon").classList.toggle("winner-glow", winner === "dragon");
-                            document.getElementById("dtZoneTie").classList.toggle("winner-glow", winner === "tie");
-                            document.getElementById("dtZoneTiger").classList.toggle("winner-glow", winner === "tiger");
+                            document.getElementById("dtZoneDragon")?.classList.toggle("winner-glow", winner === "dragon");
+                            document.getElementById("dtZoneTie")?.classList.toggle("winner-glow", winner === "tie");
+                            document.getElementById("dtZoneTiger")?.classList.toggle("winner-glow", winner === "tiger");
 
                             let payout = 0;
                             if (winner === "dragon" && dtState.bets.dragon > 0) payout += dtState.bets.dragon * 2;
@@ -3364,34 +3404,33 @@ let cachedBonusHistoryLogs = [];
                             if (winner === "tie" && (dtState.bets.dragon > 0 || dtState.bets.tiger > 0)) {
                                 payout += (dtState.bets.dragon + dtState.bets.tiger) * 0.5;
                             }
-
                             if (payout > 0) {
                                 creditSharedGameWin(payout);
                                 playAviatorTone("cashout");
-                                triggerToastDisplay(`Dragon Tiger (${winner.toUpperCase()}) Won +Rs. ${payout.toFixed(0)}!`);
+                                triggerToastDisplay(`Dragon Tiger ${winner.toUpperCase()} — return Rs. ${payout.toFixed(0)}`);
+                            } else if (dtState.bets.dragon + dtState.bets.tie + dtState.bets.tiger > 0) {
+                                triggerToastDisplay(`Dragon Tiger: ${winner.toUpperCase()} wins this round`);
                             }
 
-                            statusEl.innerText = `${winner.toUpperCase()} WINS! (${dCard.label}${dCard.suit} vs ${tCard.label}${tCard.suit})`;
+                            statusEl.innerText = `${winner.toUpperCase()} WINS  •  ${dCard.label}${dCard.suit} vs ${tCard.label}${tCard.suit}`;
                             dtState.history.unshift(winner === "dragon" ? "D" : (winner === "tiger" ? "T" : "TIE"));
-                            if (dtState.history.length > 16) dtState.history.pop();
+                            if (dtState.history.length > 20) dtState.history.pop();
                             renderDtTrends();
 
                             setTimeout(() => {
-                                if (dtState.bets.dragon + dtState.bets.tie + dtState.bets.tiger > 0) {
-                                    dtState.lastBets = { ...dtState.bets };
-                                }
+                                if (dtState.bets.dragon + dtState.bets.tie + dtState.bets.tiger > 0) dtState.lastBets = { ...dtState.bets };
                                 dtState.bets = { dragon: 0, tie: 0, tiger: 0 };
                                 updateDtBetLabels();
-                                dSlot.classList.remove("revealed");
-                                tSlot.classList.remove("revealed");
-                                dSlot.innerHTML = `<i class="fa-solid fa-dragon" style="font-size:24px; color:#ef4444; opacity:0.6;"></i>`;
-                                tSlot.innerHTML = `<i class="fa-solid fa-paw" style="font-size:24px; color:#eab308; opacity:0.6;"></i>`;
+                                resetCasinoCardSlot(dSlot, "fa-solid fa-dragon", "#ef4444");
+                                resetCasinoCardSlot(tSlot, "fa-solid fa-paw", "#fbbf24");
                                 document.querySelectorAll("#gamePaneDT .table-bet-zone").forEach(z => z.classList.remove("winner-glow"));
                                 dtState.phase = "BETTING";
                                 dtState.timeLeft = 15;
-                                statusEl.innerText = "Select a chip & tap Dragon, Tie, or Tiger";
-                            }, 3500);
-                        }, 700);
+                                badge.classList.remove("timer-urgent");
+                                badge.innerText = "BETS OPEN • 15s";
+                                statusEl.innerText = "Choose your chip, then bet on Dragon, Tie or Tiger";
+                            }, 3600);
+                        }, 1450);
                     }
                 }
             }, 1000);
@@ -3462,96 +3501,105 @@ let cachedBonusHistoryLogs = [];
 
         
         function startAndarBaharLoop() {
+            if (window.__vpAbLoopStarted) return;
+            window.__vpAbLoopStarted = true;
+            const jSlot = document.getElementById("abJokerCardSlot");
+            const andarTrack = document.getElementById("abAndarTrack");
+            const baharTrack = document.getElementById("abBaharTrack");
             renderCasinoTableLiveBets('abLiveBetsFeed', ['ANDAR', 'BAHAR']);
             renderAbTrends();
+
             setInterval(() => {
                 const badge = document.getElementById("abTimerBadge");
                 const statusEl = document.getElementById("abStatusBanner");
-                if (!badge) return;
+                if (!badge || !statusEl) return;
 
                 if (abState.phase === "BETTING") {
-                    abState.timeLeft--;
-                    badge.innerText = `Betting: ${abState.timeLeft}s`;
-                    badge.style.background = "#eab308";
-
+                    abState.timeLeft = Math.max(0, abState.timeLeft - 1);
+                    badge.innerText = `BETS CLOSE IN ${abState.timeLeft}s`;
+                    badge.classList.toggle("timer-urgent", abState.timeLeft <= 5);
                     if (abState.timeLeft <= 0) {
                         abState.phase = "DEALING";
-                        badge.innerText = "Dealing...";
-                        badge.style.background = "#ef4444";
-
-                        const joker = drawRandomPlayingCard();
-                        const jSlot = document.getElementById("abJokerCardSlot");
-                        jSlot.classList.add("revealed");
-                        jSlot.innerHTML = `<span class="${joker.color}" style="font-size:20px;">${joker.label}</span><span class="${joker.color}" style="font-size:18px;">${joker.suit}</span>`;
-                        statusEl.innerText = `Joker is ${joker.label}${joker.suit} — Dealing Andar & Bahar...`;
-
-                        const andarTrack = document.getElementById("abAndarTrack");
-                        const baharTrack = document.getElementById("abBaharTrack");
+                        badge.innerText = "DEALING CARDS";
+                        statusEl.innerText = "Bets closed — revealing the Joker";
+                        const deck = createShuffledPlayingDeck();
+                        const joker = deck.pop();
+                        revealCasinoCard(jSlot, joker, true, 100);
+                        statusEl.innerText = `JOKER: ${joker.label}${joker.suit} — dealing one card at a time`;
                         andarTrack.innerHTML = "";
                         baharTrack.innerHTML = "";
 
                         let step = 0;
                         let matchedSide = null;
-                        const dealTimer = setInterval(() => {
+                        let dealTimer = null;
+                        const forced = systemSettings.forceAbWinner && systemSettings.forceAbWinner !== "AUTO"
+                            ? systemSettings.forceAbWinner : null;
+
+                        dealTimer = setInterval(() => {
+                            if (step >= 52 || abState.phase !== "DEALING") {
+                                clearInterval(dealTimer);
+                                return;
+                            }
                             const side = step % 2 === 0 ? "andar" : "bahar";
-                            let card = drawRandomPlayingCard();
-                            if (step >= 10 && card.label !== joker.label) {
-                                card = { ...joker, suit: cardSuits[step % 4].symbol, color: cardSuits[step % 4].color };
-                            }
+                            let cardIndex = -1;
 
-                            const cardHtml = `<div class="mini-deal-card ${card.color}"><span>${card.label}</span><span>${card.suit}</span></div>`;
-                            if (side === "andar") {
-                                andarTrack.innerHTML += cardHtml;
-                                andarTrack.scrollLeft = andarTrack.scrollWidth;
-                            } else {
-                                baharTrack.innerHTML += cardHtml;
-                                baharTrack.scrollLeft = baharTrack.scrollWidth;
+                            // Honour the admin's explicit test/override mode while still displaying a real,
+                            // unique card from the remaining deck. Normal AUTO rounds use an unmodified shuffle.
+                            if (forced && side === forced && step >= 4) {
+                                cardIndex = deck.findIndex(c => c.label === joker.label);
                             }
+                            if (cardIndex < 0) cardIndex = deck.length - 1;
+                            const card = deck.splice(cardIndex, 1)[0];
+                            const track = side === "andar" ? andarTrack : baharTrack;
+                            const cardEl = document.createElement("div");
+                            cardEl.className = "mini-deal-card card-3d-wrap";
+                            cardEl.innerHTML = makeCasinoCardMarkup(card, true);
+                            track.appendChild(cardEl);
+                            track.scrollLeft = track.scrollWidth;
+                            const inner = cardEl.querySelector(".card-3d-inner");
+                            requestAnimationFrame(() => requestAnimationFrame(() => inner?.classList.add("flipped")));
 
+                            step++;
                             if (card.label === joker.label) {
                                 clearInterval(dealTimer);
                                 matchedSide = side;
-                                if (systemSettings.forceAbWinner && systemSettings.forceAbWinner !== "AUTO") {
-                                    matchedSide = systemSettings.forceAbWinner;
-                                    // persistent per-game mode
-                                }
-
-                                document.getElementById("abZoneAndar").classList.toggle("winner-glow", matchedSide === "andar");
-                                document.getElementById("abZoneBahar").classList.toggle("winner-glow", matchedSide === "bahar");
+                                document.getElementById("abZoneAndar")?.classList.toggle("winner-glow", matchedSide === "andar");
+                                document.getElementById("abZoneBahar")?.classList.toggle("winner-glow", matchedSide === "bahar");
 
                                 let payout = 0;
                                 if (matchedSide === "andar" && abState.bets.andar > 0) payout = abState.bets.andar * 1.9;
                                 if (matchedSide === "bahar" && abState.bets.bahar > 0) payout = abState.bets.bahar * 2.0;
-
                                 if (payout > 0) {
                                     creditSharedGameWin(payout);
                                     playAviatorTone("cashout");
-                                    triggerToastDisplay(`Andar Bahar (${matchedSide.toUpperCase()}) Won +Rs. ${payout.toFixed(0)}!`);
+                                    triggerToastDisplay(`Andar Bahar ${matchedSide.toUpperCase()} — return Rs. ${payout.toFixed(0)}`);
+                                } else if (abState.bets.andar + abState.bets.bahar > 0) {
+                                    triggerToastDisplay(`Andar Bahar: ${matchedSide.toUpperCase()} wins this round`);
                                 }
 
-                                statusEl.innerText = `MATCHED ON ${matchedSide.toUpperCase()}!`;
+                                statusEl.innerText = `MATCHED ON ${matchedSide.toUpperCase()} • ${card.label}${card.suit} matched Joker ${joker.label}`;
                                 abState.history.unshift(matchedSide === "andar" ? "A" : "B");
-                                if (abState.history.length > 16) abState.history.pop();
+                                if (abState.history.length > 20) abState.history.pop();
                                 renderAbTrends();
 
                                 setTimeout(() => {
-                                    if (abState.bets.andar + abState.bets.bahar > 0) {
-                                        abState.lastBets = { ...abState.bets };
-                                    }
+                                    if (abState.bets.andar + abState.bets.bahar > 0) abState.lastBets = { ...abState.bets };
                                     abState.bets = { andar: 0, bahar: 0 };
                                     updateAbBetLabels();
-                                    jSlot.classList.remove("revealed");
-                                    jSlot.innerHTML = `<i class="fa-solid fa-crown" style="font-size:20px; color:#eab308;"></i>`;
+                                    resetCasinoCardSlot(jSlot, "fa-solid fa-crown", "#eab308");
                                     andarTrack.innerHTML = "";
                                     baharTrack.innerHTML = "";
                                     document.querySelectorAll("#gamePaneAB .table-bet-zone").forEach(z => z.classList.remove("winner-glow"));
                                     abState.phase = "BETTING";
                                     abState.timeLeft = 15;
+                                    badge.classList.remove("timer-urgent");
+                                    badge.innerText = "BETS OPEN • 15s";
                                     statusEl.innerText = "Place your bet on Andar or Bahar";
-                                }, 3200);
+                                }, 3400);
+                            } else if (deck.length === 0) {
+                                clearInterval(dealTimer);
                             }
-                            step++;
-                        }, 420);
+                        }, 650);
                     }
                 }
             }, 1000);
@@ -14204,6 +14252,77 @@ html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-google{backgrou
 @media(min-width:521px) and (max-width:800px){#pageGamesHub .games-hub-tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 </style>
 
+
+<style id="vp-casino-card-gameplay-v36">
+#gamePaneDT .casino-table-felt,#gamePaneAB .casino-table-felt{
+  background:radial-gradient(ellipse at 50% 12%,#173d36 0%,#0a211d 48%,#06130f 100%)!important;
+  border:1px solid rgba(215,176,94,.38)!important;border-radius:20px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 34px rgba(0,0,0,.28)!important;
+}
+#gamePaneDT .dt-table-felt{background:radial-gradient(ellipse at 50% 12%,#40151b 0%,#210b10 52%,#100609 100%)!important;border-color:rgba(220,70,75,.48)!important}
+#gamePaneDT .playing-card-slot,#gamePaneAB .playing-card-slot{
+  width:76px;height:106px;position:relative;overflow:visible;border:0!important;border-radius:12px!important;
+  background:transparent!important;box-shadow:none!important;transform:none!important;
+}
+#gamePaneAB #abJokerCardSlot{width:70px;height:96px}
+#gamePaneDT .card-3d-wrap,#gamePaneAB .card-3d-wrap{perspective:900px;flex:0 0 auto}
+#gamePaneDT .card-3d-inner,#gamePaneAB .card-3d-inner{
+  position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.2,.75,.25,1);transform:rotateY(0deg)
+}
+#gamePaneDT .card-3d-inner.flipped,#gamePaneAB .card-3d-inner.flipped{transform:rotateY(180deg)}
+#gamePaneDT .card-face-side,#gamePaneAB .card-face-side{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:11px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 8px 18px rgba(0,0,0,.4);overflow:hidden
+}
+#gamePaneDT .card-face-back,#gamePaneAB .card-face-back{
+  color:#f5d58b;background:repeating-linear-gradient(45deg,#142f35 0 5px,#1c4650 5px 8px);
+  border:2px solid #d9b66f
+}
+.card-back-mark{font-size:12px;font-weight:900;letter-spacing:2px;border:1px solid rgba(245,213,139,.65);padding:7px;border-radius:50%;margin-bottom:5px}
+#gamePaneDT .card-face-front,#gamePaneAB .card-face-front{
+  background:linear-gradient(145deg,#fff 0%,#f0eee8 100%);border:1px solid #d9d5ca;color:#17212b;
+  transform:rotateY(180deg);justify-content:center;gap:4px
+}
+#gamePaneDT .card-face-front.card-red,#gamePaneAB .card-face-front.card-red{color:#c62836}
+#gamePaneDT .card-face-front.card-black,#gamePaneAB .card-face-front.card-black{color:#17212b}
+.casino-card-corner{position:absolute;top:5px;left:6px;font-size:10px;line-height:1;font-weight:900;display:flex;flex-direction:column;align-items:center}
+.casino-card-corner small{font-size:9px}
+#gamePaneDT .card-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px dashed rgba(255,255,255,.26);border-radius:12px;background:rgba(0,0,0,.18);color:#aab9b4;font-size:8px;letter-spacing:1px}
+#gamePaneAB .ab-cards-track{min-height:80px;gap:7px;padding:8px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.08);align-items:flex-start}
+#gamePaneAB .mini-deal-card{width:42px;min-width:42px;height:60px;background:transparent;border-radius:7px;box-shadow:none;overflow:visible}
+#gamePaneAB .mini-deal-card .card-face-side{border-radius:6px}
+#gamePaneAB .mini-deal-card .card-back-mark{font-size:8px;padding:4px;margin:0}
+#gamePaneAB .mini-deal-card .card-face-back i{font-size:10px}
+#gamePaneAB .mini-deal-card .card-face-front{gap:2px}
+#gamePaneAB .mini-deal-card .casino-card-corner{top:3px;left:4px;font-size:7px}
+#gamePaneAB .mini-deal-card .casino-card-corner small{font-size:6px}
+#gamePaneAB .mini-deal-card .card-face-front b{font-size:13px!important}
+#gamePaneAB .mini-deal-card .card-face-front>span:last-child{font-size:11px!important}
+#gamePaneDT .table-bet-zone,#gamePaneAB .table-bet-zone{
+  background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(0,0,0,.2))!important;
+  border:1px solid rgba(225,205,155,.28)!important;border-radius:13px!important;
+}
+#gamePaneDT .table-bet-zone.winner-glow,#gamePaneAB .table-bet-zone.winner-glow{
+  border-color:#f3d17a!important;box-shadow:0 0 0 1px rgba(243,209,122,.25),0 0 22px rgba(243,209,122,.24)!important;
+  background:rgba(243,209,122,.16)!important
+}
+#gamePaneDT .timer-urgent,#gamePaneAB .timer-urgent{background:#b42332!important;color:#fff!important;animation:vpCasinoPulse .8s ease-in-out infinite}
+#gamePaneDT #dtTimerBadge,#gamePaneAB #abTimerBadge{background:#d9b66f!important;color:#201a0e!important;letter-spacing:.35px}
+#gamePaneDT .live-table-bets-box,#gamePaneAB .live-table-bets-box{background:rgba(0,0,0,.24)!important;border-color:rgba(255,255,255,.1)!important}
+@keyframes vpCasinoPulse{50%{filter:brightness(1.25);transform:scale(1.025)}}
+@media(max-width:480px){
+ #gamePaneDT .playing-card-slot{width:68px;height:96px}
+ #gamePaneAB #abJokerCardSlot{width:62px;height:88px}
+ #gamePaneAB .ab-cards-track{min-height:72px;gap:5px;padding:6px}
+ #gamePaneAB .mini-deal-card{width:36px;min-width:36px;height:54px}
+}
+@media(prefers-reduced-motion:reduce){
+ #gamePaneDT .card-3d-inner,#gamePaneAB .card-3d-inner{transition:none!important}
+ #gamePaneDT .timer-urgent,#gamePaneAB .timer-urgent{animation:none!important}
+}
+</style>
 </body>
 
 </html>
