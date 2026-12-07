@@ -1687,7 +1687,7 @@
         </div>
 
         <!-- USER FEATURE: SAVED WITHDRAWAL ACCOUNTS -->
-        <div class="stats-dashboard" style="margin: 0 16px 14px 16px; padding: 14px;">
+        <div id="savedPayoutAccountsCard" class="stats-dashboard" style="margin: 0 16px 14px 16px; padding: 14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <span style="font-size:12px; font-weight:800; color:var(--sky-primary);"><i class="fa-solid fa-address-card"></i> Saved Payout Accounts</span>
                 <button type="button" class="aviator-chip-btn" onclick="openSavedPayoutAccountModal()" style="padding:4px 10px; font-size:10px; color:#10b981; border-color:rgba(16,185,129,0.35);">+ Save Account</button>
@@ -1697,7 +1697,7 @@
 
         
         <!-- USER FEATURE: LIVE DAILY / MONTHLY YIELD CALCULATOR & AUTO-REINVEST -->
-        <div class="stats-dashboard" style="margin: 0 16px 14px 16px; padding: 14px;">
+        <div id="miningYieldEstimatorCard" class="stats-dashboard" style="margin: 0 16px 14px 16px; padding: 14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <span style="font-size:12px; font-weight:800; color:var(--sky-primary);"><i class="fa-solid fa-calculator"></i> Mining Yield Estimator</span>
                 <label style="display:flex; align-items:center; gap:6px; font-size:10px; font-weight:700; color:var(--text-main); cursor:pointer;">
@@ -1717,7 +1717,7 @@
 
         
         <!-- MODERN USER FEATURE: ACCOUNT SECURITY, DEVICE & PASSWORD RESET -->
-        <div class="stats-dashboard" style="margin: 0 16px 14px 16px; padding: 14px;">
+        <div id="accountSecurityQuickActionsCard" class="stats-dashboard" style="margin: 0 16px 14px 16px; padding: 14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <span style="font-size:12px; font-weight:800; color:var(--sky-primary);"><i class="fa-solid fa-shield-halved"></i> Account Security & Quick Actions</span>
                 <span id="user2faStatusBadge" style="font-size:10px; font-weight:800; color:#10b981; background:rgba(16,185,129,0.14); padding:2px 8px; border-radius:99px;">Protected</span>
@@ -13059,6 +13059,83 @@ html:not([data-theme="dark"]) body .app-view-page .vp-icon-tile span{
 @media(max-width:700px){
   html:not([data-theme="dark"]) body #pageHome>.stats-dashboard{padding:18px!important}
   html:not([data-theme="dark"]) body #pageHome .stats-dashboard .wallet-sub-box{padding:12px!important}
+}
+</style>
+
+
+<style id="vp-dashboard-feature-cards-light-fix-v14">
+/* Dashboard feature cards: light-mode-only contrast and surface repair. */
+html:not([data-theme="dark"]) body #pageHome :is(
+ #savedPayoutAccountsCard,#miningYieldEstimatorCard,#accountSecurityQuickActionsCard
+){
+ background:#ffffff!important;
+ background-image:none!important;
+ color:#142f43!important;
+ border:1px solid #b9d7e8!important;
+ box-shadow:0 3px 12px rgba(34,91,125,.09)!important;
+ border-radius:16px!important;
+}
+html:not([data-theme="dark"]) body #pageHome :is(
+ #savedPayoutAccountsCard,#miningYieldEstimatorCard,#accountSecurityQuickActionsCard
+) :is(h1,h2,h3,h4,h5,p,span,label,b,strong,small){
+ color:#173b52!important;
+}
+html:not([data-theme="dark"]) body #pageHome :is(
+ #savedPayoutAccountsCard,#miningYieldEstimatorCard,#accountSecurityQuickActionsCard
+) :is(.fa-solid,.fa-regular,.fa){
+ color:#247eae!important;
+}
+html:not([data-theme="dark"]) body #pageHome #savedPayoutAccountsCard #savedPayoutAccountsList{
+ color:#405e73!important;
+}
+html:not([data-theme="dark"]) body #pageHome #savedPayoutAccountsCard .aviator-chip-btn,
+html:not([data-theme="dark"]) body #pageHome #accountSecurityQuickActionsCard .aviator-chip-btn{
+ background:#eff8fd!important;
+ background-image:none!important;
+ color:#173b52!important;
+ border:1px solid #b9d7e8!important;
+ box-shadow:none!important;
+}
+html:not([data-theme="dark"]) body #pageHome #savedPayoutAccountsCard .aviator-chip-btn * ,
+html:not([data-theme="dark"]) body #pageHome #accountSecurityQuickActionsCard .aviator-chip-btn *{
+ color:#173b52!important;
+}
+html:not([data-theme="dark"]) body #pageHome #miningYieldEstimatorCard .modal-input,
+html:not([data-theme="dark"]) body #pageHome #miningYieldEstimatorCard input{
+ background:#ffffff!important;
+ color:#142f43!important;
+ border:1px solid #b9d7e8!important;
+}
+html:not([data-theme="dark"]) body #pageHome #miningYieldEstimatorCard input::placeholder{
+ color:#647f91!important;
+ opacity:1!important;
+}
+html:not([data-theme="dark"]) body #pageHome #miningYieldEstimatorCard #yieldCalcDailyBadge{
+ background:#e8f6ee!important;
+ color:#146b45!important;
+ border:1px solid #b8dfc7!important;
+}
+html:not([data-theme="dark"]) body #pageHome #miningYieldEstimatorCard #yieldCalc30dVal{
+ color:#173b52!important;
+}
+html:not([data-theme="dark"]) body #pageHome #miningYieldEstimatorCard label{
+ color:#405e73!important;
+}
+html:not([data-theme="dark"]) body #pageHome #accountSecurityQuickActionsCard #user2faStatusBadge{
+ background:#e8f6ee!important;
+ color:#146b45!important;
+ border:1px solid #b8dfc7!important;
+}
+html:not([data-theme="dark"]) body #pageHome #accountSecurityQuickActionsCard .aviator-chip-btn i{
+ background:transparent!important;
+}
+@media(max-width:420px){
+ html:not([data-theme="dark"]) body #pageHome #miningYieldEstimatorCard>div:nth-of-type(2){
+  flex-wrap:wrap!important;
+ }
+ html:not([data-theme="dark"]) body #pageHome #miningYieldEstimatorCard #yieldCalcBudgetInput{
+  min-width:130px!important;
+ }
 }
 </style>
 
