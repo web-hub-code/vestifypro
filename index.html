@@ -12761,6 +12761,176 @@ html body #pageAviator .aviator-stage{background-color:initial}
  html body .app-view-page :is(input,select,textarea,.modal-input){font-size:16px!important}
 }
 </style>
+
+
+<style id="vp-sky-blue-full-readability-v12">
+/* Final light-mode correction: sky-blue canvas, white surfaces, dark readable text. */
+html:not([data-theme="dark"]){
+ color-scheme:light;
+ --vp-page:#dff1fb;
+ --vp-surface:#ffffff;
+ --vp-surface-soft:#eff8fd;
+ --vp-text:#142f43;
+ --vp-muted:#405e73;
+ --vp-border:#b9d7e8;
+ --vp-primary:#247eae;
+ --vp-primary-hover:#176b99;
+ --vp-success:#146b45;
+ --vp-danger:#b42332;
+ --vp-warning:#80500a;
+ --vp-shadow:0 3px 12px rgba(34,91,125,.10);
+ --vp-control-bg:#ffffff;
+ --vp-control-text:#142f43;
+ --vp-control-border:#8fb8cf;
+ --vp-icon:#247eae;
+ --vp-icon-soft:#e6f4fc;
+ --vp-icon-border:#b9dcec;
+}
+html:not([data-theme="dark"]) body,
+html:not([data-theme="dark"]) body #app,
+html:not([data-theme="dark"]) body main,
+html:not([data-theme="dark"]) body .app-view-page,
+html:not([data-theme="dark"]) body #authScreen{
+ background-color:var(--vp-page)!important;
+ background-image:none!important;
+ color:var(--vp-text)!important;
+}
+/* Correct legacy hard-coded pale/white text on every ordinary content page. */
+html:not([data-theme="dark"]) body .app-view-page:not(#pageAviator) :is(
+ h1,h2,h3,h4,h5,h6,p,span,b,strong,em,small,label,li,dt,dd,th,td,time,
+ legend,summary,figcaption,blockquote,a
+):not(.fa):not(.fas):not(.far):not(.fab):not(.icon):not(svg):not(path){
+ color:var(--vp-text)!important;
+}
+/* Descriptive copy remains a softer, but still high-contrast, blue-grey. */
+html:not([data-theme="dark"]) body .app-view-page:not(#pageAviator) :is(
+ .text-muted,.muted,.subtitle,.helper-text,.stat-label,.hint,.caption,
+ .field-hint,.description,.text-secondary,.secondary-text,.form-hint
+){color:var(--vp-muted)!important}
+/* Keep semantic financial and request states meaningful. */
+html:not([data-theme="dark"]) body .app-view-page :is(
+ .text-success,.success-text,.status-success,.badge-success,.positive,.profit,.credited,
+ .approved,.status-approved
+){color:var(--vp-success)!important}
+html:not([data-theme="dark"]) body .app-view-page :is(
+ .text-danger,.danger-text,.status-danger,.badge-danger,.negative,.loss,.debited,
+ .rejected,.status-rejected
+){color:var(--vp-danger)!important}
+html:not([data-theme="dark"]) body .app-view-page :is(
+ .text-warning,.warning-text,.status-warning,.pending,.status-pending
+){color:var(--vp-warning)!important}
+html:not([data-theme="dark"]) body .app-view-page :is(a,.link,.text-link){color:var(--vp-primary)!important}
+/* White, clearly separated cards and panels. */
+html:not([data-theme="dark"]) body .app-view-page :is(
+ .info-card,.history-card,.stats-dashboard,.vp-pro-box,.wallet-card,.settings-card,
+ .support-card,.profile-card,.faq-item,.referral-card,.stat-card,.balance-card,
+ .deposit-card,.withdraw-card,.transaction-card,.ticket-card,.modal-content,
+ .modal-box,.plan-card,.wallet-sub-box,.task-card,.user-info-card,
+ .quick-action-card,.feature-card,.empty-state,.table-wrap,.table-container,
+ .spin-box-card,.vp-auth-card,.auth-container
+){
+ background:var(--vp-surface)!important;
+ background-image:none!important;
+ color:var(--vp-text)!important;
+ border:1px solid var(--vp-border)!important;
+ box-shadow:var(--vp-shadow)!important;
+}
+html:not([data-theme="dark"]) body .app-view-page :is(
+ .info-card,.history-card,.stats-dashboard,.vp-pro-box,.wallet-card,.settings-card,
+ .support-card,.profile-card,.faq-item,.referral-card,.stat-card,.balance-card,
+ .deposit-card,.withdraw-card,.transaction-card,.ticket-card,.modal-content,
+ .modal-box,.plan-card,.wallet-sub-box,.task-card,.user-info-card,
+ .quick-action-card,.feature-card,.empty-state,.table-wrap,.table-container,
+ .spin-box-card,.vp-auth-card,.auth-container
+) :is(h1,h2,h3,h4,h5,h6,p,span,b,strong,small,label,li,time,th,td){
+ color:var(--vp-text)!important;
+}
+html:not([data-theme="dark"]) body .app-view-page :is(
+ .info-card,.history-card,.stats-dashboard,.vp-pro-box,.wallet-card,.settings-card,
+ .support-card,.profile-card,.faq-item,.referral-card,.stat-card,.balance-card,
+ .deposit-card,.withdraw-card,.transaction-card,.ticket-card,.modal-content,
+ .modal-box,.plan-card,.wallet-sub-box,.task-card,.user-info-card,
+ .quick-action-card,.feature-card,.empty-state,.table-wrap,.table-container,
+ .spin-box-card,.vp-auth-card,.auth-container
+) :is(.text-muted,.muted,.subtitle,.helper-text,.stat-label,.hint,.caption,.description){
+ color:var(--vp-muted)!important;
+}
+/* Forms: white fields, dark entered text, legible placeholders and labels. */
+html:not([data-theme="dark"]) body .app-view-page :is(input,select,textarea,.modal-input),
+html:not([data-theme="dark"]) body #authScreen :is(input,select,textarea){
+ background:#fff!important;
+ color:#142f43!important;
+ border:1px solid #8fb8cf!important;
+ caret-color:#176b99!important;
+}
+html:not([data-theme="dark"]) body .app-view-page :is(input,textarea,select)::placeholder,
+html:not([data-theme="dark"]) body #authScreen :is(input,textarea,select)::placeholder{
+ color:#58758a!important;opacity:1!important;
+}
+html:not([data-theme="dark"]) body .app-view-page :is(label,.form-label,.field-label),
+html:not([data-theme="dark"]) body #authScreen :is(label,.form-label){color:#294c63!important}
+/* Buttons and tabs have clear text/background contrast. */
+html:not([data-theme="dark"]) body .app-view-page :is(button,.btn,.action-btn,.tab-btn,.aviator-subtab-btn){
+ text-shadow:none!important;
+}
+html:not([data-theme="dark"]) body .app-view-page :is(
+ .primary-btn,.btn-primary,.buy-plan-btn,.vp-auth-submit,.vp-auth-primary,
+ .auth-submit-btn,#aviatorActionBtn,.aviator-subtab-btn.active
+){
+ background:#247eae!important;background-image:none!important;
+ color:#fff!important;border-color:#247eae!important;
+}
+html:not([data-theme="dark"]) body .app-view-page :is(
+ .primary-btn,.btn-primary,.buy-plan-btn,.vp-auth-submit,.vp-auth-primary,
+ .auth-submit-btn,#aviatorActionBtn,.aviator-subtab-btn.active
+) *{color:#fff!important}
+html:not([data-theme="dark"]) body .app-view-page :is(
+ .btn-secondary,.secondary-btn,.icon-btn,.notif-bell-btn,.close-btn,.modal-close,
+ .tab-btn,.aviator-subtab-btn
+):not(.active){
+ background:#eff8fd!important;color:#173b52!important;border:1px solid #b9d7e8!important;
+}
+/* Sky-blue icon discs and consistent active navigation colour. */
+html:not([data-theme="dark"]) body .app-view-page :is(
+ .section-title>i,.info-card h4>i,.settings-card h4>i,
+ .action-btn>i,.quick-action-card>i,.feature-card>i
+){
+ color:#247eae!important;
+}
+html:not([data-theme="dark"]) body .bottom-nav,
+html:not([data-theme="dark"]) body :is(header,.vestify-header,.app-header,.top-header,.main-header,.header-bar){
+ background:#fff!important;color:#173247!important;border-color:#b9d7e8!important;
+}
+html:not([data-theme="dark"]) body .bottom-nav .nav-item{color:#496579!important}
+html:not([data-theme="dark"]) body .bottom-nav .nav-item.active,
+html:not([data-theme="dark"]) body .bottom-nav .nav-item.active *{
+ color:#176b99!important;background:#eaf6fd!important;
+}
+/* Auth visual artwork and intentionally dark game surfaces retain their own contrast. */
+html:not([data-theme="dark"]) body #authScreen .vp-auth-visual-copy,
+html:not([data-theme="dark"]) body #authScreen .vp-auth-visual-copy *{color:#fff!important}
+html:not([data-theme="dark"]) body #pageGamesHub :is(
+ .casino-table-felt,.dt-table-felt,.mc-jili-stage,.mines-grid-5x5,.vp-standard-chip-tray
+),
+html:not([data-theme="dark"]) body #pageAviator .aviator-stage{color:#f4f6f8!important}
+html:not([data-theme="dark"]) body #pageGamesHub :is(
+ .casino-table-felt,.dt-table-felt,.mc-jili-stage,.mines-grid-5x5,.vp-standard-chip-tray
+) *,
+html:not([data-theme="dark"]) body #pageAviator .aviator-stage *{color:#f4f6f8!important}
+html:not([data-theme="dark"]) body #pageGamesHub :is(
+ .playing-card-slot,.card-face-front,.mini-deal-card
+),
+html:not([data-theme="dark"]) body #pageAviator .aviator-bet-card{background:#fff!important;color:#173247!important}
+html:not([data-theme="dark"]) body #pageGamesHub :is(
+ .playing-card-slot,.card-face-front,.mini-deal-card
+) *,
+html:not([data-theme="dark"]) body #pageAviator .aviator-bet-card *{color:#173247!important}
+@media(max-width:700px){
+ html:not([data-theme="dark"]) body .app-view-page :is(p,li){line-height:1.55!important}
+ html:not([data-theme="dark"]) body .app-view-page :is(input,select,textarea){font-size:16px!important}
+}
+</style>
+
 </body>
 
 </html>
