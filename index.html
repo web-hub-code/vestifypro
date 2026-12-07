@@ -11204,6 +11204,123 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(77,141,255,.28)!i
 @media(prefers-reduced-motion:reduce){#vpGamingVisualLobby .vp-game-art-card{transition:none}}
 </style>
 
+
+<style id="vp-casino-total-redesign">
+:root{
+ --vp-gold:#f4c76b;--vp-gold2:#ffe6a8;--vp-violet:#8b6cff;--vp-ink:#080b16;
+ --vp-panel:#111827;--vp-panel2:#171f32;--vp-line:rgba(244,199,107,.19);
+ --vp-muted:#9ca9bd;--vp-shadow:0 18px 50px rgba(0,0,0,.34)
+}
+html[data-theme="dark"]{--bg-main:#080b16;--bg-header:rgba(9,13,25,.94);--bg-card:rgba(17,24,39,.94);--bg-card-solid:#111827;--bg-sub:rgba(255,255,255,.045);--border-color:rgba(244,199,107,.17);--text-main:#f8fafc;--text-muted:#9ca9bd;--input-bg:#0b1220;--sky-primary:#f4c76b;--sky-light:#ffe6a8;--sky-dark:#b98734;--sky-glow:rgba(244,199,107,.2)}
+html[data-theme="light"]{--bg-main:#f3f4f8;--bg-header:rgba(255,255,255,.94);--bg-card:#fff;--bg-card-solid:#fff;--bg-sub:#f5f6fa;--border-color:rgba(135,105,47,.2);--text-main:#172033;--text-muted:#647084;--input-bg:#f7f8fb;--sky-primary:#9b6b19;--sky-light:#c08b31;--sky-dark:#80540e;--sky-glow:rgba(191,139,49,.16)}
+html,body{background:var(--bg-main)!important}
+body{background-image:radial-gradient(ellipse at 12% 0%,rgba(91,62,166,.13),transparent 34%),radial-gradient(ellipse at 90% 18%,rgba(193,143,54,.075),transparent 30%)!important;color:var(--text-main)}
+button,.nav-item,.game-hub-tab-btn{font-family:'Plus Jakarta Sans',sans-serif}
+button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+button:active{filter:brightness(1.08)}
+.vestify-header{background:rgba(9,13,25,.94)!important;border-bottom:1px solid var(--vp-line)!important;box-shadow:0 8px 30px rgba(0,0,0,.2);backdrop-filter:blur(18px)}
+html[data-theme="light"] .vestify-header{background:rgba(255,255,255,.94)!important}
+.vestify-header h1,.vestify-header .brand-name{letter-spacing:.6px}
+.stats-dashboard,.wallet-sub-box,.task-card,.live-table-bets-box,.vp-pro-box,.user-info-card,.history-card,.referral-card{
+ background:linear-gradient(145deg,rgba(24,32,51,.98),rgba(13,19,33,.98))!important;border:1px solid var(--vp-line)!important;border-radius:20px!important;box-shadow:var(--vp-shadow)!important
+}
+html[data-theme="light"] .stats-dashboard,html[data-theme="light"] .wallet-sub-box,html[data-theme="light"] .task-card,html[data-theme="light"] .live-table-bets-box,html[data-theme="light"] .vp-pro-box{background:linear-gradient(145deg,#fff,#f7f8fb)!important}
+.stats-dashboard{position:relative;overflow:hidden}
+.stats-dashboard:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--vp-gold),var(--vp-violet),transparent);opacity:.8}
+#pageHome .stats-dashboard:first-of-type{padding:20px!important}
+#pageHome .profile-header-box{padding:9px 0 14px}
+#pageHome #assetDisplay{color:#ffe0a0;text-shadow:0 0 24px rgba(244,199,107,.18)}
+.quick-actions{gap:10px!important;margin:14px 14px 18px!important}
+.quick-actions .action-btn,.buy-plan-btn,.vp-auth-submit{
+ border:1px solid rgba(255,226,160,.24)!important;border-radius:13px!important;
+ background:linear-gradient(135deg,#f6d58b,#bd8737)!important;color:#17120a!important;
+ box-shadow:0 8px 22px rgba(177,125,42,.2)!important;font-weight:900!important
+}
+.quick-actions .action-btn i{color:#2a1c08!important}
+.quick-actions .btn-withdraw{background:linear-gradient(135deg,#a88cff,#684bd1)!important;color:#fff!important}
+.quick-actions .btn-withdraw i{color:#fff!important}
+.quick-actions .btn-transfer{background:linear-gradient(135deg,#55d6b0,#168b77)!important;color:#06231c!important}
+#pageHome .section-title,.section-title{font-size:14px!important;letter-spacing:.25px}
+.app-view-page{max-width:1160px!important;margin-left:auto!important;margin-right:auto!important;padding-left:12px!important;padding-right:12px!important}
+#pageHome{padding-top:8px!important}
+#pageAviator .aviator-wrap{border:1px solid var(--vp-line)!important;border-radius:22px!important;overflow:hidden!important;background:linear-gradient(150deg,#111827,#090d18)!important;box-shadow:var(--vp-shadow)!important;padding:12px!important}
+.aviator-topbar{border-radius:15px!important;background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.08)!important;padding:12px!important}
+.casino-table-felt{border:1px solid rgba(244,199,107,.3)!important;border-radius:20px!important;background:radial-gradient(ellipse at center,#174b42 0%,#0b302b 56%,#071c1b 100%)!important;box-shadow:inset 0 0 45px rgba(0,0,0,.34),0 14px 30px rgba(0,0,0,.24)!important}
+.playing-card-slot{border:2px solid rgba(255,255,255,.8)!important;border-radius:12px!important;box-shadow:0 8px 20px rgba(0,0,0,.3)!important}
+.table-bet-zone,.aviator-chip-btn,.vp-pro-qbtn,.plan-tab-trigger{border-radius:12px!important;border-color:rgba(244,199,107,.3)!important}
+.table-bet-zone{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(0,0,0,.16))!important}
+.games-hub-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important;padding:8px!important;background:rgba(255,255,255,.035)!important;border:1px solid var(--vp-line)!important;border-radius:18px!important}
+.game-hub-tab-btn{min-width:0!important;border-radius:12px!important;background:rgba(255,255,255,.045)!important;border:1px solid transparent!important;padding:10px 4px!important;color:var(--text-muted)!important}
+.game-hub-tab-btn span{font-size:9px!important;font-weight:800!important}
+.game-hub-tab-btn.active{background:linear-gradient(145deg,rgba(244,199,107,.2),rgba(139,108,255,.13))!important;border-color:rgba(244,199,107,.42)!important;color:var(--vp-gold2)!important;box-shadow:0 6px 18px rgba(0,0,0,.2)!important}
+.game-module-pane{margin-top:12px!important}
+#vpGamingVisualLobby .vp-gaming-hero{border:1px solid rgba(244,199,107,.4)!important;border-radius:23px!important;box-shadow:0 18px 40px rgba(0,0,0,.3)!important;background-image:linear-gradient(100deg,rgba(6,9,18,.98),rgba(10,13,25,.84) 50%,rgba(9,11,21,.2)),url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1400&q=90')!important}
+#vpGamingVisualLobby .vp-gaming-kicker,#vpGamingVisualLobby .vp-gaming-section-head span{color:var(--vp-gold2)!important}
+#vpGamingVisualLobby .vp-gaming-hero h2 span{color:var(--vp-gold)!important}
+#vpGamingVisualLobby .vp-gaming-hero-btn{background:linear-gradient(110deg,#f6d58b,#bb8434)!important;color:#1a140a!important}
+#vpGamingVisualLobby .vp-game-art-card{border-color:rgba(244,199,107,.3)!important;box-shadow:0 12px 26px rgba(0,0,0,.3)!important}
+#vpGamingVisualLobby .vp-game-art-icon{color:var(--vp-gold2)!important;border-color:rgba(244,199,107,.4)!important}
+#vpGamingVisualLobby .vp-game-art-arrow{color:var(--vp-gold2)!important}
+.bottom-nav{background:rgba(8,11,22,.94)!important;border-top:1px solid rgba(244,199,107,.2)!important;box-shadow:0 -12px 35px rgba(0,0,0,.24)!important;backdrop-filter:blur(22px)!important;padding:10px 6px calc(10px + env(safe-area-inset-bottom))!important}
+html[data-theme="light"] .bottom-nav{background:rgba(255,255,255,.96)!important}
+.nav-item{border-radius:12px!important;min-width:48px!important;padding:5px 7px!important;gap:4px!important}
+.nav-item.active{color:var(--vp-gold)!important;background:rgba(244,199,107,.1)!important}
+.nav-item.active i{filter:drop-shadow(0 0 7px rgba(244,199,107,.35))}
+.premium-modal{backdrop-filter:blur(12px)!important;background:rgba(3,5,12,.78)!important}
+.modal-content{border:1px solid rgba(244,199,107,.28)!important;border-radius:22px!important;background:linear-gradient(145deg,#182033,#0e1422)!important;box-shadow:0 24px 80px rgba(0,0,0,.55)!important}
+html[data-theme="light"] .modal-content{background:linear-gradient(145deg,#fff,#f4f5f8)!important}
+.modal-input,input,select,textarea{border-radius:12px!important}
+.modal-input:focus,input:focus,select:focus,textarea:focus{border-color:var(--vp-gold)!important;box-shadow:0 0 0 3px rgba(244,199,107,.12)!important;outline:none}
+#authScreen.vp-auth-modern{background:#070a14!important;isolation:isolate;min-height:100svh!important}
+#authScreen .vp-auth-bg-slide{filter:saturate(.78) brightness(.55)!important}
+#authScreen:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,rgba(5,7,15,.86),rgba(9,12,25,.35) 58%,rgba(7,8,16,.78))}
+#authScreen .vp-auth-layout{max-width:1160px!important;gap:clamp(24px,5vw,72px)!important;padding:52px 24px!important}
+#authScreen .vp-auth-brand{color:#fff!important;letter-spacing:2px!important}
+#authScreen .vp-auth-brand-icon{background:linear-gradient(135deg,#ffe3a0,#bd8433)!important;color:#1b1408!important;box-shadow:0 10px 30px rgba(244,199,107,.24)!important}
+#authScreen .vp-auth-eyebrow{color:#f4d28e!important;letter-spacing:2.5px!important}
+#authScreen .vp-auth-intro h1{color:#fff!important;font-size:clamp(36px,5vw,58px)!important;line-height:1.05!important;letter-spacing:-1.8px!important}
+#authScreen .vp-auth-intro h1 em{color:#f4c76b!important}
+#authScreen .vp-auth-lead{color:#d2d8e5!important;max-width:470px!important}
+#authScreen .vp-auth-feature{background:rgba(13,18,32,.62)!important;border:1px solid rgba(244,199,107,.17)!important;border-radius:14px!important;backdrop-filter:blur(10px)!important}
+#authScreen .vp-auth-feature-icon{color:#f4c76b!important}
+#authScreen .vp-auth-card{background:rgba(12,17,30,.91)!important;color:#f8fafc!important;border:1px solid rgba(244,199,107,.3)!important;border-radius:24px!important;box-shadow:0 28px 90px rgba(0,0,0,.52)!important;backdrop-filter:blur(22px)!important}
+#authScreen .vp-auth-card-heading h2{color:#fff!important}
+#authScreen .vp-auth-card-heading p,#authScreen .vp-auth-terms{color:#aeb9ca!important}
+#authScreen .vp-auth-card-mark{background:linear-gradient(135deg,#f7d991,#b47c2d)!important;color:#1b1408!important}
+#authScreen .vp-auth-tabs{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:13px!important;padding:4px!important}
+#authScreen .auth-tab-btn{border-radius:10px!important;color:#c2cada!important}
+#authScreen .auth-tab-btn.active{background:linear-gradient(120deg,#f4d58e,#bd8737)!important;color:#211708!important;box-shadow:0 5px 16px rgba(191,139,49,.18)!important}
+#authScreen .vp-auth-field-label{color:#dbe2ee!important}
+#authScreen .vp-auth-input-wrap{background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:12px!important}
+#authScreen .vp-auth-input-wrap>i{color:#f4c76b!important}
+#authScreen .vp-auth-input-wrap .modal-input{background:transparent!important;color:#fff!important;border:0!important;box-shadow:none!important}
+#authScreen .vp-auth-input-wrap .modal-input::placeholder{color:#8e9bb0!important}
+#authScreen .vp-auth-options{color:#c4ccda!important}
+#authScreen .vp-auth-options a{color:#f4d28e!important}
+#authScreen .vp-auth-submit{width:100%!important;padding:14px!important}
+#authScreen .vp-auth-google{border:1px solid rgba(255,255,255,.18)!important;background:rgba(255,255,255,.07)!important;color:#fff!important;border-radius:12px!important}
+#authScreen .vp-auth-footer{color:#aeb9ca!important}
+@media(min-width:900px){
+ .app-view-page{padding-left:24px!important;padding-right:24px!important}
+ .bottom-nav{left:50%!important;transform:translateX(-50%)!important;width:min(900px,calc(100% - 36px))!important;bottom:12px!important;border:1px solid rgba(244,199,107,.22)!important;border-radius:20px!important}
+ body{padding-bottom:110px!important}
+}
+@media(max-width:700px){
+ #authScreen .vp-auth-layout{grid-template-columns:1fr!important;padding:34px 16px 26px!important;gap:20px!important}
+ #authScreen .vp-auth-intro h1{font-size:34px!important}
+ #authScreen .vp-auth-feature-list{display:none!important}
+ #authScreen .vp-auth-note{margin-top:12px!important}
+ #authScreen .vp-auth-card{padding:22px 18px!important}
+ .games-hub-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .game-hub-tab-btn{min-height:58px!important}
+ .app-view-page{padding-left:8px!important;padding-right:8px!important}
+ #pageHome .stats-dashboard{margin-left:8px!important;margin-right:8px!important}
+ #vpGamingVisualLobby{margin-left:8px!important;margin-right:8px!important}
+ .quick-actions{margin-left:8px!important;margin-right:8px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+
 </body>
 
 </html>
