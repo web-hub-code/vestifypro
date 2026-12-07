@@ -1929,9 +1929,16 @@
             section.appendChild(heading);
             host.appendChild(section);
             moved.forEach(function(el){
-              if(g.match.some(function(id){return el.id===id || (el.querySelector && el.querySelector('#'+id));})){
-                if(el.parentNode) section.appendChild(el);
+              var belongs=g.match.some(function(id){return el.id===id || (el.querySelector && el.querySelector('#'+id));});
+              if(g.id==='vpMoreNodesSection'){
+                belongs=belongs || el.classList.contains('plan-tabs-row') || el.classList.contains('plans-grid') ||
+                  (el.classList.contains('section-title') && /Mining Hardware Nodes/.test(el.textContent));
+              } else if(g.id==='vpMoreTasksSection'){
+                belongs=belongs || el.classList.contains('task-card') || el.classList.contains('history-card') ||
+                  el.classList.contains('spin-box-card') ||
+                  (el.classList.contains('section-title') && /Daily Tasks|Daily Profit Sync/.test(el.textContent));
               }
+              if(belongs && el.parentNode) section.appendChild(el);
             });
           });
           moved.forEach(function(el){
