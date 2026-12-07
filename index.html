@@ -1018,6 +1018,17 @@
             </div>
 
             <div class="vp-auth-note"><i class="fa-solid fa-shield-halved"></i><span><b>Your account, your control.</b><small>Use your registered email and keep your password private.</small></span></div>
+
+            <div class="vp-auth-visual" role="img" aria-label="Scenic mountain landscape representing the Vestify Pro experience">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Scenic mountain landscape" loading="lazy" decoding="async">
+                <div class="vp-auth-visual-shade"></div>
+                <div class="vp-auth-visual-copy">
+                    <span><i class="fa-solid fa-sparkles"></i> THE VESTIFY EXPERIENCE</span>
+                    <b>A smoother way to get started.</b>
+                    <small>Sign in and explore the features available in your account.</small>
+                </div>
+                <a class="vp-auth-image-credit" href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Photo via Unsplash</a>
+            </div>
         </section>
 
         <section class="auth-container vp-auth-card" aria-label="Sign in or create an account">
@@ -10969,6 +10980,27 @@ window.authenticateAdminSystemKey = function() {
  #authScreen.vp-auth-modern .vp-auth-intro h1{font-size:31px}
 }
 @media(prefers-reduced-motion:reduce){#authScreen.vp-auth-modern *{transition:none!important;animation:none!important}}
+
+/* Premium visual finish: editorial landscape panel and subtle form polish */
+#authScreen.vp-auth-modern .vp-auth-visual{position:relative;isolation:isolate;display:block;width:min(100%,490px);height:clamp(145px,19vh,205px);margin-top:22px;overflow:hidden;border:1px solid rgba(255,255,255,.82);border-radius:20px;background:#dce9f7;box-shadow:0 15px 35px rgba(31,72,130,.13)}
+#authScreen.vp-auth-modern .vp-auth-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%;transform:scale(1.01);transition:transform .7s ease}
+#authScreen.vp-auth-modern .vp-auth-visual:hover>img{transform:scale(1.045)}
+#authScreen.vp-auth-modern .vp-auth-visual-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,25,52,.78),rgba(8,25,52,.30) 72%,rgba(8,25,52,.12))}
+#authScreen.vp-auth-modern .vp-auth-visual-copy{position:absolute;z-index:2;left:20px;right:20px;top:50%;transform:translateY(-50%);display:grid;gap:7px;color:#fff;pointer-events:none}
+#authScreen.vp-auth-modern .vp-auth-visual-copy>span{font-size:9px;font-weight:850;letter-spacing:1.6px;color:#c6e9ff}
+#authScreen.vp-auth-modern .vp-auth-visual-copy>span i{margin-right:5px}
+#authScreen.vp-auth-modern .vp-auth-visual-copy>b{font-size:clamp(17px,2vw,22px);line-height:1.2;letter-spacing:-.4px}
+#authScreen.vp-auth-modern .vp-auth-visual-copy>small{max-width:340px;color:rgba(255,255,255,.84);font-size:10px;line-height:1.5}
+#authScreen.vp-auth-modern .vp-auth-image-credit{position:absolute;z-index:3;right:10px;bottom:8px;color:rgba(255,255,255,.82);font-size:8px;text-decoration:none;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+#authScreen.vp-auth-modern .vp-auth-image-credit:hover{text-decoration:underline;color:#fff}
+#authScreen.vp-auth-modern .vp-auth-card{transition:box-shadow .25s ease,transform .25s ease}
+#authScreen.vp-auth-modern .vp-auth-input-wrap .modal-input{transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+#authScreen.vp-auth-modern .vp-auth-submit{transition:filter .2s ease,transform .2s ease,box-shadow .2s ease}
+#authScreen.vp-auth-modern .vp-auth-submit:hover{filter:brightness(1.04);box-shadow:0 12px 25px rgba(37,99,235,.27)}
+#authScreen.vp-auth-modern .vp-auth-google{transition:border-color .2s ease,background .2s ease,transform .2s ease}
+#authScreen.vp-auth-modern .vp-auth-google:hover{border-color:#b9d4f4;background:#f8fbff}
+@media(max-width:800px){#authScreen.vp-auth-modern .vp-auth-visual{width:100%;height:clamp(130px,22vw,175px);margin-top:17px;border-radius:16px}#authScreen.vp-auth-modern .vp-auth-visual-copy{left:16px;right:16px}}
+@media(prefers-reduced-motion:reduce){#authScreen.vp-auth-modern .vp-auth-visual>img,#authScreen.vp-auth-modern .vp-auth-card,#authScreen.vp-auth-modern .vp-auth-submit,#authScreen.vp-auth-modern .vp-auth-google{transition:none!important}}
 </style>
 
 
