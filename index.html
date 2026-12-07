@@ -13809,6 +13809,103 @@ html body #notificationsInboxModal .vp-notification-card.is-processing.is-unread
 #vpSiteFooter .vp-site-footer-copy{margin:6px 0 0;font-size:10px;color:var(--text-muted)}
 @media(max-width:520px){#vpSiteFooter.vp-site-footer{margin:20px 12px 18px;padding:19px 12px 16px}#vpSiteFooter .vp-site-footer-links{gap:10px 14px}}
 </style>
+
+<style id="vp-auth-readable-contrast-v29">
+/* Keep authentication copy readable without changing auth behaviour. */
+html body #authScreen.vp-auth-modern{
+  --vp-auth-bg:#eaf5fc;--vp-auth-card:#ffffff;--vp-auth-card-soft:#f4f9fd;
+  --vp-auth-text:#173247;--vp-auth-muted:#496579;--vp-auth-border:#c8deec;
+  --vp-auth-input:#ffffff;--vp-auth-placeholder:#607b8e;--vp-auth-blue:#247eae;
+  background:var(--vp-auth-bg)!important;color:var(--vp-auth-text)!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-layout,
+html body #authScreen.vp-auth-modern .vp-auth-intro,
+html body #authScreen.vp-auth-modern .vp-auth-card{color:var(--vp-auth-text)!important}
+html body #authScreen.vp-auth-modern .vp-auth-intro h1,
+html body #authScreen.vp-auth-modern .vp-auth-card-copy h2,
+html body #authScreen.vp-auth-modern .vp-auth-feature b,
+html body #authScreen.vp-auth-modern .vp-auth-note b{color:var(--vp-auth-text)!important}
+html body #authScreen.vp-auth-modern .vp-auth-lead,
+html body #authScreen.vp-auth-modern .vp-auth-card-copy p,
+html body #authScreen.vp-auth-modern .vp-auth-feature small,
+html body #authScreen.vp-auth-modern .vp-auth-note small,
+html body #authScreen.vp-auth-modern .vp-auth-field-label,
+html body #authScreen.vp-auth-modern .vp-auth-options label,
+html body #authScreen.vp-auth-modern .vp-auth-terms{color:var(--vp-auth-muted)!important}
+html body #authScreen.vp-auth-modern .vp-auth-eyebrow,
+html body #authScreen.vp-auth-modern .vp-auth-intro h1 em,
+html body #authScreen.vp-auth-modern .vp-auth-brand b,
+html body #authScreen.vp-auth-modern .vp-auth-options a{color:var(--vp-auth-blue)!important}
+html body #authScreen.vp-auth-modern .vp-auth-card{
+  background:var(--vp-auth-card)!important;border-color:var(--vp-auth-border)!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-feature,
+html body #authScreen.vp-auth-modern .vp-auth-ticker{
+  background:var(--vp-auth-card-soft)!important;border-color:var(--vp-auth-border)!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-tabs{background:var(--vp-auth-card-soft)!important;border:1px solid var(--vp-auth-border)!important}
+html body #authScreen.vp-auth-modern .vp-auth-tabs .auth-tab-btn{background:transparent!important;color:var(--vp-auth-muted)!important}
+html body #authScreen.vp-auth-modern .vp-auth-tabs .auth-tab-btn.active{background:var(--vp-auth-card)!important;color:var(--vp-auth-blue)!important}
+html body #authScreen.vp-auth-modern .vp-auth-input-wrap .modal-input,
+html body #authScreen.vp-auth-modern #authUsername,
+html body #authScreen.vp-auth-modern .vp-auth-google{
+  background:var(--vp-auth-input)!important;color:var(--vp-auth-text)!important;
+  border:1px solid var(--vp-auth-border)!important;font-size:14px!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-input-wrap .modal-input::placeholder,
+html body #authScreen.vp-auth-modern #authUsername::placeholder{
+  color:var(--vp-auth-placeholder)!important;opacity:1!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-input-wrap>i:first-child,
+html body #authScreen.vp-auth-modern .vp-auth-eye{color:var(--vp-auth-muted)!important}
+html body #authScreen.vp-auth-modern .vp-auth-submit{
+  background:#247eae!important;color:#ffffff!important;border:1px solid #247eae!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-submit *,
+html body #authScreen.vp-auth-modern .vp-auth-google *{color:inherit!important}
+html body #authScreen.vp-auth-modern .vp-auth-google{color:var(--vp-auth-text)!important}
+html body #authScreen.vp-auth-modern .vp-auth-footer{color:var(--vp-auth-muted)!important}
+html[data-theme="dark"] body #authScreen.vp-auth-modern{
+  --vp-auth-bg:#101d29;--vp-auth-card:#192b39;--vp-auth-card-soft:#213746;
+  --vp-auth-text:#edf5fa;--vp-auth-muted:#c0d0da;--vp-auth-border:#405968;
+  --vp-auth-input:#142532;--vp-auth-placeholder:#b0c2ce;--vp-auth-blue:#79c6ee;
+  background:var(--vp-auth-bg)!important;color:var(--vp-auth-text)!important;
+}
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-intro h1,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-card-copy h2,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-feature b,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-note b,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-lead,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-card-copy p,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-feature small,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-note small,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-field-label,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-options label,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-terms,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-footer{color:var(--vp-auth-muted)!important}
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-intro h1,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-card-copy h2,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-feature b,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-note b{color:var(--vp-auth-text)!important}
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-intro h1 em,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-eyebrow,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-brand b,
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-options a{color:var(--vp-auth-blue)!important}
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-submit{background:#267eae!important;color:#fff!important}
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-tabs .auth-tab-btn.active{background:#294354!important;color:var(--vp-auth-blue)!important}
+html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-google{background:#213746!important;color:var(--vp-auth-text)!important}
+@media(max-width:800px){
+  html body #authScreen.vp-auth-modern .vp-auth-intro h1{font-size:clamp(30px,7.5vw,42px)!important;line-height:1.12!important;letter-spacing:-.8px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-lead{font-size:13px!important;line-height:1.65!important}
+  html body #authScreen.vp-auth-modern .vp-auth-feature b{font-size:13px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-feature small,
+  html body #authScreen.vp-auth-modern .vp-auth-note small{font-size:11px!important;line-height:1.45!important}
+  html body #authScreen.vp-auth-modern .vp-auth-field-label{font-size:12px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-options{font-size:11px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-terms{font-size:10px!important}
+}
+</style>
+
 </body>
 
 </html>
