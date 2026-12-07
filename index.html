@@ -44,36 +44,22 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 
     <script>
-      /*
-       * Remove the obsolete Vestify PWA worker. The repository no longer
-       * ships sw.js, but an older installed worker can keep serving stale
-       * HTML/CSS after GitHub Pages has published a newer index.html.
-       * Limit cleanup to this app's path scope and Vestify-owned caches.
-       */
+      /* One-shot migration worker replaces old stale-cache workers. */
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', async () => {
-          try {
-            const appPath = new URL('./', window.location.href).pathname;
-            const regs = await navigator.serviceWorker.getRegistrations();
-            const owned = regs.filter((reg) => {
-              try { return new URL(reg.scope).pathname.startsWith(appPath); }
-              catch (_) { return false; }
-            });
-            const removed = await Promise.all(owned.map((reg) => reg.unregister()));
-            if ('caches' in window) {
-              const keys = await caches.keys();
-              await Promise.all(keys.filter((key) => /vestify|vestifypro|vp[-_]/i.test(key)).map((key) => caches.delete(key)));
-            }
-            window.__vpSwCleanup = { registrations: removed.length, appPath };
-            const reloadKey = 'vp-sw-cleanup-reloaded:' + appPath;
-            if (owned.length && !sessionStorage.getItem(reloadKey)) {
-              sessionStorage.setItem(reloadKey, '1');
+        const cleanupKey = 'vp-cache-reset-complete:' + new URL('./', window.location.href).pathname;
+        if (!sessionStorage.getItem(cleanupKey)) {
+          navigator.serviceWorker.addEventListener('message', (event) => {
+            if (event.data && event.data.type === 'VP_CACHE_RESET_COMPLETE') {
+              sessionStorage.setItem(cleanupKey, '1');
               window.location.reload();
             }
-          } catch (err) {
-            console.warn('Vestify cache cleanup skipped:', err);
-          }
-        });
+          });
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+              .then((reg) => reg.update())
+              .catch((err) => console.warn('Vestify cache refresh skipped:', err));
+          });
+        }
       }
     </script>
     
