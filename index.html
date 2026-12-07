@@ -5693,32 +5693,50 @@ window.authenticateAdminSystemKey = function() {
         };
 
         window.routeToView = function(pageId, navId) {
-            const ge = (window.systemSettings && systemSettings.gamesEnabled) || {};
-            const pageRule = pageId === "pageAviator" ? ["aviator", "Aviator"] : null;
+            const ge = (window.systemSettings && window.systemSettings.gamesEnabled) || {};
+            const pageRules = {
+                pageAviator: ["aviator", "Aviator"]
+            };
+            const pageRule = pageRules[pageId];
             if (pageRule && ge[pageRule[0]] === false) {
-                if (typeof triggerToastDisplay === "function") triggerToastDisplay(pageRule[1] + " is temporarily paused by Admin.");
-                return;
+                if (typeof window.triggerToastDisplay === "function") window.triggerToastDisplay(pageRule[1] + " is temporarily paused by Admin.");
+                return false;
             }
 
             const targetPage = document.getElementById(pageId);
             if (!targetPage || !targetPage.classList.contains("app-view-page")) {
                 console.warn("Navigation target not found:", pageId);
-                return;
+                return false;
             }
 
-            document.querySelectorAll(".app-view-page").forEach(p => p.classList.remove("active-page"));
+            // Explicitly hide every page before showing the requested destination.
+            // This prevents the high-specificity #pageHome flex rule from keeping Home visible.
+            document.querySelectorAll(".app-view-page").forEach(function(page) {
+                page.classList.remove("active-page");
+                page.style.setProperty("display", "none", "important");
+                page.setAttribute("aria-hidden", "true");
+            });
             targetPage.classList.add("active-page");
+            targetPage.style.setProperty("display", pageId === "pageHome" ? "flex" : "block", "important");
+            targetPage.setAttribute("aria-hidden", "false");
 
-            document.querySelectorAll(".bottom-nav .nav-item").forEach(n => n.classList.remove("active"));
+            document.querySelectorAll(".bottom-nav .nav-item").forEach(function(item) {
+                item.classList.remove("active");
+                item.removeAttribute("aria-current");
+            });
             if (navId) {
                 const targetNav = document.getElementById(navId);
-                if (targetNav && targetNav.classList.contains("nav-item")) targetNav.classList.add("active");
+                if (targetNav && targetNav.classList.contains("nav-item")) {
+                    targetNav.classList.add("active");
+                    targetNav.setAttribute("aria-current", "page");
+                }
             }
 
             window.scrollTo({ top: 0, behavior: "instant" });
-            if (typeof updateLivePresenceActivity === "function") {
-                updateLivePresenceActivity(pageId.replace(/^page/, ""));
+            if (typeof window.updateLivePresenceActivity === "function") {
+                window.updateLivePresenceActivity(pageId.replace(/^page/, ""));
             }
+            return true;
         };
 
         window.switchPlanCategory = function(gridId, tabId) {
@@ -11486,6 +11504,20 @@ html[data-theme="dark"],html[data-theme="light"]{
 #pageHome .stats-dashboard #assetDisplay,#pageHome .stats-dashboard #withdrawableBalanceDisplay,#pageHome .stats-dashboard #bonusBalanceDisplay{color:#fff!important}
 @media(max-width:760px){#pageHome>.stats-dashboard{margin:12px 13px 10px!important}#pageHome>#vpCommandDashboard{padding-top:10px}}
 </style>
+
+<style id="vp-navigation-routing-fix">
+/* Keep the Home flex layout only while Home is the selected page. */
+#pageHome.app-view-page:not(.active-page){display:none!important}
+#pageHome.app-view-page.active-page{display:flex!important}
+.app-view-page:not(#pageHome).active-page{display:block!important}
+.bottom-nav{pointer-events:auto!important;isolation:isolate}
+.bottom-nav .nav-item{position:relative;z-index:2;pointer-events:auto!important;touch-action:manipulation;cursor:pointer}
+.bottom-nav .nav-item i,.bottom-nav .nav-item span{pointer-events:none}
+.bottom-nav .nav-item:focus-visible{outline:2px solid #65e6d1;outline-offset:3px}
+.bottom-nav .nav-item.active{color:#65e6d1!important;background:rgba(101,230,209,.13)!important}
+.bottom-nav .nav-item.active i{filter:drop-shadow(0 0 8px rgba(101,230,209,.55))}
+</style>
+
 </body>
 
 </html>
