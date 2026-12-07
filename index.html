@@ -14901,6 +14901,113 @@ window.selectStandardGameChip = function(inputId, amount, button) {
   }
 }
 </style>
+
+<style id="vpMobileGameWalletAndHomeNavV1">
+  #pageAviator .vp-game-top-back-bar,
+  #pageGamesHub .vp-game-top-back-bar { display:none!important; }
+  #pageGamesHub #vpGamesHubWalletCard.vp-game-wallet-compact {
+    width:100%!important; box-sizing:border-box!important;
+    min-height:48px!important; margin:6px 0 2px!important;
+    padding:7px 10px!important; border-radius:12px!important;
+    gap:10px!important; flex-wrap:nowrap!important;
+    box-shadow:0 3px 10px rgba(0,0,0,.12)!important;
+  }
+  #pageGamesHub #vpGamesHubWalletCard.vp-game-wallet-compact > div { min-width:0!important; }
+  #pageGamesHub #vpGamesHubWalletCard.vp-game-wallet-compact span {
+    font-size:9px!important; letter-spacing:.45px!important; line-height:1.15!important;
+  }
+  #pageGamesHub #vpGamesHubWalletCard.vp-game-wallet-compact h4 {
+    font-size:15px!important; margin:2px 0 0!important; line-height:1.15!important;
+  }
+  #pageGamesHub #vpGamesHubWalletCard.vp-game-wallet-compact button {
+    flex:0 0 auto!important; padding:7px 10px!important;
+    min-height:34px!important; border-radius:9px!important; font-size:11px!important;
+    white-space:nowrap!important;
+  }
+  @media(max-width:600px) {
+    #pageGamesHub #vpGamesHubWalletCard.vp-game-wallet-compact { min-height:44px!important; padding:6px 9px!important; }
+    #pageGamesHub #vpGamesHubWalletCard.vp-game-wallet-compact h4 { font-size:14px!important; }
+    #pageGamesHub #vpGamesHubWalletCard.vp-game-wallet-compact button { min-height:32px!important; padding:6px 9px!important; }
+  }
+</style>
+<script id="vpMobileGameWalletAndHomeNavV1Script">
+(function(){
+  if(window.__vpMobileGameWalletAndHomeNavV1) return;
+  window.__vpMobileGameWalletAndHomeNavV1 = true;
+
+  function removeGameBackBars(){
+    document.querySelectorAll("#pageAviator .vp-game-top-back-bar,#pageGamesHub .vp-game-top-back-bar").forEach(function(el){el.remove();});
+  }
+
+  function getWalletTarget(paneId){
+    var pane=document.getElementById(paneId);
+    if(!pane) return null;
+    if(paneId==="gamePaneDT"){
+      var chips=pane.querySelector("#dtChipsContainer");
+      return chips ? chips.closest('div[style*="border-radius:18px"]') : null;
+    }
+    if(paneId==="gamePaneAB"){
+      var row=pane.querySelector(".poker-chips-row");
+      return row ? row.closest('div[style*="border-radius:18px"]') : null;
+    }
+    if(paneId==="gamePaneMines"){
+      var action=pane.querySelector("#btnMinesMainAction");
+      return action ? action.closest('div[style*="border-radius:20px"]') : null;
+    }
+    if(paneId==="gamePaneMC"){
+      var spin=pane.querySelector("#btnMcSpinAction");
+      return spin ? spin.parentElement : null;
+    }
+    if(paneId==="gamePaneHT"){
+      var toss=Array.from(pane.querySelectorAll("button")).find(function(btn){return btn.textContent.trim().toUpperCase().includes("TOSS COIN");});
+      return toss ? toss.parentElement : null;
+    }
+    return null;
+  }
+
+  function placeWalletInPane(paneId){
+    var wallet=document.getElementById("vpGamesHubWalletCard");
+    var target=getWalletTarget(paneId);
+    if(!wallet || !target || !target.parentElement) return;
+    wallet.classList.add("vp-game-wallet-compact");
+    if(target.nextElementSibling!==wallet) target.insertAdjacentElement("afterend",wallet);
+  }
+
+  function syncActiveGameWallet(){
+    var active=document.querySelector("#pageGamesHub .game-module-pane.active");
+    if(active) placeWalletInPane(active.id);
+    else {
+      var wallet=document.getElementById("vpGamesHubWalletCard");
+      var tabs=document.querySelector("#pageGamesHub .games-hub-tabs");
+      if(wallet && tabs && wallet.parentElement!==tabs.parentElement) tabs.insertAdjacentElement("beforebegin",wallet);
+    }
+    removeGameBackBars();
+  }
+
+  var originalSwitch=window.switchCasinoHubGame;
+  if(typeof originalSwitch==="function" && !originalSwitch.__vpWalletWrapped){
+    var wrapped=function(gameKey){
+      var result=originalSwitch.apply(this,arguments);
+      window.setTimeout(syncActiveGameWallet,0);
+      return result;
+    };
+    wrapped.__vpWalletWrapped=true;
+    window.switchCasinoHubGame=wrapped;
+  }
+
+  document.addEventListener("click",function(event){
+    if(event.target.closest(".game-hub-tab-btn")) window.setTimeout(syncActiveGameWallet,0);
+  });
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",function(){removeGameBackBars();syncActiveGameWallet();});
+  } else {
+    removeGameBackBars(); syncActiveGameWallet();
+  }
+  var observer=new MutationObserver(function(){removeGameBackBars();});
+  observer.observe(document.getElementById("pageGamesHub")||document.body,{childList:true,subtree:true});
+})();
+</script>
+
 </body>
 
 </html>
