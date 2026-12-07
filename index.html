@@ -1845,6 +1845,110 @@
 </div>
     </div>
 
+<!-- PAGE: MORE FEATURES HUB -->
+    <div id="pageMore" class="app-view-page" aria-label="More features">
+      <section class="vp-more-page-head">
+        <span class="vp-command-eyebrow"><i class="fa-solid fa-grid-2"></i> ACCOUNT TOOLS</span>
+        <h2>More features</h2>
+        <p>All your account tools and platform features in one place.</p>
+      </section>
+      <div class="vp-more-page-grid" id="vpMoreFeatureGrid">
+        <button type="button" class="vp-more-page-item" onclick="routeToView('pageAviator','nvMore')"><i class="fa-solid fa-plane-departure"></i><span>Aviator</span></button>
+        <button type="button" class="vp-more-page-item" onclick="routeToView('pageAffiliate','nvMore')"><i class="fa-solid fa-users-gear"></i><span>My Network</span></button>
+        <button type="button" class="vp-more-page-item" onclick="routeToView('pageReferral','nvMore')"><i class="fa-solid fa-share-nodes"></i><span>Referral</span></button>
+        <button type="button" class="vp-more-page-item" onclick="openSavedPayoutAccountModal()"><i class="fa-solid fa-address-card"></i><span>Payout Accounts</span></button>
+        <button type="button" class="vp-more-page-item" onclick="openPnlSummaryModal()"><i class="fa-solid fa-chart-line"></i><span>Profit &amp; P&amp;L</span></button>
+        <button type="button" class="vp-more-page-item" onclick="openUserActivityModal()"><i class="fa-solid fa-clock-rotate-left"></i><span>Activity</span></button>
+        <button type="button" class="vp-more-page-item" onclick="openForgotPasswordModal()"><i class="fa-solid fa-key"></i><span>Reset Password</span></button>
+        <button type="button" class="vp-more-page-item" onclick="openCommunityChatModal()"><i class="fa-solid fa-comments"></i><span>Live Chat</span></button>
+        <button type="button" class="vp-more-page-item" onclick="routeToView('pageLegalHub','nvMore')"><i class="fa-solid fa-shield-halved"></i><span>Info Hub</span></button>
+        <button type="button" class="vp-more-page-item" onclick="vpOpenMoreSection('vpMoreNodesSection')"><i class="fa-solid fa-server"></i><span>Nodes</span></button>
+        <button type="button" class="vp-more-page-item" onclick="vpOpenMoreSection('vpMoreTasksSection')"><i class="fa-solid fa-list-check"></i><span>Tasks &amp; Rewards</span></button>
+        <button type="button" class="vp-more-page-item" onclick="vpOpenMoreSection('vpMoreAccountToolsSection')"><i class="fa-solid fa-sliders"></i><span>Account Tools</span></button>
+      </div>
+      <div id="vpMoreMovedFeatures"></div>
+    </div>
+
+    <style id="vp-clean-home-more-navigation-v17">
+      .vp-primary-bottom-nav { justify-content:space-evenly !important; padding:9px 8px calc(12px + env(safe-area-inset-bottom)) !important; }
+      .vp-primary-bottom-nav .nav-item { flex:1; max-width:100px; min-height:42px; }
+      .vp-more-page-head { margin:16px 16px 12px; padding:18px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:18px; }
+      .vp-more-page-head h2 { margin:5px 0 3px; color:var(--text-main); font-size:21px; }
+      .vp-more-page-head p { margin:0; color:var(--text-muted); font-size:12px; }
+      .vp-more-page-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0 16px 16px; }
+      .vp-more-page-item { min-width:0; min-height:82px; padding:12px 5px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; border:1px solid var(--border-color); border-radius:14px; background:var(--bg-card); color:var(--text-main); font-size:11px; font-weight:700; cursor:pointer; }
+      .vp-more-page-item i { color:var(--sky-primary); font-size:20px; }
+      .vp-more-page-item:focus-visible { outline:2px solid var(--sky-primary); outline-offset:2px; }
+      #vpMoreMovedFeatures > * { scroll-margin-top:14px; }
+      @media(max-width:360px) { .vp-more-page-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    </style>
+    <script id="vp-clean-home-more-navigation-v17-script">
+    (function(){
+      function setupMoreFeatures(){
+        var home=document.getElementById('pageHome');
+        var more=document.getElementById('pageMore');
+        var host=document.getElementById('vpMoreMovedFeatures');
+        if(!home||!more||!host||host.dataset.ready==='1') return;
+        host.dataset.ready='1';
+        function moveById(id,sectionId){
+          var el=document.getElementById(id);
+          if(!el||!home.contains(el)) return;
+          var section=document.createElement('section');
+          section.className='vp-more-content-section';
+          section.id=sectionId;
+          section.appendChild(el);
+          host.appendChild(section);
+        }
+        ['vpCommandDashboard','liveBroadcastTickerContainer','vpGamingVisualLobby'].forEach(function(id){
+          var el=document.getElementById(id);
+          if(el&&home.contains(el)) host.appendChild(el);
+        });
+        var social=home.querySelector('.live-social-ticker');
+        if(social) host.appendChild(social);
+        var quick=home.querySelector('.quick-actions');
+        if(quick){
+          var node=quick.nextElementSibling;
+          var moved=[];
+          while(node){
+            var next=node.nextElementSibling;
+            moved.push(node);
+            node=next;
+          }
+          var groups=[
+            {id:'vpMoreNodesSection',match:['myActiveNodesOverview','userLeasesDetailedCard','savedPayoutAccountsCard','miningYieldEstimatorCard','accountSecurityQuickActionsCard','vpUserSessionStrip','vpSmartNodeAdvisorCard','gridNormal','gridSpecial','gridOffers']},
+            {id:'vpMoreTasksSection',match:['userGiftCodeInput','btnDailyCheckin','btnFbTask','countdownTimerClock','luckyBonusWheel']},
+            {id:'vpMoreAccountToolsSection',match:['vpUserProHub']}
+          ];
+          groups.forEach(function(g){
+            var section=document.createElement('section');
+            section.id=g.id;
+            section.className='vp-more-content-section';
+            var heading=document.createElement('h3');
+            heading.className='section-title';
+            heading.textContent=g.id==='vpMoreNodesSection'?'Nodes & Account Earnings':(g.id==='vpMoreTasksSection'?'Tasks & Rewards':'Account Tools');
+            section.appendChild(heading);
+            host.appendChild(section);
+            moved.forEach(function(el){
+              if(g.match.some(function(id){return el.id===id || (el.querySelector && el.querySelector('#'+id));})){
+                if(el.parentNode) section.appendChild(el);
+              }
+            });
+          });
+          moved.forEach(function(el){
+            if(el.parentNode===home) host.appendChild(el);
+          });
+        }
+        window.vpOpenMoreSection=function(id){
+          var section=document.getElementById(id);
+          if(!section) return;
+          section.scrollIntoView({behavior:'smooth',block:'start'});
+        };
+      }
+      if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setupMoreFeatures,{once:true});
+      else setupMoreFeatures();
+    })();
+    </script>
+
     <!-- PAGE 2: AVIATOR CLASSIC CRASH GAME MODULE -->
     <div id="pageAviator" class="app-view-page">
         <div class="aviator-wrap">
@@ -2665,13 +2769,11 @@
     </div>
 
     <!-- PRIMARY MOBILE NAVIGATION -->
-    <nav class="bottom-nav" aria-label="Primary navigation">
+    <nav class="bottom-nav vp-primary-bottom-nav" aria-label="Primary navigation">
         <button type="button" class="nav-item active" id="nvHome" onclick="routeToView('pageHome', 'nvHome')" aria-label="Home"><i class="fa-solid fa-house"></i><span>Home</span></button>
         <button type="button" class="nav-item" id="nvGames" onclick="routeToView('pageGamesHub', 'nvGames')" aria-label="Games"><i class="fa-solid fa-dice"></i><span>Games</span></button>
-        <button type="button" class="nav-item" id="nvAviator" onclick="routeToView('pageAviator', 'nvAviator')" aria-label="Aviator"><i class="fa-solid fa-plane-departure" style="color:#ef4444;"></i><span>Aviator</span></button>
         <button type="button" class="nav-item" id="nvHistory" onclick="routeToView('pageHistory', 'nvHistory')" aria-label="History"><i class="fa-solid fa-clock-rotate-left"></i><span>History</span></button>
-        <button type="button" class="nav-item" id="nvAffiliate" onclick="routeToView('pageAffiliate', 'nvAffiliate')" aria-label="Network"><i class="fa-solid fa-users-gear"></i><span>Network</span></button>
-        <button type="button" class="nav-item" id="nvMore" onclick="openModal('moreOptionsModal')" aria-label="More options"><i class="fa-solid fa-ellipsis"></i><span>More</span></button>
+        <button type="button" class="nav-item" id="nvMore" onclick="routeToView('pageMore', 'nvMore')" aria-label="More options"><i class="fa-solid fa-ellipsis"></i><span>More</span></button>
     </nav>
 
     <!-- MODAL 1: DEPOSIT MODAL -->
