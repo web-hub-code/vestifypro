@@ -12931,6 +12931,137 @@ html:not([data-theme="dark"]) body #pageAviator .aviator-bet-card *{color:#17324
 }
 </style>
 
+
+<style id="vp-light-mode-legacy-card-correction-v13">
+/* Light mode must also replace legacy hard-coded dark dashboard palettes. */
+html:not([data-theme="dark"]){
+  --vpd-bg:#dff1fb;
+  --vpd-surface:#ffffff;
+  --vpd-surface2:#eff8fd;
+  --vpd-border:#b9d7e8;
+  --vpd-text:#142f43;
+  --vpd-muted:#405e73;
+  --vpd-accent:#247eae;
+  --vpd-accent2:#176b99;
+  --vpd-blue:#247eae;
+  --vpd-shadow:0 3px 12px rgba(34,91,125,.10);
+  --bg-main:#dff1fb;
+  --bg-card:#ffffff;
+  --bg-card-solid:#ffffff;
+  --bg-sub:#eff8fd;
+  --border-color:#b9d7e8;
+  --text-main:#142f43;
+  --text-muted:#405e73;
+  --input-bg:#ffffff;
+  --sky-primary:#247eae;
+  --sky-light:#e6f4fc;
+  --sky-dark:#176b99;
+}
+/* Account and balance dashboard: remove the old navy gradient card. */
+html:not([data-theme="dark"]) body .app-view-page .stats-dashboard{
+  background:#ffffff!important;
+  background-image:none!important;
+  color:#142f43!important;
+  border:1px solid #b9d7e8!important;
+  box-shadow:0 3px 12px rgba(34,91,125,.10)!important;
+}
+html:not([data-theme="dark"]) body .app-view-page .stats-dashboard :is(
+  h1,h2,h3,h4,h5,h6,p,small,b,strong,label,span:not(.fa):not(.fas):not(.far),time
+){
+  color:#142f43!important;
+}
+html:not([data-theme="dark"]) body .app-view-page .stats-dashboard :is(p,small,.text-muted,.muted){
+  color:#405e73!important;
+}
+html:not([data-theme="dark"]) body #pageHome .stats-dashboard .profile-header-box :is(h4,p){
+  color:#142f43!important;
+}
+html:not([data-theme="dark"]) body #pageHome .stats-dashboard :is(#assetDisplay,#withdrawableBalanceDisplay,#bonusBalanceDisplay){
+  color:#142f43!important;
+}
+/* Wallet split cards: soft blue/white surfaces, never dark navy blocks. */
+html:not([data-theme="dark"]) body #pageHome .stats-dashboard .wallet-sub-box{
+  background:#f2f9fd!important;
+  background-image:none!important;
+  border:1px solid #c5deec!important;
+  color:#142f43!important;
+}
+html:not([data-theme="dark"]) body #pageHome .stats-dashboard .wallet-sub-box :is(h4,p,small){
+  color:#142f43!important;
+}
+html:not([data-theme="dark"]) body #pageHome .stats-dashboard .wallet-sub-box span[style*="10b981"]{
+  color:#146b45!important;
+}
+html:not([data-theme="dark"]) body #pageHome .stats-dashboard .wallet-sub-box span[style*="eab308"]{
+  color:#80500a!important;
+}
+html:not([data-theme="dark"]) body #pageHome .stats-dashboard .live-tag{
+  color:#176b99!important;
+  background:#e6f4fc!important;
+  border:1px solid #b9dcec!important;
+}
+/* Dashboard welcome and shortcut cards: replace legacy dark gradients. */
+html:not([data-theme="dark"]) body #pageHome #vpCommandDashboard .vp-command-welcome,
+html:not([data-theme="dark"]) body #pageHome #vpCommandDashboard .vp-command-action{
+  background:#ffffff!important;
+  background-image:none!important;
+  color:#142f43!important;
+  border:1px solid #b9d7e8!important;
+  box-shadow:0 3px 12px rgba(34,91,125,.08)!important;
+}
+html:not([data-theme="dark"]) body #pageHome #vpCommandDashboard .vp-command-welcome :is(h1,h2,h3,h4,p,span,b,small),
+html:not([data-theme="dark"]) body #pageHome #vpCommandDashboard .vp-command-action :is(span,b,small){
+  color:#142f43!important;
+}
+html:not([data-theme="dark"]) body #pageHome #vpCommandDashboard .vp-command-welcome :is(p,small),
+html:not([data-theme="dark"]) body #pageHome #vpCommandDashboard .vp-command-action small{
+  color:#405e73!important;
+}
+html:not([data-theme="dark"]) body #pageHome #vpCommandDashboard .vp-command-eyebrow,
+html:not([data-theme="dark"]) body #pageHome #vpCommandDashboard .vp-command-welcome h2 span{
+  color:#176b99!important;
+}
+html:not([data-theme="dark"]) body #pageHome #vpCommandDashboard .vp-command-status{
+  background:#eff8fd!important;
+  color:#294c63!important;
+  border:1px solid #c5deec!important;
+}
+html:not([data-theme="dark"]) body #pageHome #vpCommandDashboard .vp-command-action>i:first-child{
+  background:#e6f4fc!important;
+  color:#247eae!important;
+  border:1px solid #c5deec!important;
+}
+/* Quick-action buttons and legacy icon tiles follow the same light palette. */
+html:not([data-theme="dark"]) body #pageHome .quick-actions .action-btn{
+  background:#ffffff!important;
+  background-image:none!important;
+  color:#173b52!important;
+  border:1px solid #b9d7e8!important;
+  box-shadow:0 2px 8px rgba(34,91,125,.07)!important;
+}
+html:not([data-theme="dark"]) body .app-view-page .vp-icon-tile{
+  background:#ffffff!important;
+  background-image:none!important;
+  border:1px solid #b9d7e8!important;
+  color:#173b52!important;
+  box-shadow:0 3px 10px rgba(34,91,125,.08)!important;
+}
+html:not([data-theme="dark"]) body .app-view-page .vp-icon-tile i{
+  background:#e6f4fc!important;
+  color:#247eae!important;
+  border:1px solid #c5deec!important;
+  box-shadow:none!important;
+}
+html:not([data-theme="dark"]) body .app-view-page .vp-icon-tile span{
+  color:#173b52!important;
+}
+/* Do not flatten the intentional photographic game artwork or dark game tables. */
+@media(max-width:700px){
+  html:not([data-theme="dark"]) body #pageHome>.stats-dashboard{padding:18px!important}
+  html:not([data-theme="dark"]) body #pageHome .stats-dashboard .wallet-sub-box{padding:12px!important}
+}
+</style>
+
 </body>
 
 </html>
