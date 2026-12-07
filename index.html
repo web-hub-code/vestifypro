@@ -274,7 +274,7 @@
         .card-face-side { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
         .card-face-back { background: linear-gradient(135deg, #1e293b, #0f172a); border: 2px dashed rgba(255,255,255,0.32); }
         .card-face-front { background: #ffffff; border: 2px solid #e2e8f0; transform: rotateY(180deg); }
-        .live-table-bets-box { margin-top: 12px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px; max-height: 135px; overflow-y: auto; }
+        .live-table-bets-box { margin-top: 12px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 12px; min-height: 170px; max-height: 210px; overflow-y: auto; }
         .live-table-bet-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding: 4px 6px; border-bottom: 1px solid rgba(255,255,255,0.06); }
         .live-table-bet-row:last-child { border-bottom: none; }
         .notif-bell-btn { position: relative; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; }
@@ -318,7 +318,7 @@
 .vp-pro-pills { display: flex; gap: 6px; flex-wrap: wrap; font-size: 10px; font-weight: 800; margin-top: 6px; }
 .vp-pro-pill { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 999px; padding: 3px 8px; color: #e2e8f0; }
 .vp-pro-hist-title { font-size: 10px; font-weight: 800; color: #94a3b8; letter-spacing: 0.4px; margin: 8px 0 4px; }
-.vp-pro-hist { max-height: 135px; overflow-y: auto; font-size: 11px; }
+.vp-pro-hist { max-height: 180px; overflow-y: auto; font-size: 11px; }
 .vp-pro-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 7px; border-bottom: 1px dashed rgba(148, 163, 184, 0.14); gap: 8px; }
 .vp-pro-bar { height: 7px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; margin-top: 8px; }
 .vp-pro-bar-fill { height: 100%; background: linear-gradient(90deg, #0ea5e9, #10b981); transition: width 0.25s ease; }
@@ -2424,10 +2424,7 @@
                 </div>
             </div>
 
-                <div class="live-table-bets-box">
-                    <div style="font-size:10px; font-weight:800; color:#fca5a5; margin-bottom:4px;"><i class="fa-solid fa-users"></i> TABLE ACTIVITY (SAMPLE DATA)</div>
-                    <div id="dtLiveBetsFeed"></div>
-                </div>
+
 <div id="vpDtExtras" class="vp-pro-box">
   <div id="vpDtTrendStats" class="vp-pro-pills"></div>
   <div class="vp-pro-qrow">
@@ -2439,6 +2436,11 @@
   <div class="vp-pro-hist-title">MY DRAGON TIGER BETS & ROUND HASH</div>
   <div id="vpHistory_dragonTiger" class="vp-pro-hist"></div>
 </div>
+
+                <div class="live-table-bets-box">
+                    <div style="font-size:10px; font-weight:800; color:#fca5a5; margin-bottom:4px;"><i class="fa-solid fa-users"></i> TABLE ACTIVITY (SAMPLE DATA)</div>
+                    <div id="dtLiveBetsFeed"></div>
+                </div>
 
         </div>
 
