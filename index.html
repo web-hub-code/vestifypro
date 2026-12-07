@@ -5223,6 +5223,8 @@ let cachedBonusHistoryLogs = [];
                     if (d.weekdayTaxPercent !== undefined) systemSettings.weekdayTaxPercent = Number(d.weekdayTaxPercent);
                     if (d.crowdBaseCount !== undefined) systemSettings.crowdBaseCount = Number(d.crowdBaseCount);
                     systemSettings.maintenanceMode = Boolean(d.maintenanceMode);
+                    systemSettings.gamesEnabled = Object.assign({ aviator: true, dragonTiger: true, andarBahar: true, mines: true, moneyComing: true, headTails: true }, d.gamesEnabled || {});
+                    if (typeof applyAdminGameControlsUI === "function") applyAdminGameControlsUI();
 
                     const maintEl = document.getElementById("maintenanceOverlay");
                     if (maintEl) {
@@ -5694,8 +5696,9 @@ window.authenticateAdminSystemKey = function() {
 
         window.routeToView = function(pageId, navId) {
             const ge = (window.systemSettings && systemSettings.gamesEnabled) || {};
-            if (pageId === "pageAviator" && ge.aviator === false) {
-                if (typeof triggerToastDisplay === "function") triggerToastDisplay("Aviator is temporarily paused by Admin.");
+            const pageRule = pageId === "pageAviator" ? ["aviator", "Aviator"] : null;
+            if (pageRule && ge[pageRule[0]] === false) {
+                if (typeof triggerToastDisplay === "function") triggerToastDisplay(pageRule[1] + " is temporarily paused by Admin.");
                 return;
             }
 
@@ -7143,8 +7146,10 @@ window.authenticateAdminSystemKey = function() {
     const origSwitchHub = window.switchCasinoHubGame;
     window.switchCasinoHubGame = function(gameKey) {
         const ge = window.systemSettings.gamesEnabled || {};
-        if (gameKey === "mc" && ge.moneyComing === false) {
-            if (typeof window.triggerToastDisplay === "function") window.triggerToastDisplay("Money Coming is paused by Admin.");
+        const gameKeyMap = { dt: ["dragonTiger", "Dragon Tiger"], ab: ["andarBahar", "Andar Bahar"], mines: ["mines", "Mines"], mc: ["moneyComing", "Money Coming"], ht: ["headTails", "Head & Tails"] };
+        const gameRule = gameKeyMap[gameKey];
+        if (gameRule && ge[gameRule[0]] === false) {
+            if (typeof window.triggerToastDisplay === "function") window.triggerToastDisplay(gameRule[1] + " is paused by Admin.");
             return;
         }
         if (gameKey === "ht" && ge.headTails === false) {
@@ -7803,8 +7808,10 @@ window.authenticateAdminSystemKey = function() {
             if (typeof triggerToastDisplay === "function") triggerToastDisplay("Money Coming is paused by Admin.");
             return;
         }
-        if (gameKey === "ht" && ge.headTails === false) {
-            if (typeof triggerToastDisplay === "function") triggerToastDisplay("Head & Tails is paused by Admin.");
+        const gameKeyMap = { dt: ["dragonTiger", "Dragon Tiger"], ab: ["andarBahar", "Andar Bahar"], mines: ["mines", "Mines"], mc: ["moneyComing", "Money Coming"], ht: ["headTails", "Head & Tails"] };
+        const gameRule = gameKeyMap[gameKey];
+        if (gameRule && ge[gameRule[0]] === false) {
+            if (typeof triggerToastDisplay === "function") triggerToastDisplay(gameRule[1] + " is paused by Admin.");
             return;
         }
         if (gameKey === "mc" || gameKey === "ht") {
@@ -9529,6 +9536,8 @@ window.authenticateAdminSystemKey = function() {
     if (d.minesMode) ss.minesMode = d.minesMode;
     if (d.mcForceMode) ss.mcForceMode = d.mcForceMode;
     if (d.htForceSide) ss.htForceSide = d.htForceSide;
+    ss.gamesEnabled = Object.assign({ aviator: true, dragonTiger: true, andarBahar: true, mines: true, moneyComing: true, headTails: true }, d.gamesEnabled || {});
+    if (typeof applyAdminGameControlsUI === "function") applyAdminGameControlsUI();
     if (d.dtPlayerWinPct !== undefined) ss.dtPlayerWinPct = Number(d.dtPlayerWinPct);
     if (d.abPlayerWinPct !== undefined) ss.abPlayerWinPct = Number(d.abPlayerWinPct);
     if (d.minesHouseEdgePct !== undefined) ss.minesHouseEdgePct = Number(d.minesHouseEdgePct);
