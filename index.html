@@ -1819,16 +1819,16 @@
             <p style="font-size:11px; color:var(--text-muted); margin-top:3px;">Spin once every 24 hours for free play rewards</p>
             <div class="vp-lucky-wheel-stage">
               <div class="vp-lucky-wheel-pointer" aria-hidden="true"></div>
-              <div class="wheel-outer" id="luckyBonusWheel" role="img" aria-label="Lucky spin prize wheel">
+              <div class="wheel-outer" id="luckyBonusWheel" role="img" aria-label="Daily lucky spin prize wheel. Prizes are shown in rupees.">
                 <div class="vp-lucky-wheel-disc" id="vpLuckyWheelDisc">
                   <span class="vp-lucky-wheel-label" style="--wheel-angle:18deg">Rs. 5</span>
                   <span class="vp-lucky-wheel-label" style="--wheel-angle:54deg">Rs. 10</span>
                   <span class="vp-lucky-wheel-label" style="--wheel-angle:90deg">Rs. 4</span>
                   <span class="vp-lucky-wheel-label" style="--wheel-angle:126deg">Rs. 0</span>
-                  <span class="vp-lucky-wheel-label" style="--wheel-angle:162deg">Rs. 10<\/span>
+                  <span class="vp-lucky-wheel-label" style="--wheel-angle:162deg">Rs. 10</span>
                   <span class="vp-lucky-wheel-label" style="--wheel-angle:198deg">Rs. 15</span>
                   <span class="vp-lucky-wheel-label" style="--wheel-angle:234deg">Rs. 20</span>
-                  <span class="vp-lucky-wheel-label" style="--wheel-angle:270deg">Rs. 0<\/span>
+                  <span class="vp-lucky-wheel-label" style="--wheel-angle:270deg">Rs. 0</span>
                   <span class="vp-lucky-wheel-label" style="--wheel-angle:306deg">Rs. 12</span>
                   <span class="vp-lucky-wheel-label" style="--wheel-angle:342deg">Rs. 18</span>
                 </div>
@@ -1836,7 +1836,7 @@
               </div>
             </div>
             <button class="buy-plan-btn" id="vpLuckySpinButton" onclick="triggerLuckyCoreSpin()" style="padding:11px 28px; font-size:13px; border-radius:12px;">SPIN NOW</button>
-            <p class="vp-lucky-wheel-hint">Pointer par rukne wala prize aapka bonus hai</p>
+            <p class="vp-lucky-wheel-hint" id="vpLuckyWheelHint" aria-live="polite">The prize under the pointer is your bonus.</p>
         </div>
 <div id="vpUserProHub" class="vp-pro-box">
   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -5437,49 +5437,71 @@ let cachedBonusHistoryLogs = [];
         window.triggerLuckyCoreSpin = function() {
             const spinButton = document.getElementById('vpLuckySpinButton');
             const wheelDisc = document.getElementById('vpLuckyWheelDisc');
+            const wheelHint = document.getElementById('vpLuckyWheelHint');
             if (!currentUserId || !wheelDisc || (spinButton && spinButton.disabled)) {
                 if (!currentUserId) triggerToastDisplay("Please sign in to spin the daily wheel.");
                 return;
             }
+
             const matrixPrizes = [5, 10, 4, 0, 10, 15, 20, 0, 12, 18];
-            if (spinButton) { spinButton.disabled = true; spinButton.textContent = "SPINNING..."; }
-            db.collection("users").doc(currentUserId).get().then(doc => {
-                if (!doc.exists) throw new Error("USER_NOT_FOUND");
-                if (doc.data().hasSpunToday) {
-                    triggerToastDisplay("You already spun today! Come back tomorrow.");
-                    if (spinButton) { spinButton.disabled = false; spinButton.textContent = "ALREADY SPUN TODAY"; }
-                    return;
-                }
-                const prizeIndex = Math.floor(Math.random() * matrixPrizes.length);
-                const winToken = matrixPrizes[prizeIndex];
-                const segmentCenter = prizeIndex * 36 + 18;
-                const finalRotation = 360 * 5 + (360 - segmentCenter);
+            const prizeIndex = Math.floor(Math.random() * matrixPrizes.length);
+            const winToken = matrixPrizes[prizeIndex];
+            const segmentCenter = prizeIndex * 36 + 18;
+            const finalRotation = 360 * 5 + (360 - segmentCenter);
+            const userRef = db.collection("users").doc(currentUserId);
+
+            if (spinButton) {
+                spinButton.disabled = true;
+                spinButton.textContent = "CHECKING...";
+            }
+            if (wheelHint) wheelHint.textContent = "Checking your daily spin eligibility...";
+
+            // Claim and credit inside one transaction so simultaneous requests cannot award twice.
+            db.runTransaction(async (transaction) => {
+                const userDoc = await transaction.get(userRef);
+                if (!userDoc.exists) throw new Error("USER_NOT_FOUND");
+                if (userDoc.data().hasSpunToday) throw new Error("ALREADY_SPUN");
+                transaction.update(userRef, {
+                    bonusBalance: firebase.firestore.FieldValue.increment(winToken),
+                    balance: firebase.firestore.FieldValue.increment(winToken),
+                    hasSpunToday: true
+                });
+            }).then(() => {
+                if (wheelHint) wheelHint.textContent = "Spinning... Good luck!";
                 wheelDisc.style.transition = "none";
                 wheelDisc.style.transform = "rotate(0deg)";
                 void wheelDisc.offsetWidth;
                 wheelDisc.style.transition = "transform 5s cubic-bezier(0.12, 0.78, 0.12, 1)";
                 wheelDisc.style.transform = "rotate(" + finalRotation + "deg)";
+
                 window.setTimeout(() => {
-                    db.collection("users").doc(currentUserId).update({
-                        bonusBalance: firebase.firestore.FieldValue.increment(winToken),
-                        balance: firebase.firestore.FieldValue.increment(winToken),
-                        hasSpunToday: true
-                    }).then(() => {
-                        triggerToastDisplay(`Won +Rs. ${winToken} Play Bonus! Use on Nodes or Games.`);
-                        if (winToken > 0) pushInAppNotification("Lucky Spin Bonus Credited", `You won Rs. ${winToken} play bonus from Lucky Spin.`, "bonus", {amount:winToken,transactionType:"lucky_spin_bonus"});
-                        if (spinButton) { spinButton.disabled = true; spinButton.textContent = "COME BACK TOMORROW"; }
-                    }).catch(err => {
-                        triggerToastDisplay("Could not credit your spin. Please try again.");
-                        wheelDisc.style.transition = "transform 0.4s ease";
-                        wheelDisc.style.transform = "rotate(0deg)";
-                        if (spinButton) { spinButton.disabled = false; spinButton.textContent = "SPIN NOW"; }
-                        console.error("Lucky spin credit failed:", err);
-                    });
+                    triggerToastDisplay(`Won +Rs. ${winToken} Play Bonus! Use on Nodes or Games.`);
+                    if (winToken > 0) {
+                        pushInAppNotification("Lucky Spin Bonus Credited", `You won Rs. ${winToken} play bonus from Lucky Spin.`, "bonus", {amount:winToken,transactionType:"lucky_spin_bonus"});
+                    }
+                    if (wheelHint) wheelHint.textContent = `You won Rs. ${winToken}. Come back tomorrow for your next spin.`;
+                    if (spinButton) {
+                        spinButton.disabled = true;
+                        spinButton.textContent = "COME BACK TOMORROW";
+                    }
                 }, 5100);
             }).catch(err => {
-                triggerToastDisplay(err.message === "USER_NOT_FOUND" ? "User account not found." : "Unable to start the lucky spin.");
-                if (spinButton) { spinButton.disabled = false; spinButton.textContent = "SPIN NOW"; }
-                console.error("Lucky spin failed:", err);
+                if (err.message === "ALREADY_SPUN") {
+                    triggerToastDisplay("You already spun today. Come back tomorrow.");
+                    if (wheelHint) wheelHint.textContent = "Your daily spin has already been used. Come back tomorrow.";
+                    if (spinButton) {
+                        spinButton.disabled = true;
+                        spinButton.textContent = "COME BACK TOMORROW";
+                    }
+                } else {
+                    triggerToastDisplay(err.message === "USER_NOT_FOUND" ? "User account not found." : "Unable to start the lucky spin. Please try again.");
+                    if (wheelHint) wheelHint.textContent = "Your spin could not start. Please try again.";
+                    if (spinButton) {
+                        spinButton.disabled = false;
+                        spinButton.textContent = "SPIN NOW";
+                    }
+                    console.error("Lucky spin failed:", err);
+                }
             });
         };
 
