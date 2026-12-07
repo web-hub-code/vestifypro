@@ -12556,17 +12556,19 @@ button{line-height:1.35}
  #pageGamesHub .game-module-pane .vp-pro-box{
   margin-top:6px!important
  }
- /* Dragon Tiger / Andar Bahar: keep stake selector and live betting table in the first view. */
- #gamePaneDT,#gamePaneAB{display:none;gap:7px!important}
+ /* Dragon Tiger / Andar Bahar: game table first, chip selector directly below it. */
+ #gamePaneDT,#gamePaneAB{display:none;gap:9px!important}
  #gamePaneDT.active,#gamePaneAB.active{display:flex!important}
- #gamePaneDT>.casino-table-felt,#gamePaneAB>.casino-table-felt{order:1}
- #gamePaneDT>.live-table-bets-box,#gamePaneAB>.live-table-bets-box{order:3;max-height:74px;overflow:auto}
- #gamePaneDT>.vp-pro-box,#gamePaneAB>.vp-pro-box{order:4;max-height:110px;overflow:auto}
- #gamePaneDT>div:last-child,#gamePaneAB>div:last-child{
-  order:0!important;padding:8px 10px!important;border-radius:13px!important
+ #gamePaneDT>.casino-table-felt,#gamePaneAB>.casino-table-felt{order:1!important}
+ #gamePaneDT>div:nth-child(2),#gamePaneAB>div:nth-child(2){
+  order:2!important;padding:9px 10px!important;border-radius:13px!important
  }
- #gamePaneDT .vp-3d-creature-arena{display:none!important}
- #gamePaneDT #dtTrendStrip,#gamePaneAB #abTrendStrip{display:none!important}
+ #gamePaneDT>.live-table-bets-box,#gamePaneAB>.live-table-bets-box{order:3!important;max-height:74px;overflow:auto}
+ #gamePaneDT>.vp-pro-box,#gamePaneAB>.vp-pro-box{order:4!important;max-height:110px;overflow:auto}
+ #gamePaneDT .vp-3d-creature-arena{display:grid!important;grid-template-columns:1fr auto 1fr;gap:5px!important;min-height:88px!important;margin:6px 0!important}
+ #gamePaneDT .vp-3d-creature{min-width:0!important;padding:10px 5px!important}
+ #gamePaneDT .vp-3d-creature b{font-size:clamp(15px,4vw,20px)!important}
+ #gamePaneDT #dtTrendStrip,#gamePaneAB #abTrendStrip{display:flex!important;max-height:34px!important;overflow-x:auto!important}
  #gamePaneDT .casino-table-felt>div:first-child,
  #gamePaneAB .casino-table-felt>div:first-child{margin-bottom:5px!important}
  #gamePaneDT .casino-table-felt>div[style*="justify-content:space-around"]{padding:3px 0!important}
