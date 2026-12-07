@@ -12501,6 +12501,86 @@ button{line-height:1.35}
 }
 </style>
 
+
+<style id="vp-games-betting-first-compact-v1">
+/* Put the essential play surface and stake controls first on small screens.
+   Secondary feeds/history remain available below the fold; game logic is untouched. */
+@media(max-width:760px){
+ #pageGamesHub{min-height:0!important}
+ #pageGamesHub .games-hub-tabs{margin:7px 0 9px!important;gap:6px!important}
+ #pageGamesHub .game-hub-tab-btn{min-height:54px!important;padding:6px 4px!important}
+ #pageGamesHub .game-hub-tab-btn i{font-size:15px!important}
+ #pageGamesHub .game-module-pane{gap:8px!important}
+ #pageGamesHub .casino-table-felt,#pageGamesHub .mc-jili-stage{
+  padding:9px!important;border-radius:15px!important
+ }
+ #pageGamesHub .game-module-pane .live-table-bets-box,
+ #pageGamesHub .game-module-pane .vp-pro-box{
+  margin-top:6px!important
+ }
+ /* Dragon Tiger / Andar Bahar: keep stake selector and live betting table in the first view. */
+ #gamePaneDT,#gamePaneAB{display:none;gap:7px!important}
+ #gamePaneDT.active,#gamePaneAB.active{display:flex!important}
+ #gamePaneDT>.casino-table-felt,#gamePaneAB>.casino-table-felt{order:1}
+ #gamePaneDT>.live-table-bets-box,#gamePaneAB>.live-table-bets-box{order:3;max-height:74px;overflow:auto}
+ #gamePaneDT>.vp-pro-box,#gamePaneAB>.vp-pro-box{order:4;max-height:110px;overflow:auto}
+ #gamePaneDT>div:last-child,#gamePaneAB>div:last-child{
+  order:0!important;padding:8px 10px!important;border-radius:13px!important
+ }
+ #gamePaneDT .vp-3d-creature-arena{display:none!important}
+ #gamePaneDT #dtTrendStrip,#gamePaneAB #abTrendStrip{display:none!important}
+ #gamePaneDT .casino-table-felt>div:first-child,
+ #gamePaneAB .casino-table-felt>div:first-child{margin-bottom:5px!important}
+ #gamePaneDT .casino-table-felt>div[style*="justify-content:space-around"]{padding:3px 0!important}
+ #gamePaneDT .playing-card-slot{width:52px!important;height:70px!important;border-radius:9px!important}
+ #gamePaneDT #dtStatusBanner,#gamePaneAB #abStatusBanner{margin:4px 0!important;font-size:10px!important}
+ #gamePaneDT .bet-zone-grid-3,#gamePaneAB .bet-zone-grid-2{gap:6px!important}
+ #gamePaneDT .table-bet-zone,#gamePaneAB .table-bet-zone{
+  min-height:58px!important;padding:6px 3px!important;gap:2px!important
+ }
+ #gamePaneDT .table-bet-zone b,#gamePaneAB .table-bet-zone b{font-size:12px!important}
+ #gamePaneDT .table-bet-zone span,#gamePaneAB .table-bet-zone span{font-size:9px!important}
+ #gamePaneDT .poker-chips-row,#gamePaneAB .poker-chips-row{gap:5px!important}
+ #gamePaneDT .poker-chip,#gamePaneAB .poker-chip{min-width:38px!important;min-height:34px!important;padding:5px 8px!important}
+ /* Mines: compact square board and controls without shrinking tap targets excessively. */
+ #gamePaneMines{gap:8px!important}
+ #gamePaneMines .mines-grid-5x5{width:min(100%,350px)!important;gap:5px!important;padding:7px!important}
+ #gamePaneMines .mine-tile{border-radius:8px!important}
+ #gamePaneMines>div[style*="flex-direction:column"]{padding:9px!important;gap:7px!important}
+ #gamePaneMines .aviator-quick-grid{gap:5px!important}
+ #gamePaneMines #btnMinesMainAction{min-height:42px!important;padding:8px!important}
+ /* Money Coming and Head & Tails: keep the wager input and action close to the game. */
+ #gamePaneMC .mc-reels-row{gap:5px!important;margin:10px 0!important}
+ #gamePaneMC .mc-reel-slot{min-height:78px!important;padding:7px 3px!important}
+ #gamePaneMC #mcReelDisplay{font-size:17px!important}
+ #gamePaneMC .table-bet-zone{min-height:55px!important;padding:6px 3px!important}
+ #gamePaneMC>div[style*="align-items:center"]{padding:8px!important}
+ #gamePaneHT #htTrendStrip{display:none!important}
+ #gamePaneHT .casino-table-felt>div[style*="text-align:center"]{padding:4px 0!important}
+ #gamePaneHT #htStatusBanner{margin-top:5px!important}
+ #gamePaneHT .table-bet-zone{min-height:58px!important;padding:6px!important}
+ #gamePaneHT>div[style*="align-items:center"]{padding:8px!important}
+ /* Keep secondary community feeds compact so they do not push the bet controls away. */
+ #pageGamesHub .live-table-bets-box{max-height:76px;overflow:auto}
+}
+@media(max-width:390px){
+ #pageGamesHub .game-hub-tab-btn{min-height:50px!important}
+ #gamePaneDT .playing-card-slot{width:46px!important;height:64px!important}
+ #gamePaneDT .bet-zone-grid-3{gap:4px!important}
+ #gamePaneDT .table-bet-zone,#gamePaneAB .table-bet-zone{min-height:54px!important}
+ #gamePaneMines .mines-grid-5x5{width:min(100%,310px)!important}
+ #gamePaneMC .mc-reel-slot{min-height:68px!important}
+}
+@media(max-height:720px) and (max-width:760px){
+ #pageGamesHub .games-hub-tabs{margin:4px 0 6px!important}
+ #pageGamesHub .game-module-pane{gap:6px!important}
+ #gamePaneDT .casino-table-felt,#gamePaneAB .casino-table-felt{padding:7px!important}
+ #gamePaneDT .playing-card-slot{height:60px!important}
+ #gamePaneDT .table-bet-zone,#gamePaneAB .table-bet-zone{min-height:50px!important}
+ #gamePaneHT #htCoinVisual{width:70px!important;height:70px!important}
+}
+</style>
+
 </body>
 
 </html>
