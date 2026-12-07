@@ -14697,6 +14697,54 @@ html[data-theme="dark"] body #authScreen.vp-auth-modern .vp-auth-google{backgrou
  #pageGamesHub .vp-casino-floor-copy p{font-size:12px!important}
 }
 </style>
+<style id="vp-game-local-dark-theme-tokens-v44">
+/*
+ * Root cause: the app's light theme sets --text-main/--text-muted to dark
+ * colours, while game panels keep dark surfaces. Scope a dark token set to
+ * the game panes so inline var(--text-main), var(--text-muted), --bg-card,
+ * and --input-bg resolve to readable values inside every casino game.
+ */
+#pageGamesHub .game-module-pane{
+  --bg-card:#17232d!important;
+  --bg-card-solid:#17232d!important;
+  --bg-sub:#202d36!important;
+  --border-color:#465762!important;
+  --text-main:#f4f7fa!important;
+  --text-muted:#c3cdd5!important;
+  --input-bg:#0d171f!important;
+  --sky-primary:#70cfff!important;
+  --sky-light:#b9eaff!important;
+  --sky-dark:#277fa7!important;
+  color:#f4f7fa!important;
+}
+#pageGamesHub .game-module-pane :is(input,select,textarea){
+  background:#0d171f!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  border-color:#526573!important;
+}
+#pageGamesHub .game-module-pane :is(input,select,textarea)::placeholder{
+  color:#b8c6d0!important;
+  -webkit-text-fill-color:#b8c6d0!important;
+  opacity:1!important;
+}
+#pageGamesHub .game-module-pane :is(.vp-standard-chip-tray,.vp-av-parity-bar,.live-table-bets-box,#vpDtExtras,#vpAbExtras){
+  color:#f4f7fa!important;
+}
+#pageGamesHub .game-module-pane :is(.vp-standard-chip-tray,.vp-av-parity-bar){
+  background:#17232d!important;
+  border-color:#465762!important;
+}
+#pageGamesHub .game-module-pane :is(.vp-standard-chip-tray,.vp-av-parity-bar) :is(label,span,p,small,b,strong){
+  color:#e7eef3!important;
+}
+#pageGamesHub .game-module-pane .table-bet-zone :is(b,span){
+  color:#ffffff!important;
+}
+#pageGamesHub .game-module-pane .table-bet-zone .zone-my-chip{
+  color:#1c2630!important;
+}
+</style>
 </body>
 
 </html>
