@@ -12668,6 +12668,99 @@ html:not([data-theme="dark"]) body .app-view-page:not(#pageGamesHub):not(#pageAv
 }
 </style>
 
+<style id="vp-sky-blue-readable-light-v11">
+/* Sky-blue light mode: visible dark text, white content surfaces, clear controls. */
+:root{
+ color-scheme:light;
+ --vp-page:#e5f3fb;
+ --vp-surface:#ffffff;
+ --vp-surface-soft:#f2f9fd;
+ --vp-text:#173247;
+ --vp-muted:#496579;
+ --vp-border:#c8deec;
+ --vp-primary:#267eae;
+ --vp-primary-hover:#1d6d9a;
+ --vp-success:#176b49;
+ --vp-danger:#b42332;
+ --vp-warning:#80520b;
+ --vp-shadow:0 2px 9px rgba(28,75,105,.09);
+ --vp-control-bg:#ffffff;
+ --vp-control-text:#173247;
+ --vp-control-border:#9dbdd0;
+}
+html[data-theme="dark"]{
+ color-scheme:dark;
+ --vp-page:#101923;--vp-surface:#192633;--vp-surface-soft:#202f3d;
+ --vp-text:#f0f5f9;--vp-muted:#bdcbd6;--vp-border:#3a4b59;
+ --vp-primary:#68b5e5;--vp-primary-hover:#83c6ef;
+ --vp-success:#69d6a0;--vp-danger:#ff858b;--vp-warning:#f2c36d;
+ --vp-shadow:0 3px 12px rgba(0,0,0,.22);
+ --vp-control-bg:#14212d;--vp-control-text:#f0f5f9;--vp-control-border:#536878;
+}
+html body,html body #app,html body main{
+ background:var(--vp-page)!important;background-image:none!important;color:var(--vp-text)!important;
+}
+html body .app-view-page,html body .app-view-page :is(div,p,li,label,small,time){
+ color:var(--vp-text);
+}
+html body .app-view-page :is(h1,h2,h3,h4,h5,h6,.section-title,.page-title,.faq-q){
+ color:var(--vp-text)!important;
+}
+html body .app-view-page :is(.text-muted,.muted,.subtitle,.helper-text,.stat-label,.hint,.caption,.field-hint,.description){
+ color:var(--vp-muted)!important;
+}
+html body .app-view-page :is(a,.link,.text-link){color:var(--vp-primary)}
+html body .app-view-page :is(.text-success,.success-text,.status-success,.badge-success,.positive,.profit,.credited){color:var(--vp-success)!important}
+html body .app-view-page :is(.text-danger,.danger-text,.status-danger,.badge-danger,.negative,.loss,.debited){color:var(--vp-danger)!important}
+html body .app-view-page :is(.text-warning,.warning-text,.status-warning){color:var(--vp-warning)!important}
+html body .app-view-page :is(.info-card,.history-card,.stats-dashboard,.vp-pro-box,.wallet-card,.settings-card,.support-card,.profile-card,.faq-item,.referral-card,.stat-card,.balance-card,.deposit-card,.withdraw-card,.transaction-card,.ticket-card,.modal-content,.modal-box,.plan-card,.wallet-sub-box,.task-card,.user-info-card,.quick-action-card,.feature-card,.empty-state,.table-wrap,.table-container,.spin-box-card,.vp-auth-card,.auth-container){
+ background:var(--vp-surface)!important;background-image:none!important;color:var(--vp-text)!important;
+ border-color:var(--vp-border)!important;box-shadow:var(--vp-shadow)!important;
+}
+html body .app-view-page :is(.info-card,.history-card,.stats-dashboard,.vp-pro-box,.wallet-card,.settings-card,.support-card,.profile-card,.faq-item,.referral-card,.stat-card,.balance-card,.deposit-card,.withdraw-card,.transaction-card,.ticket-card,.modal-content,.modal-box,.plan-card,.wallet-sub-box,.task-card,.user-info-card,.quick-action-card,.feature-card,.empty-state,.table-wrap,.table-container,.spin-box-card,.vp-auth-card,.auth-container)
+ :is(h1,h2,h3,h4,h5,h6,p,b,strong,small,label,time,li,span:not([style*="color"])){
+ color:var(--vp-text)!important;
+}
+html body .app-view-page :is(.info-card,.history-card,.stats-dashboard,.vp-pro-box,.wallet-card,.settings-card,.support-card,.profile-card,.faq-item,.referral-card,.stat-card,.balance-card,.deposit-card,.withdraw-card,.transaction-card,.ticket-card,.modal-content,.modal-box,.plan-card,.wallet-sub-box,.task-card,.user-info-card,.quick-action-card,.feature-card,.empty-state,.table-wrap,.table-container,.spin-box-card,.vp-auth-card,.auth-container)
+ :is(.text-muted,.muted,.subtitle,.helper-text,.stat-label,.hint,.caption,.field-hint,.description){color:var(--vp-muted)!important}
+html body .app-view-page :is(input,select,textarea,.modal-input){
+ background:var(--vp-control-bg)!important;color:var(--vp-control-text)!important;
+ border:1px solid var(--vp-control-border)!important;
+}
+html body .app-view-page :is(input,select,textarea,.modal-input)::placeholder{
+ color:var(--vp-muted)!important;opacity:1!important;
+}
+html body .app-view-page :is(button,.btn,.action-btn,.nav-item){
+ text-shadow:none!important;
+}
+html body .app-view-page :is(.primary-btn,.btn-primary,.buy-plan-btn,.vp-auth-submit,.vp-auth-primary,.auth-submit-btn,#aviatorActionBtn){
+ background:var(--vp-primary)!important;background-image:none!important;color:#fff!important;
+ border-color:var(--vp-primary)!important;
+}
+html body .app-view-page :is(.primary-btn,.btn-primary,.buy-plan-btn,.vp-auth-submit,.vp-auth-primary,.auth-submit-btn,#aviatorActionBtn) *{color:#fff!important}
+html body :is(header,.vestify-header,.app-header,.top-header,.main-header,.header-bar,.bottom-nav){
+ background:var(--vp-surface)!important;background-image:none!important;color:var(--vp-text)!important;
+ border-color:var(--vp-border)!important;
+}
+html body .bottom-nav .nav-item{color:var(--vp-muted)!important}
+html body .bottom-nav .nav-item.active{background:var(--vp-surface-soft)!important;color:var(--vp-primary)!important}
+html body .bottom-nav .nav-item.active *{color:var(--vp-primary)!important}
+html body #authScreen{background:var(--vp-page)!important;background-image:none!important;color:var(--vp-text)!important}
+html body #authScreen :is(.vp-auth-card,.vp-auth-ticker,.auth-container){
+ background:var(--vp-surface)!important;color:var(--vp-text)!important;border-color:var(--vp-border)!important;
+}
+html body #authScreen :is(.vp-auth-card,.vp-auth-ticker,.auth-container) *{color:var(--vp-text)!important}
+html body #authScreen :is(button,.vp-auth-submit,.vp-auth-primary,.auth-submit-btn){background:var(--vp-primary)!important;color:#fff!important}
+html body #authScreen :is(button,.vp-auth-submit,.vp-auth-primary,.auth-submit-btn) *{color:#fff!important}
+html body #authScreen .vp-auth-visual-copy,html body #authScreen .vp-auth-visual-copy *{color:#fff!important}
+/* Keep game tables, game stages, and their game-specific palettes untouched. */
+html body #pageGamesHub :is(.casino-table-felt,.dt-table-felt,.mc-jili-stage,.mines-grid-5x5,.vp-standard-chip-tray),
+html body #pageAviator .aviator-stage{background-color:initial}
+@media(max-width:700px){
+ html body .app-view-page :is(p,li){line-height:1.55!important}
+ html body .app-view-page :is(input,select,textarea,.modal-input){font-size:16px!important}
+}
+</style>
 </body>
 
 </html>
