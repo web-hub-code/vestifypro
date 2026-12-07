@@ -12335,6 +12335,88 @@ html,body{zoom:1!important}
 }
 </style>
 
+<style id="vp-sitewide-layout-reset-v1">
+/* Site-wide layout normalization: presentation only; preserves existing page routing and controls. */
+:root{
+ --vp-ui-radius:18px;--vp-ui-gap:14px;
+ --vp-ui-shadow:0 10px 28px rgba(0,0,0,.10);
+ --vp-ui-font:Inter,"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html,body{width:100%;max-width:100%;overflow-x:hidden!important;zoom:1!important}
+body{font-family:var(--vp-ui-font)!important;font-size:14px!important;line-height:1.5!important;font-weight:400}
+*,*:before,*:after{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+button{line-height:1.35}
+.app-view-page{
+ width:100%!important;max-width:1180px!important;min-width:0!important;
+ margin-left:auto!important;margin-right:auto!important;
+ padding:20px clamp(14px,3vw,30px) 108px!important;
+ font-size:14px!important;line-height:1.5!important;letter-spacing:normal!important;
+ overflow-wrap:anywhere;
+}
+.app-view-page h1,.app-view-page h2,.app-view-page h3,.app-view-page h4{
+ margin-top:.35em;margin-bottom:.55em;line-height:1.25!important;
+ letter-spacing:-.25px!important;font-family:var(--vp-ui-font)!important
+}
+.app-view-page h1{font-size:clamp(22px,2.8vw,28px)!important;font-weight:850!important}
+.app-view-page h2{font-size:clamp(19px,2.2vw,23px)!important;font-weight:800!important}
+.app-view-page h3{font-size:17px!important;font-weight:780!important}
+.app-view-page h4{font-size:15px!important;font-weight:750!important}
+.app-view-page p,.app-view-page li{font-size:13px!important;line-height:1.55!important}
+.app-view-page label{font-size:12px!important;line-height:1.4!important;font-weight:650}
+.app-view-page small,.app-view-page .muted,.app-view-page .text-muted{font-size:11px!important;line-height:1.45!important}
+.app-view-page button,.app-view-page .action-btn,.app-view-page .buy-plan-btn{
+ min-height:40px;max-width:100%;font-size:13px!important;font-weight:700!important;
+ line-height:1.3!important;letter-spacing:0!important;white-space:normal
+}
+.app-view-page input,.app-view-page select,.app-view-page textarea{
+ max-width:100%;min-width:0;font-size:14px!important;line-height:1.4!important;
+ border-radius:12px!important
+}
+.app-view-page input,.app-view-page select{min-height:42px}
+.app-view-page textarea{min-height:92px}
+.app-view-page img,.app-view-page video,.app-view-page canvas{max-width:100%}
+.app-view-page table{width:100%;max-width:100%;border-collapse:separate;border-spacing:0}
+.app-view-page .info-card,.app-view-page .history-card,.app-view-page .stats-dashboard,
+.app-view-page .vp-pro-box,.app-view-page .wallet-card,.app-view-page .settings-card{
+ min-width:0;max-width:100%;border-radius:var(--vp-ui-radius)!important
+}
+.app-view-page .section-title{font-size:16px!important;font-weight:800!important;margin:20px 0 12px!important}
+#pageHome{gap:14px!important}
+#pageHome>.stats-dashboard{width:100%;margin:0!important}
+#pageHome #vpCommandDashboard{width:100%;min-width:0}
+#pageGamesHub .games-hub-tabs{max-width:100%;scrollbar-width:thin}
+#pageGamesHub .game-module-pane{min-width:0;width:100%;max-width:100%}
+#pageGamesHub .game-module-pane>*{min-width:0;max-width:100%}
+#pageGamesHub .bet-zone-grid-2,#pageGamesHub .bet-zone-grid-3{width:100%;min-width:0}
+#pageGamesHub .table-bet-zone{min-width:0;overflow-wrap:anywhere}
+@media(min-width:900px){
+ .app-view-page{padding-top:26px!important;padding-bottom:42px!important}
+ #pageHome{gap:17px!important}
+ #pageHome .quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px!important}
+}
+@media(max-width:700px){
+ .app-view-page{padding:15px 13px 100px!important}
+ .app-view-page h1{font-size:22px!important}
+ .app-view-page h2{font-size:19px!important}
+ .app-view-page h3{font-size:16px!important}
+ .app-view-page p,.app-view-page li{font-size:13px!important}
+ .app-view-page .info-card,.app-view-page .history-card,.app-view-page .vp-pro-box{padding:14px!important}
+ #pageHome{gap:11px!important}
+ #pageHome .quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px!important}
+ #pageGamesHub .game-module-pane{padding:12px!important}
+ #pageGamesHub .games-hub-tabs{gap:7px!important}
+ #pageGamesHub .game-hub-tab-btn{flex-basis:108px;min-height:60px!important}
+}
+@media(max-width:380px){
+ .app-view-page{padding-left:10px!important;padding-right:10px!important}
+ #pageHome .quick-actions{gap:7px!important}
+ #pageGamesHub .game-hub-tab-btn{flex-basis:98px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
 </body>
 
 </html>
