@@ -11376,12 +11376,12 @@ body{background:var(--bg-main)!important;color:var(--text-main)}
 .vp-command-action>i:last-child{font-size:10px;color:#8192ae}
 .vp-command-action-primary{border-color:rgba(232,189,105,.32);background:linear-gradient(135deg,rgba(105,77,34,.3),rgba(20,31,49,.98))}
 #pageHome{display:flex;flex-direction:column;gap:0}
-#pageHome>#vpCommandDashboard{order:0}
-#pageHome>#liveBroadcastTickerContainer{order:1}
-#pageHome>.stats-dashboard{order:2}
-#pageHome>.quick-actions{order:3}
-#pageHome>#vpGamingVisualLobby{order:4}
-#pageHome>.live-social-ticker{order:5}
+#pageHome>#vpCommandDashboard{order:1}
+#pageHome>#liveBroadcastTickerContainer{order:3}
+#pageHome>.stats-dashboard{order:0}
+#pageHome>.quick-actions{order:4}
+#pageHome>#vpGamingVisualLobby{order:5}
+#pageHome>.live-social-ticker{order:2}
 #pageHome>*:not(#vpCommandDashboard):not(#liveBroadcastTickerContainer):not(.stats-dashboard):not(.quick-actions):not(#vpGamingVisualLobby):not(.live-social-ticker){order:6}
 #pageHome>.stats-dashboard{margin:18px clamp(14px,2.5vw,34px) 12px!important;padding:22px!important;border:1px solid var(--vpd-border)!important;border-radius:22px!important;background:linear-gradient(145deg,#142138,#0f192a)!important;box-shadow:var(--vpd-shadow)}
 .profile-header-box{gap:12px!important}
@@ -11443,6 +11443,48 @@ body{background:var(--bg-main)!important;color:var(--text-main)}
  #pageHome .wallet-split-grid{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){.vp-command-action{transition:none}.vp-command-action:hover{transform:none}}
+
+/* Readability and account-first dashboard correction */
+html[data-theme="dark"],html[data-theme="light"]{
+ --vpd-bg:#080d19;--vpd-surface:#101a2b;--vpd-surface2:#182640;
+ --vpd-border:rgba(178,196,226,.2);--vpd-text:#f7f9ff;--vpd-muted:#c0cbe0;
+ --vpd-accent:#f0c878;--vpd-accent2:#ffe4a8;
+ --bg-main:#080d19;--bg-card:#101a2b;--bg-card-solid:#101a2b;
+ --bg-sub:#17243a;--border-color:rgba(178,196,226,.2);
+ --text-main:#f7f9ff;--text-muted:#c0cbe0;--input-bg:#0b1424;
+ --sky-primary:#f0c878;--sky-light:#ffe4a8;--sky-dark:#bd8d3c;
+}
+#pageHome>.stats-dashboard{order:0!important}
+#pageHome>#vpCommandDashboard{order:1!important}
+#pageHome>.live-social-ticker{order:2!important}
+#pageHome>#liveBroadcastTickerContainer{order:3!important}
+#pageHome>.quick-actions{order:4!important}
+#pageHome>#vpGamingVisualLobby{order:5!important}
+#pageHome .stats-dashboard,#pageHome .stats-dashboard *{color:var(--vpd-text)}
+#pageHome .stats-dashboard .live-tag{color:var(--vpd-accent2)!important}
+#pageHome .stats-dashboard p,#pageHome .stats-dashboard small{color:var(--vpd-muted)!important}
+#pageHome .stats-dashboard .wallet-sub-box{background:#17243a!important}
+#pageHome .stats-dashboard .wallet-sub-box span{color:#d4deef}
+#pageHome .stats-dashboard .wallet-sub-box h4{color:#fff!important}
+#pageHome .stats-dashboard .wallet-sub-box span[style*="10b981"]{color:#63dfb0!important}
+#pageHome .stats-dashboard .wallet-sub-box span[style*="eab308"]{color:#f3d27f!important}
+.vp-command-welcome,.vp-command-welcome *{color:#f7f9ff}
+.vp-command-welcome p{color:#d2dced!important}
+.vp-command-eyebrow,.vp-command-welcome h2 span{color:#ffe4a8!important}
+.vp-command-status{color:#f1f5ff!important}
+.vp-command-action,.vp-command-action *{color:#f7f9ff}
+.vp-command-action small{color:#c0cbe0!important}
+.vp-command-action>i:last-child{color:#c0cbe0!important}
+.app-view-page:not(#pageHome)::before{color:#fff!important}
+.app-view-page:not(#pageHome){color:#f7f9ff}
+.app-view-page:not(#pageHome) p,.app-view-page:not(#pageHome) small{color:#c0cbe0}
+.app-view-page .section-title{color:#fff!important}
+.app-view-page input,.app-view-page textarea,.app-view-page select{color:#fff!important}
+.app-view-page input::placeholder,.app-view-page textarea::placeholder{color:#9eacc4!important;opacity:1}
+#pageHome .stats-dashboard .profile-header-box h4{color:#fff!important}
+#pageHome .stats-dashboard .profile-header-box p{color:#f0c878!important}
+#pageHome .stats-dashboard #assetDisplay,#pageHome .stats-dashboard #withdrawableBalanceDisplay,#pageHome .stats-dashboard #bonusBalanceDisplay{color:#fff!important}
+@media(max-width:760px){#pageHome>.stats-dashboard{margin:12px 13px 10px!important}#pageHome>#vpCommandDashboard{padding-top:10px}}
 </style>
 </body>
 
