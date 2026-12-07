@@ -983,6 +983,12 @@
     <div id="authScreen" class="vp-auth-modern">
     <div class="vp-auth-orb vp-auth-orb-one"></div>
     <div class="vp-auth-orb vp-auth-orb-two"></div>
+    <div class="vp-auth-bg-slides" aria-hidden="true">
+        <div class="vp-auth-bg-slide vp-auth-bg-slide-one"></div>
+        <div class="vp-auth-bg-slide vp-auth-bg-slide-two"></div>
+        <div class="vp-auth-bg-slide vp-auth-bg-slide-three"></div>
+        <div class="vp-auth-bg-slide vp-auth-bg-slide-four"></div>
+    </div>
 
     <div class="auth-live-payout-strip vp-auth-ticker">
         <span class="pulse-dot"></span>
@@ -1019,16 +1025,6 @@
 
             <div class="vp-auth-note"><i class="fa-solid fa-shield-halved"></i><span><b>Your account, your control.</b><small>Use your registered email and keep your password private.</small></span></div>
 
-            <div class="vp-auth-visual" role="img" aria-label="Scenic mountain landscape representing the Vestify Pro experience">
-                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Scenic mountain landscape" loading="lazy" decoding="async">
-                <div class="vp-auth-visual-shade"></div>
-                <div class="vp-auth-visual-copy">
-                    <span><i class="fa-solid fa-sparkles"></i> THE VESTIFY EXPERIENCE</span>
-                    <b>A smoother way to get started.</b>
-                    <small>Sign in and explore the features available in your account.</small>
-                </div>
-                <a class="vp-auth-image-credit" href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Photo via Unsplash</a>
-            </div>
         </section>
 
         <section class="auth-container vp-auth-card" aria-label="Sign in or create an account">
@@ -11001,6 +10997,41 @@ window.authenticateAdminSystemKey = function() {
 #authScreen.vp-auth-modern .vp-auth-google:hover{border-color:#b9d4f4;background:#f8fbff}
 @media(max-width:800px){#authScreen.vp-auth-modern .vp-auth-visual{width:100%;height:clamp(130px,22vw,175px);margin-top:17px;border-radius:16px}#authScreen.vp-auth-modern .vp-auth-visual-copy{left:16px;right:16px}}
 @media(prefers-reduced-motion:reduce){#authScreen.vp-auth-modern .vp-auth-visual>img,#authScreen.vp-auth-modern .vp-auth-card,#authScreen.vp-auth-modern .vp-auth-submit,#authScreen.vp-auth-modern .vp-auth-google{transition:none!important}}
+
+/* Full-page cinematic gaming image slideshow */
+#authScreen.vp-auth-modern{background:#071326!important}
+#authScreen.vp-auth-modern .vp-auth-bg-slides{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#071326}
+#authScreen.vp-auth-modern .vp-auth-bg-slide{position:absolute;inset:-2%;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transform:scale(1.055);animation:vpAuthBgSlide 28s infinite;will-change:opacity,transform}
+#authScreen.vp-auth-modern .vp-auth-bg-slide-one{background-image:url("https://images.unsplash.com/photo-1483375801503-374c5f660610?auto=format&fit=crop&w=2200&q=85");animation-delay:0s}
+#authScreen.vp-auth-modern .vp-auth-bg-slide-two{background-image:url("https://images.unsplash.com/photo-1670251400844-26c200b75a0f?auto=format&fit=crop&w=2200&q=85");animation-delay:7s}
+#authScreen.vp-auth-modern .vp-auth-bg-slide-three{background-image:url("https://images.unsplash.com/photo-1771860886852-3cf8aa59433c?auto=format&fit=crop&w=2200&q=85");animation-delay:14s}
+#authScreen.vp-auth-modern .vp-auth-bg-slide-four{background-image:url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2200&q=85");animation-delay:21s}
+#authScreen.vp-auth-modern:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(3,10,25,.88) 0%,rgba(4,15,34,.74) 48%,rgba(4,12,28,.78) 100%),linear-gradient(0deg,rgba(3,10,25,.32),transparent 55%)}
+#authScreen.vp-auth-modern .vp-auth-orb{z-index:1;opacity:.35}
+#authScreen.vp-auth-modern .vp-auth-ticker{background:rgba(8,20,40,.62);border-color:rgba(177,207,245,.20);color:#d7e8ff;backdrop-filter:blur(12px)}
+#authScreen.vp-auth-modern .vp-auth-intro{color:#fff}
+#authScreen.vp-auth-modern .vp-auth-brand{color:#fff}
+#authScreen.vp-auth-modern .vp-auth-brand b{color:#7dd3fc}
+#authScreen.vp-auth-modern .vp-auth-eyebrow{color:#93c5fd}
+#authScreen.vp-auth-modern .vp-auth-intro h1{color:#fff;text-shadow:0 3px 22px rgba(0,0,0,.24)}
+#authScreen.vp-auth-modern .vp-auth-intro h1 em{color:#7dd3fc}
+#authScreen.vp-auth-modern .vp-auth-lead{color:rgba(235,244,255,.78)}
+#authScreen.vp-auth-modern .vp-auth-feature{background:rgba(9,24,47,.48);border-color:rgba(196,220,255,.19);box-shadow:0 8px 26px rgba(0,0,0,.12);backdrop-filter:blur(12px)}
+#authScreen.vp-auth-modern .vp-auth-feature-icon{background:rgba(56,189,248,.15);color:#7dd3fc}
+#authScreen.vp-auth-modern .vp-auth-feature b{color:#f1f7ff}
+#authScreen.vp-auth-modern .vp-auth-feature small{color:rgba(224,237,255,.68)}
+#authScreen.vp-auth-modern .vp-auth-feature>i{color:#b4c8e4}
+#authScreen.vp-auth-modern .vp-auth-note{color:#7dd3fc}
+#authScreen.vp-auth-modern .vp-auth-note b{color:#f1f7ff}
+#authScreen.vp-auth-modern .vp-auth-note small{color:rgba(224,237,255,.68)}
+#authScreen.vp-auth-modern .vp-auth-footer{color:rgba(224,237,255,.62)}
+@keyframes vpAuthBgSlide{0%{opacity:0;transform:scale(1.055)}5%{opacity:1}24%{opacity:1;transform:scale(1)}29%{opacity:0;transform:scale(1.015)}100%{opacity:0;transform:scale(1.055)}}
+@media(max-width:800px){
+ #authScreen.vp-auth-modern:before{background:linear-gradient(180deg,rgba(3,10,25,.76),rgba(4,15,34,.78) 45%,rgba(3,10,25,.88))}
+ #authScreen.vp-auth-modern .vp-auth-intro h1{color:#fff}
+ #authScreen.vp-auth-modern .vp-auth-feature-list{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){#authScreen.vp-auth-modern .vp-auth-bg-slide{animation:none;opacity:0}#authScreen.vp-auth-modern .vp-auth-bg-slide-one{opacity:1;transform:none}}
 </style>
 
 
