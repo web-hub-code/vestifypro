@@ -11900,6 +11900,98 @@ html[data-theme="light"] .bottom-nav .nav-item.active{color:#087e78!important;ba
 }
 </style>
 
+
+<style id="vp-live-game-animations">
+/* Cosmetic-only game motion: does not affect game results, timing, or payouts. */
+@keyframes vpBetPulse{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(105,235,204,0)}35%{transform:scale(1.035);box-shadow:0 0 0 5px rgba(105,235,204,.24),0 0 28px rgba(105,235,204,.28)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(105,235,204,0)}}
+@keyframes vpCardDeal{0%{opacity:.25;transform:translateY(-22px) rotateY(90deg) scale(.88)}65%{opacity:1;transform:translateY(3px) rotateY(-8deg) scale(1.04)}100%{transform:translateY(0) rotateY(0) scale(1)}}
+@keyframes vpMineReveal{0%{transform:rotateY(90deg) scale(.72);filter:brightness(1.8)}70%{transform:rotateY(-12deg) scale(1.08)}100%{transform:rotateY(0) scale(1);filter:brightness(1)}}
+@keyframes vpCoinFlip{0%{transform:rotateY(0) scale(1)}50%{transform:rotateY(900deg) scale(1.18)}100%{transform:rotateY(1800deg) scale(1)}}
+@keyframes vpReelGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.65);text-shadow:0 0 18px currentColor}}
+#pageGamesHub .table-bet-zone.vp-bet-selected{border-color:rgba(116,245,215,.95)!important;background:linear-gradient(145deg,rgba(72,223,192,.25),rgba(255,255,255,.07))!important;box-shadow:0 0 0 2px rgba(72,223,192,.16),0 0 24px rgba(72,223,192,.18)!important}
+#pageGamesHub .table-bet-zone.vp-bet-pulse{animation:vpBetPulse .48s ease-out}
+#pageGamesHub .playing-card-slot.vp-card-deal,#pageGamesHub .mini-deal-card.vp-card-deal{animation:vpCardDeal .62s cubic-bezier(.2,.8,.2,1) both;transform-origin:center}
+#pageGamesHub #htCoinVisual.vp-coin-toss{animation:vpCoinFlip .95s cubic-bezier(.2,.75,.2,1) both}
+#pageGamesHub #htCoinVisual.vp-coin-result{box-shadow:0 0 0 7px rgba(255,255,255,.08),0 0 34px rgba(250,204,21,.62)!important}
+#pageGamesHub .mine-tile.vp-mine-reveal{animation:vpMineReveal .48s cubic-bezier(.2,.8,.2,1) both;transform-style:preserve-3d}
+#pageGamesHub .mc-reel-slot.mc-spinning .mc-reel-val{animation:vpReelGlow .32s ease-in-out infinite}
+#pageGamesHub #mcReelDisplay.vp-round-result{animation:vpBetPulse .55s ease-out}
+@media(prefers-reduced-motion:reduce){
+ #pageGamesHub .table-bet-zone.vp-bet-pulse,#pageGamesHub .playing-card-slot.vp-card-deal,
+ #pageGamesHub .mini-deal-card.vp-card-deal,#pageGamesHub #htCoinVisual.vp-coin-toss,
+ #pageGamesHub .mine-tile.vp-mine-reveal,#pageGamesHub .mc-reel-slot.mc-spinning .mc-reel-val,
+ #pageGamesHub #mcReelDisplay.vp-round-result{animation:none!important}
+}
+</style>
+
+<script id="vp-live-game-animation-hooks">
+(function(){
+ if(window.__VP_LIVE_GAME_ANIMS__) return;
+ window.__VP_LIVE_GAME_ANIMS__=true;
+ const hub=document.getElementById("pageGamesHub");
+ if(!hub) return;
+ function replay(el,cls){
+   if(!el) return;
+   el.classList.remove(cls);
+   void el.offsetWidth;
+   el.classList.add(cls);
+   setTimeout(()=>el.classList.remove(cls),1250);
+ }
+ hub.addEventListener("click",function(ev){
+   const zone=ev.target.closest(".table-bet-zone");
+   if(zone && zone.closest(".game-module-pane")){
+     const pane=zone.closest(".game-module-pane");
+     pane.querySelectorAll(".table-bet-zone.vp-bet-selected").forEach(x=>x.classList.remove("vp-bet-selected"));
+     zone.classList.add("vp-bet-selected");
+     replay(zone,"vp-bet-pulse");
+   }
+   const mine=ev.target.closest(".mine-tile");
+   if(mine) replay(mine,"vp-mine-tap");
+ },true);
+ const observeContent=(id,selector,cls)=>{
+   const root=document.getElementById(id);
+   if(!root) return;
+   const seen=new WeakSet();
+   const scan=()=>{
+     root.querySelectorAll(selector).forEach(el=>{
+       if(seen.has(el)) return;
+       seen.add(el); replay(el,cls);
+     });
+   };
+   new MutationObserver(scan).observe(root,{subtree:true,childList:true,characterData:true});
+   scan();
+ };
+ ["dtDragonCardSlot","dtTigerCardSlot","abJokerCardSlot"].forEach(id=>{
+   const el=document.getElementById(id);
+   if(!el) return;
+   new MutationObserver(()=>replay(el,"vp-card-deal")).observe(el,{childList:true,subtree:true,characterData:true});
+ });
+ ["abAndarTrack","abBaharTrack"].forEach(id=>observeContent(id,".mini-deal-card","vp-card-deal"));
+ const coin=document.getElementById("htCoinVisual");
+ if(coin){
+   new MutationObserver(()=>{
+     replay(coin,"vp-coin-toss");
+     coin.classList.add("vp-coin-result");
+     setTimeout(()=>coin.classList.remove("vp-coin-result"),1600);
+   }).observe(coin,{childList:true,characterData:true,subtree:true});
+ }
+ const mines=document.getElementById("gamePaneMines");
+ if(mines){
+   new MutationObserver(records=>{
+     records.forEach(rec=>{
+       if(rec.type==="attributes" && rec.attributeName==="class" &&
+          rec.target.classList.contains("mine-tile") &&
+          (rec.target.classList.contains("safe-revealed")||rec.target.classList.contains("bomb-revealed"))){
+         replay(rec.target,"vp-mine-reveal");
+       }
+     });
+   }).observe(mines,{subtree:true,attributes:true,attributeFilter:["class"]});
+ }
+ const mc=document.getElementById("mcReelDisplay");
+ if(mc) new MutationObserver(()=>replay(mc,"vp-round-result")).observe(mc,{childList:true,characterData:true,subtree:true});
+})();
+</script>
+
 </body>
 
 </html>
