@@ -14192,6 +14192,34 @@ html:not([data-theme="dark"]) #pageAviator .aviator-wrap,
 html:not([data-theme="dark"]) #pageAviator .aviator-wrap *{color:#eaf4ff}
 html:not([data-theme="dark"]) #pageAviator .aviator-wrap [style*="var(--text-main)"],
 html:not([data-theme="dark"]) #pageAviator .aviator-wrap [style*="var(--text-muted)"]{color:#c5d8e9!important}
+
+
+<style id="vp-aviator-bet-amount-input-visibility-v35">
+/* Explicitly keep the two primary wager amount fields readable on the Premium Navy panels. */
+#pageAviator #aviatorBetAmountInput,
+#pageAviator #aviatorBetAmountInput2{
+  background:#07182a!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  caret-color:#55d8f5!important;
+  border:1px solid #55b9dc!important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.28)!important;
+  opacity:1!important;
+  font-weight:800!important;
+}
+#pageAviator #aviatorBetAmountInput:focus,
+#pageAviator #aviatorBetAmountInput2:focus{
+  border-color:#55d8f5!important;
+  box-shadow:0 0 0 3px rgba(85,216,245,.18)!important;
+  outline:none!important;
+}
+#pageAviator #aviatorBetAmountInput:disabled,
+#pageAviator #aviatorBetAmountInput2:disabled{
+  -webkit-text-fill-color:#dceaf5!important;
+  opacity:1!important;
+}
+</style>
+
 </style>
 
 </body>
