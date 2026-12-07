@@ -12840,6 +12840,93 @@ body,.app-view-page{font-size:14px!important;line-height:1.52!important;letter-s
 @media(max-width:390px){#pageGamesHub>.vp-casino-floor-intro{flex-wrap:wrap}#pageGamesHub .vp-casino-floor-count{margin-left:50px}#pageGamesHub .vp-casino-floor-copy p{max-width:240px}}
 @media(prefers-reduced-motion:reduce){#pageGamesHub .game-hub-tab-btn,#pageGamesHub .table-bet-zone{transition:none!important}}
 </style>
+
+<style id="vp-neon-sky-light-theme-v1">
+/* Site-wide light neon-sky theme and readable contrast; UI only, no app/game logic changes. */
+:root{
+ --vp-sky:#22bfff;--vp-sky-deep:#087fb8;--vp-ice:#eefaff;--vp-ink:#17334a;
+ --vp-muted:#547187;--vp-border:rgba(30,157,211,.22);--vp-surface:#ffffff;
+ --vp-shadow:0 9px 26px rgba(26,116,157,.10)
+}
+html,body{background:#effaff!important;color:var(--vp-ink)!important}
+body{background-image:radial-gradient(ellipse at 8% 0%,rgba(65,205,255,.17),transparent 34%),linear-gradient(180deg,#f5fcff 0%,#eaf8ff 100%)!important}
+.app-view-page{color:var(--vp-ink)!important}
+.app-view-page h1,.app-view-page h2,.app-view-page h3,.app-view-page h4,
+.app-view-page p,.app-view-page li,.app-view-page label,
+.app-view-page .section-title,.app-view-page .card-title{color:var(--vp-ink)!important}
+.app-view-page p,.app-view-page li,.app-view-page small,
+.app-view-page .subtitle,.app-view-page .muted,.app-view-page .text-muted{color:var(--vp-muted)!important}
+.app-view-page .info-card,.app-view-page .history-card,.app-view-page .stats-dashboard,
+.app-view-page .vp-pro-box,.app-view-page .wallet-card,.app-view-page .settings-card,
+.app-view-page .support-card,.app-view-page .profile-card,.app-view-page .modal-content{
+ background:linear-gradient(150deg,#fff,#f3fbff)!important;
+ color:var(--vp-ink)!important;border:1px solid var(--vp-border)!important;
+ box-shadow:var(--vp-shadow)!important
+}
+.app-view-page input,.app-view-page select,.app-view-page textarea{
+ background:#fff!important;color:#17334a!important;border:1px solid rgba(31,153,205,.32)!important;
+ box-shadow:inset 0 1px 2px rgba(20,90,125,.04)!important
+}
+.app-view-page input::placeholder,.app-view-page textarea::placeholder{color:#819bad!important;opacity:1!important}
+.app-view-page input:focus,.app-view-page select:focus,.app-view-page textarea:focus{
+ outline:2px solid rgba(34,191,255,.2)!important;border-color:#22bfff!important
+}
+.app-view-page button:not(.game-hub-tab-btn):not(.poker-chip):not(.aviator-chip-btn){
+ border-color:rgba(25,166,222,.24)
+}
+#pageHome .vp-command-welcome,#pageGamesHub>.vp-casino-floor-intro{
+ background:linear-gradient(125deg,#dff6ff,#bceeff 58%,#e9fbff)!important;
+ border:1px solid rgba(24,169,224,.28)!important;
+ box-shadow:0 12px 30px rgba(24,151,202,.12)!important
+}
+#pageHome .vp-command-welcome *{color:#123b56!important}
+#pageGamesHub .vp-casino-floor-copy h2{color:#123b56!important}
+#pageGamesHub .vp-casino-floor-copy p{color:#42677e!important}
+#pageGamesHub .vp-casino-floor-copy>span{color:#087fb8!important}
+#pageGamesHub .vp-casino-floor-count{background:#fff!important;color:#087fb8!important;border-color:rgba(24,169,224,.3)!important}
+#pageGamesHub .games-hub-tabs{background:#e1f5ff!important;border-color:rgba(25,159,211,.25)!important;box-shadow:none!important}
+#pageGamesHub .game-hub-tab-btn{background:#f8fdff!important;color:#42677e!important;border-color:rgba(25,159,211,.15)!important}
+#pageGamesHub .game-hub-tab-btn.active{background:linear-gradient(135deg,#29c3ff,#078fc9)!important;color:#fff!important;border-color:#18aee9!important}
+#pageGamesHub .casino-table-felt,#pageGamesHub .mc-jili-stage{
+ background:radial-gradient(ellipse at 50% 0%,rgba(53,203,255,.22),transparent 58%),linear-gradient(145deg,#e2f8ff,#cceeff)!important;
+ border:1px solid rgba(24,155,207,.28)!important;box-shadow:0 10px 26px rgba(21,123,166,.10)!important
+}
+#pageGamesHub .table-bet-zone{
+ background:linear-gradient(150deg,#fff,#eaf8ff)!important;border:1px solid rgba(24,155,207,.27)!important;
+ box-shadow:0 5px 14px rgba(21,123,166,.09)!important
+}
+#pageGamesHub .table-bet-zone b{color:#123b56!important}
+#pageGamesHub .table-bet-zone span{color:#547187!important}
+#pageGamesHub .vp-standard-chip-tray{background:linear-gradient(145deg,#e8f8ff,#d9f3ff)!important;border:1px solid rgba(24,155,207,.25)!important}
+#pageGamesHub .vp-chip-caption{color:#28718f!important}
+#pageGamesHub .live-table-bets-box{background:#f8fdff!important;border-color:rgba(24,155,207,.2)!important;color:#17334a!important}
+#pageGamesHub .game-module-pane input,#pageGamesHub .game-module-pane select{
+ background:#fff!important;color:#17334a!important;border-color:rgba(31,153,205,.32)!important
+}
+#pageGamesHub .mines-grid-5x5{background:linear-gradient(145deg,#e8f8ff,#d8f2ff)!important;border-color:rgba(24,155,207,.25)!important}
+#pageAviator .aviator-wrap,#pageAviator .aviator-bet-card{
+ color:#17334a!important
+}
+#pageAviator .aviator-bet-card{
+ background:linear-gradient(145deg,#fff,#effaff)!important;border:1px solid rgba(31,153,205,.25)!important;
+ box-shadow:0 8px 22px rgba(21,123,166,.09)!important
+}
+#pageAviator .aviator-bet-card label,#pageAviator .aviator-bet-card span{color:#42677e!important}
+#pageAviator .aviator-bet-card input,#pageAviator .aviator-bet-card select{
+ background:#fff!important;color:#17334a!important;border-color:rgba(31,153,205,.3)!important
+}
+#pageAviator .aviator-subtabs{background:#e4f6ff!important;border-color:rgba(31,153,205,.22)!important}
+#pageAviator .aviator-subtab-btn{color:#42677e!important}
+#pageAviator .aviator-subtab-btn.active{background:linear-gradient(135deg,#29c3ff,#078fc9)!important;color:#fff!important}
+#pageAviator .aviator-icon-btn{background:#e5f6ff!important;border-color:rgba(31,153,205,.25)!important}
+#pageAviator #aviatorWalletBalanceLbl{color:#087fb8!important}
+@media(max-width:700px){
+ body{background-image:linear-gradient(180deg,#f5fcff,#eaf8ff)!important}
+ .app-view-page .info-card,.app-view-page .history-card,.app-view-page .stats-dashboard,
+ .app-view-page .vp-pro-box,.app-view-page .wallet-card,.app-view-page .settings-card{border-radius:15px!important}
+}
+</style>
+
 </body>
 
 </html>
