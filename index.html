@@ -12581,6 +12581,98 @@ button{line-height:1.35}
 }
 </style>
 
+
+<style id="vp-aviator-premium-redesign-v1">
+/* Aviator visual refresh: midnight aviation palette, balanced spacing and responsive controls.
+   Presentation only. No round, bet, multiplier, cashout, wallet or Firebase logic changed. */
+#pageAviator{
+ --av-bg:#081321;--av-panel:#101f32;--av-panel2:#142840;
+ --av-line:rgba(112,178,218,.22);--av-blue:#62c5ff;
+ --av-gold:#f0c879;--av-green:#39d6a0;--av-red:#ff6b75;
+ width:100%!important;max-width:1120px!important;min-width:0!important;
+ margin-inline:auto!important;color:#edf5ff!important;
+}
+#pageAviator .aviator-wrap{gap:12px!important;margin:4px 0 20px!important;min-width:0}
+#pageAviator .aviator-topbar{
+ background:linear-gradient(135deg,#142840,#0b192a)!important;
+ border:1px solid var(--av-line)!important;border-radius:16px!important;
+ padding:11px 14px!important;box-shadow:0 8px 24px rgba(0,0,0,.18)!important
+}
+#pageAviator .aviator-topbar h3{color:var(--av-gold)!important;letter-spacing:.7px}
+#pageAviator .aviator-stage{
+ height:clamp(205px,32vw,310px)!important;min-height:205px;
+ border:1px solid rgba(98,197,255,.32)!important;border-radius:18px!important;
+ background:radial-gradient(ellipse at 72% 28%,rgba(31,112,160,.32),transparent 45%),
+ linear-gradient(145deg,#10263c 0%,#091726 58%,#07111f 100%)!important;
+ box-shadow:inset 0 0 44px rgba(0,0,0,.38),0 12px 28px rgba(0,0,0,.2)!important
+}
+#pageAviator .aviator-grid-bg{
+ background-image:linear-gradient(rgba(98,197,255,.075) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(98,197,255,.075) 1px,transparent 1px)!important;
+ background-size:34px 34px!important
+}
+#pageAviator #aviatorFlightCurvePath{stroke:var(--av-blue)!important;filter:drop-shadow(0 0 5px rgba(98,197,255,.55))}
+#pageAviator #aviatorFlightAreaPath{fill:rgba(42,151,205,.2)!important}
+#pageAviator #aviatorMultiplierDisplay{
+ color:#f7fbff!important;text-shadow:0 0 24px rgba(98,197,255,.36)!important;
+ font-size:clamp(38px,7vw,58px)!important;font-variant-numeric:tabular-nums
+}
+#pageAviator #aviatorSubBannerText{color:var(--av-gold)!important;letter-spacing:1.6px!important}
+#pageAviator #aviatorStatusText{color:#b9d0e5!important}
+#pageAviator .aviator-countdown-bar-wrap{background:rgba(255,255,255,.12)!important}
+#pageAviator .aviator-countdown-bar-fill{background:linear-gradient(90deg,#39d6a0,#62c5ff,#f0c879)!important}
+#pageAviator #aviatorPlaneIcon i{color:var(--av-gold)!important;filter:drop-shadow(0 0 10px rgba(240,200,121,.7))!important}
+#pageAviator .aviator-status-open{background:rgba(57,214,160,.12)!important;color:#66e3b7!important;border-color:rgba(57,214,160,.32)!important}
+#pageAviator .aviator-status-closed{background:rgba(240,200,121,.12)!important;color:var(--av-gold)!important;border-color:rgba(240,200,121,.3)!important}
+#pageAviator .aviator-status-crashed{background:rgba(255,107,117,.12)!important;color:#ff8991!important;border-color:rgba(255,107,117,.3)!important}
+#pageAviator .aviator-panels-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#pageAviator .aviator-bet-card{
+ min-width:0;background:linear-gradient(155deg,#142840,#0d1b2d)!important;
+ border:1px solid var(--av-line)!important;border-radius:17px!important;
+ padding:13px!important;gap:9px!important;box-shadow:0 8px 22px rgba(0,0,0,.16)!important
+}
+#pageAviator .aviator-chip-btn{
+ background:#1a3048!important;border:1px solid rgba(112,178,218,.22)!important;
+ color:#e7f2ff!important;border-radius:9px!important
+}
+#pageAviator .aviator-chip-btn:hover{background:#24435f!important;border-color:var(--av-blue)!important;color:#fff!important}
+#pageAviator .aviator-subtabs{background:#0c1a2b!important;border-color:var(--av-line)!important}
+#pageAviator .aviator-subtab-btn{color:#a9bfd4!important}
+#pageAviator .aviator-subtab-btn.active{background:linear-gradient(135deg,#247db0,#195d8a)!important;color:#fff!important}
+#pageAviator .aviator-pill-low{background:rgba(255,107,117,.12)!important;color:#ff8991!important;border-color:rgba(255,107,117,.3)!important}
+#pageAviator .aviator-pill-mid{background:rgba(98,197,255,.12)!important;color:#8bd5ff!important;border-color:rgba(98,197,255,.3)!important}
+#pageAviator .aviator-pill-high{background:rgba(240,200,121,.13)!important;color:var(--av-gold)!important;border-color:rgba(240,200,121,.32)!important}
+#pageAviator .aviator-pill-mega{background:rgba(57,214,160,.13)!important;color:#66e3b7!important;border-color:rgba(57,214,160,.32)!important}
+#pageAviator .aviator-icon-btn{background:#1a3048!important;border-color:var(--av-line)!important}
+#pageAviator .aviator-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#pageAviator .aviator-bet-card input,#pageAviator .aviator-bet-card select{
+ background:#091727!important;color:#f1f7ff!important;border:1px solid var(--av-line)!important
+}
+#pageAviator #aviatorActionBtn{
+ background:linear-gradient(135deg,#247fb4,#155b87)!important;
+ border:1px solid rgba(127,207,255,.32)!important;color:#fff!important;
+ border-radius:12px!important;box-shadow:0 6px 16px rgba(15,95,145,.22)!important
+}
+#pageAviator #aviatorWalletBalanceLbl{color:var(--av-gold)!important}
+#pageAviator #aviatorPanelCard1>div:first-child>span:first-child,
+#pageAviator #aviatorPanelCard2>div:first-child>span:first-child{color:var(--av-blue)!important}
+#pageAviator #aviatorMultiplierTickerBar{scrollbar-width:thin}
+#pageAviator #aviatorMultiplierTickerBar>*{flex:0 0 auto}
+@media(max-width:700px){
+ #pageAviator{padding-left:12px!important;padding-right:12px!important}
+ #pageAviator .aviator-wrap{gap:9px!important}
+ #pageAviator .aviator-topbar{padding:9px 11px!important}
+ #pageAviator .aviator-stage{height:clamp(190px,55vw,245px)!important;min-height:190px}
+ #pageAviator .aviator-panels-grid{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ #pageAviator .aviator-bet-card{padding:11px!important;gap:8px!important}
+ #pageAviator .aviator-quick-grid{gap:5px!important}
+ #pageAviator .aviator-chip-btn{min-height:36px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #pageAviator .aviator-stage,#pageAviator .aviator-bet-card{scroll-behavior:auto!important}
+}
+</style>
+
 </body>
 
 </html>
