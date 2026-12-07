@@ -1550,7 +1550,7 @@
                     <i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark</span>
                 </button>
                 <button class="notif-bell-btn" id="notifBellBtn" onclick="openNotificationsInboxModal()" title="Notifications">
-                    <i class="fa-regular fa-bell"></i>
+                    <i class="fa-solid fa-bell" aria-hidden="true"></i>
                     <span id="notifUnreadBadge" class="notif-badge-dot">0</span>
                 </button>
                 <button class="buy-plan-btn" onclick="triggerSignOut()" style="background:rgba(239,68,68,0.14); color:#ef4444; font-size:11px; padding:7px 13px; border:1px solid rgba(239,68,68,0.3); box-shadow: none;">Log Out</button>
@@ -13135,6 +13135,100 @@ html:not([data-theme="dark"]) body #pageHome #accountSecurityQuickActionsCard .a
  }
  html:not([data-theme="dark"]) body #pageHome #miningYieldEstimatorCard #yieldCalcBudgetInput{
   min-width:130px!important;
+ }
+}
+</style>
+
+
+<style id="vp-header-icon-layout-polish-v15">
+/* Consistent, crisp header actions and a correctly anchored notification counter. */
+.vestify-header .brand-row>div:last-child{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:flex-end!important;
+ gap:9px!important;
+ flex-shrink:0!important;
+}
+.vestify-header .brand-row>div:last-child>button{
+ flex:0 0 auto!important;
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ vertical-align:middle!important;
+}
+.vestify-header .notif-bell-btn{
+ position:relative!important;
+ isolation:isolate!important;
+ width:40px!important;
+ min-width:40px!important;
+ height:40px!important;
+ min-height:40px!important;
+ padding:0!important;
+ margin:0!important;
+ border-radius:12px!important;
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ line-height:1!important;
+ font-size:18px!important;
+ color:var(--text-main)!important;
+ background:var(--bg-card-solid)!important;
+ border:1px solid var(--border-color)!important;
+ box-shadow:0 2px 7px rgba(34,91,125,.10)!important;
+ overflow:visible!important;
+}
+.vestify-header .notif-bell-btn>i{
+ display:block!important;
+ position:relative!important;
+ font-size:18px!important;
+ line-height:1!important;
+ width:20px!important;
+ height:20px!important;
+ color:var(--sky-primary)!important;
+ text-align:center!important;
+}
+.vestify-header .notif-bell-btn .notif-badge-dot{
+ position:absolute!important;
+ top:-5px!important;
+ right:-5px!important;
+ left:auto!important;
+ bottom:auto!important;
+ z-index:2!important;
+ min-width:17px!important;
+ width:auto!important;
+ height:17px!important;
+ padding:0 4px!important;
+ border:2px solid var(--bg-header)!important;
+ border-radius:999px!important;
+ display:none;
+ align-items:center!important;
+ justify-content:center!important;
+ background:#dc3545!important;
+ color:#ffffff!important;
+ font-family:'Plus Jakarta Sans',sans-serif!important;
+ font-size:9px!important;
+ font-weight:800!important;
+ line-height:1!important;
+ box-shadow:0 1px 4px rgba(0,0,0,.16)!important;
+}
+.vestify-header .notif-bell-btn:focus-visible,
+.vestify-header .vp-theme-toggle:focus-visible{
+ outline:3px solid rgba(36,126,174,.35)!important;
+ outline-offset:2px!important;
+}
+html:not([data-theme="dark"]) .vestify-header .notif-bell-btn{
+ background:#ffffff!important;
+ color:#173b52!important;
+ border-color:#b9d7e8!important;
+}
+html:not([data-theme="dark"]) .vestify-header .notif-bell-btn>i{
+ color:#247eae!important;
+}
+@media(max-width:480px){
+ .vestify-header .brand-row>div:last-child{gap:7px!important}
+ .vestify-header .notif-bell-btn{
+  width:38px!important;min-width:38px!important;
+  height:38px!important;min-height:38px!important;
  }
 }
 </style>
