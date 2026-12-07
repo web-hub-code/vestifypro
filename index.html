@@ -1569,11 +1569,9 @@
                 </div>
                 <div class="vp-command-status"><span class="vp-command-status-dot"></span> Account overview</div>
             </div>
-            <div class="vp-command-shortcuts" aria-label="Quick actions">
-                <button type="button" class="vp-command-action vp-command-action-primary" onclick="openDepositModal()"><i class="fa-solid fa-circle-plus"></i><span><b>Add funds</b><small>Deposit to wallet</small></span><i class="fa-solid fa-arrow-up-right"></i></button>
-                <button type="button" class="vp-command-action" onclick="openWithdrawModal()"><i class="fa-solid fa-arrow-up-from-bracket"></i><span><b>Withdraw</b><small>Request payout</small></span><i class="fa-solid fa-chevron-right"></i></button>
-                <button type="button" class="vp-command-action" onclick="routeToView('pageGamesHub','nvGames')"><i class="fa-solid fa-dice"></i><span><b>Explore games</b><small>Open game lobby</small></span><i class="fa-solid fa-chevron-right"></i></button>
-                <button type="button" class="vp-command-action" onclick="routeToView('pageHistory','nvHistory')"><i class="fa-solid fa-clock-rotate-left"></i><span><b>Activity</b><small>View transactions</small></span><i class="fa-solid fa-chevron-right"></i></button>
+            <div class="vp-command-shortcuts" aria-label="Quick links">
+                <button type="button" class="vp-command-action" onclick="routeToView('pageAffiliate','nvAffiliate')"><i class="fa-solid fa-users-gear"></i><span><b>My network</b><small>View team overview</small></span><i class="fa-solid fa-chevron-right"></i></button>
+                <button type="button" class="vp-command-action" onclick="openCommunityChatModal()"><i class="fa-solid fa-comments"></i><span><b>Live chat</b><small>Contact the community</small></span><i class="fa-solid fa-chevron-right"></i></button>
             </div>
         </section>
         <div id="liveBroadcastTickerContainer" class="broadcast-ticker-banner" style="display: none;">
@@ -10331,17 +10329,9 @@ window.authenticateAdminSystemKey = function() {
       <i class="fa-solid fa-grid-2"></i> More Options
     </h4>
     <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">
-      Deposits, withdrawals, referrals, games, history, chat, and account tools.
+      Account tools, referrals, activity, chat, and information.
     </p>
     <div class="vp-more-grid">
-      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openDepositModal();">
-        <i class="fa-solid fa-circle-plus" style="color:#10b981;"></i>
-        <span>Deposit</span>
-      </button>
-      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openWithdrawModal();">
-        <i class="fa-solid fa-money-bill-transfer" style="color:#f59e0b;"></i>
-        <span>Withdrawal</span>
-      </button>
       <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openSavedPayoutAccountModal();">
         <i class="fa-solid fa-address-card" style="color:#10b981;"></i>
         <span>Payout Acc</span>
@@ -10349,14 +10339,6 @@ window.authenticateAdminSystemKey = function() {
       <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); routeToView('pageReferral', 'nvMore');">
         <i class="fa-solid fa-share-nodes" style="color:#38bdf8;"></i>
         <span>Referral</span>
-      </button>
-      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); routeToView('pageGamesHub', 'nvMore');">
-        <i class="fa-solid fa-dice" style="color:#a78bfa;"></i>
-        <span>Games</span>
-      </button>
-      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); routeToView('pageHistory', 'nvMore');">
-        <i class="fa-solid fa-receipt" style="color:#eab308;"></i>
-        <span>History</span>
       </button>
       <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openPnlSummaryModal();">
         <i class="fa-solid fa-chart-line" style="color:#10b981;"></i>
@@ -10369,10 +10351,6 @@ window.authenticateAdminSystemKey = function() {
       <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openForgotPasswordModal();">
         <i class="fa-solid fa-key" style="color:#eab308;"></i>
         <span>Reset Pass</span>
-      </button>
-      <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openNotificationsInboxModal();">
-        <i class="fa-regular fa-bell" style="color:#f59e0b;"></i>
-        <span>Alerts</span>
       </button>
       <button type="button" class="vp-icon-tile" onclick="closeModal('moreOptionsModal'); openCommunityChatModal();">
         <i class="fa-solid fa-comments" style="color:#0ea5e9;"></i>
