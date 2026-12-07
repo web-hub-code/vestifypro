@@ -12542,6 +12542,132 @@ html[data-theme="dark"] body .app-view-page :is(.info-card,.history-card,.stats-
 @media(max-width:380px){html body .app-view-page :is(h1,.page-title){font-size:22px!important}html body .app-view-page h2{font-size:19px!important}}
 @media(prefers-reduced-motion:reduce){html body *,html body *::before,html body *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+
+
+<style id="vp-sitewide-colour-contrast-v10">
+/* Consistent user-facing icon palette and readable light-theme surfaces.
+   Visual-only: no navigation, wallet, history, payment or game behaviour changed. */
+:root{
+  --vp-icon:#397eae;
+  --vp-icon-soft:#eaf3f9;
+  --vp-icon-border:#d5e5f0;
+  --vp-credit:#18734d;
+  --vp-debit:#b8323b;
+  --vp-pending:#875a12;
+}
+html[data-theme="dark"]{
+  --vp-icon:#83c8ef;
+  --vp-icon-soft:#24394a;
+  --vp-icon-border:#3b566a;
+  --vp-credit:#69d6a0;
+  --vp-debit:#ff858b;
+  --vp-pending:#f2c36d;
+}
+/* One restrained blue treatment for feature and section icons. */
+html body .app-view-page .section-title>i,
+html body .app-view-page .info-card h4>i,
+html body .app-view-page .settings-card h4>i{
+  color:var(--vp-icon)!important;
+}
+html body #pageHome .vp-command-action>i:first-child,
+html body .app-view-page .action-btn>i,
+html body .app-view-page .quick-action-card>i,
+html body .app-view-page .feature-card>i{
+  color:var(--vp-icon)!important;
+  background:var(--vp-icon-soft)!important;
+  border:1px solid var(--vp-icon-border)!important;
+  border-radius:11px!important;
+}
+html body .bottom-nav .nav-item i{color:var(--vp-muted)!important;transition:color .16s ease}
+html body .bottom-nav .nav-item.active i,
+html body .bottom-nav .nav-item.active span{color:var(--vp-primary)!important}
+html body .bottom-nav .nav-item[aria-label="Aviator"] i{color:#d45a60!important}
+html body .bottom-nav .nav-item.active[aria-label="Aviator"] i{color:var(--vp-primary)!important}
+/* Consistent tabs and controls on the History screen. */
+html body #pageHistory .aviator-subtab-btn{
+  flex:0 0 auto!important;min-height:38px!important;padding:8px 13px!important;
+  border:1px solid var(--vp-border)!important;border-radius:9px!important;
+  background:var(--vp-surface)!important;color:var(--vp-muted)!important;
+  font-size:12px!important;font-weight:700!important;box-shadow:none!important;
+}
+html body #pageHistory .aviator-subtab-btn.active{
+  background:var(--vp-primary)!important;color:#fff!important;
+  border-color:var(--vp-primary)!important;
+}
+html body #pageHistory #historySearchInput{
+  background:var(--vp-control-bg)!important;color:var(--vp-control-text)!important;
+  border:1px solid var(--vp-control-border)!important;
+}
+html body #pageHistory .history-card{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;min-width:0!important;padding:14px!important;margin:0 0 9px!important;
+  background:var(--vp-surface)!important;color:var(--vp-text)!important;
+  border:1px solid var(--vp-border)!important;border-radius:12px!important;
+  box-shadow:var(--vp-shadow)!important;
+}
+html body #pageHistory .history-card>div{min-width:0!important;flex:1!important}
+html body #pageHistory .history-card b[style*="text-main"]{
+  display:block!important;color:var(--vp-text)!important;font-size:13px!important;
+  line-height:1.4!important;overflow-wrap:anywhere!important;
+}
+html body #pageHistory .history-card p,
+html body #pageHistory .history-card time{
+  color:var(--vp-muted)!important;line-height:1.45!important;overflow-wrap:anywhere!important;
+}
+html body #pageHistory .history-card> b:last-child{
+  flex:0 0 auto!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important;
+}
+html body #pageHistory .info-card{
+  background:var(--vp-surface)!important;color:var(--vp-text)!important;
+  border-color:var(--vp-border)!important;
+}
+html body #pageHistory .info-card h4,
+html body #pageHistory .info-card p,
+html body #pageHistory .info-card b{color:var(--vp-text)!important}
+html body #pageHistory #userHistoryRecordsList>p,
+html body #pageHistory #userSupportTicketsList>p{color:var(--vp-muted)!important}
+html body #pageHistory #userSupportTicketsList .info-card{
+  background:var(--vp-surface)!important;border:1px solid var(--vp-border)!important;
+}
+html body #pageHistory #userSupportTicketsList .info-card b,
+html body #pageHistory #userSupportTicketsList .info-card p{color:var(--vp-text)!important}
+html body #pageHistory .buy-plan-btn{
+  min-height:42px!important;background:var(--vp-primary)!important;
+  background-image:none!important;color:#fff!important;border:1px solid var(--vp-primary)!important;
+}
+html body #pageHistory .buy-plan-btn *{color:#fff!important}
+/* Repair legacy muted/heading variables on ordinary light-theme pages without
+   flattening semantic success, error, warning, or the intentionally dark game UI. */
+html:not([data-theme="dark"]) body .app-view-page:not(#pageGamesHub):not(#pageAviator)
+ :is(.text-main){color:var(--vp-text)!important}
+html:not([data-theme="dark"]) body .app-view-page:not(#pageGamesHub):not(#pageAviator)
+ :is(.text-muted,.text-secondary,.subtitle,.helper-text,.stat-label,.hint,.caption){
+  color:var(--vp-muted)!important;
+}
+html:not([data-theme="dark"]) body .app-view-page:not(#pageGamesHub):not(#pageAviator)
+ :is(h1,h2,h3,h4,h5,h6,.section-title,.page-title){
+  color:var(--vp-text)!important;
+}
+html:not([data-theme="dark"]) body .app-view-page:not(#pageGamesHub):not(#pageAviator)
+ :is(.info-card,.history-card,.stats-dashboard,.wallet-card,.settings-card,.support-card,.profile-card,.referral-card,.stat-card,.balance-card,.deposit-card,.withdraw-card,.transaction-card,.ticket-card,.plan-card,.task-card,.feature-card){
+  color:var(--vp-text)!important;background-color:var(--vp-surface)!important;
+  border-color:var(--vp-border)!important;
+}
+html:not([data-theme="dark"]) body .app-view-page:not(#pageGamesHub):not(#pageAviator)
+ :is(.info-card,.history-card,.stats-dashboard,.wallet-card,.settings-card,.support-card,.profile-card,.referral-card,.stat-card,.balance-card,.deposit-card,.withdraw-card,.transaction-card,.ticket-card,.plan-card,.task-card,.feature-card)
+ :is(h1,h2,h3,h4,h5,h6,p,b,strong,span:not([style*="color"]),small,label,time,li){
+  color:var(--vp-text)!important;
+}
+html:not([data-theme="dark"]) body .app-view-page:not(#pageGamesHub):not(#pageAviator)
+ :is(.info-card,.history-card,.stats-dashboard,.wallet-card,.settings-card,.support-card,.profile-card,.referral-card,.stat-card,.balance-card,.deposit-card,.withdraw-card,.transaction-card,.ticket-card,.plan-card,.task-card,.feature-card)
+ :is(.text-muted,.subtitle,.helper-text,.stat-label,.hint,.caption){color:var(--vp-muted)!important}
+@media(max-width:520px){
+ html body #pageHistory .history-card{align-items:flex-start!important;padding:12px!important;gap:8px!important}
+ html body #pageHistory .history-card> b:last-child{font-size:12px!important}
+ html body #pageHistory .aviator-subtab-btn{padding:8px 10px!important}
+}
+</style>
+
 </body>
 
 </html>
