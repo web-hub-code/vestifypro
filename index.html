@@ -1035,7 +1035,7 @@
             </div>
 
             <div class="vp-auth-form-fields">
-                <label class="vp-auth-field-label" for="authUsername">Username</label>
+                <label id="vpAuthUsernameLabel" class="vp-auth-field-label" for="authUsername" style="display:none;">Username</label>
                 <input type="text" id="authUsername" class="modal-input" placeholder="Choose a username" autocomplete="username" style="margin-top:0; display:none;">
 
                 <label class="vp-auth-field-label" for="authEmail">Email address</label>
@@ -1048,7 +1048,7 @@
                 <div class="password-wrapper vp-auth-input-wrap">
                     <i class="fa-solid fa-lock"></i>
                     <input type="password" id="authPassword" class="modal-input" placeholder="Enter your password" autocomplete="current-password" style="padding-right:48px;">
-                    <button id="authPassEye" class="vp-auth-eye" type="button" aria-label="Show password" onclick="const p=document.getElementById('authPassword'); p.type=p.type==='password'?'text':'password'; this.classList.toggle('fa-eye-slash'); this.classList.toggle('fa-eye');"><i class="fa-solid fa-eye"></i></button>
+                    <button id="authPassEye" class="vp-auth-eye" type="button" aria-label="Show password" onclick="const p=document.getElementById('authPassword'); p.type=p.type==='password'?'text':'password'; const icon=this.querySelector('i'); if(icon){icon.classList.toggle('fa-eye-slash');icon.classList.toggle('fa-eye');}"><i class="fa-solid fa-eye"></i></button>
                 </div>
 
                 <label class="vp-auth-field-label" for="authReferralInput">Referral code <span>(optional)</span></label>
@@ -4117,6 +4117,8 @@ let cachedBonusHistoryLogs = [];
             document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
             document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
             document.getElementById('authUsername').style.display = mode === 'register' ? 'block' : 'none';
+            const usernameLabel = document.getElementById('vpAuthUsernameLabel');
+            if (usernameLabel) usernameLabel.style.display = mode === 'register' ? 'block' : 'none';
         };
 
         window.handleAuthAction = function() {
