@@ -2866,12 +2866,28 @@ let cachedBonusHistoryLogs = [];
         /* =========================================================================
            THEME SWITCHER (DARK SKY / LIGHT SKY) & AUTH SLIDER
            ========================================================================= */
+        function applyAppColorTheme(theme, persist = true) {
+            const nextTheme = theme === "dark" ? "dark" : "light";
+            document.documentElement.setAttribute("data-theme", nextTheme);
+
+            // This legacy stylesheet is intentionally a light-only skin. Disable it
+            // in dark mode so the app's existing dark theme tokens can take effect.
+            const lightThemeStyles = document.getElementById("vp-neon-sky-light-theme-v1");
+            if (lightThemeStyles) lightThemeStyles.disabled = nextTheme === "dark";
+
+            if (persist) {
+                try { localStorage.setItem("vestify_theme", nextTheme); } catch (_) {}
+            }
+            updateThemeIconUI(nextTheme);
+            return nextTheme;
+        }
+
         window.toggleAppColorTheme = function() {
-            const htmlEl = document.documentElement;
-            htmlEl.setAttribute("data-theme", "light");
-            localStorage.setItem("vestify_theme", "light");
-            updateThemeIconUI("light");
-            triggerToastDisplay("Sky Light Theme is active");
+            const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+            const nextTheme = applyAppColorTheme(currentTheme === "dark" ? "light" : "dark");
+            if (typeof triggerToastDisplay === "function") {
+                triggerToastDisplay(nextTheme === "dark" ? "Dark theme is active" : "Sky Light Theme is active");
+            }
         };
 
         function updateThemeIconUI(theme) {
@@ -4283,10 +4299,12 @@ let cachedBonusHistoryLogs = [];
            CORE APP LOGIC & FIRESTORE SYNC
            ========================================================================= */
         window.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = "light";
-            document.documentElement.setAttribute("data-theme", "light");
-            localStorage.setItem("vestify_theme", "light");
-            updateThemeIconUI("light");
+            let savedTheme = "light";
+            try {
+                const storedTheme = localStorage.getItem("vestify_theme");
+                if (storedTheme === "dark" || storedTheme === "light") savedTheme = storedTheme;
+            } catch (_) {}
+            applyAppColorTheme(savedTheme, false);
 
             const params = new URLSearchParams(window.location.search);
             if(params.has('ref')) {
