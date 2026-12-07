@@ -1525,6 +1525,9 @@
             <i class="fa-solid fa-bolt" style="color:var(--sky-primary);"></i>
             <span id="liveSocialProofText" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Loading live payouts...</span>
         </div>
+        <div id="vpOnlineUsersBadge" title="Actual users active in the last 2 minutes" style="display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:7px 16px 0;color:var(--text-muted);font-size:11px;font-weight:700;">
+            <i class="fa-solid fa-users" style="color:var(--sky-primary);"></i><span id="vpOnlineUserCount" style="color:var(--sky-primary);font-size:14px;font-variant-numeric:tabular-nums;">0</span>
+        </div>
 
 
         <div class="stats-dashboard">
@@ -4193,6 +4196,37 @@ let cachedBonusHistoryLogs = [];
                 lastActive: firebase.firestore.FieldValue.serverTimestamp()
             }, { merge: true });
         }
+
+        // Show a real count of presence records updated in the last two minutes.
+        let vpOnlinePresenceRows = [];
+        function refreshVpOnlineUserCount() {
+            const countEl = document.getElementById("vpOnlineUserCount");
+            if (!countEl) return;
+            const cutoff = Date.now() - 120000;
+            const activeCount = vpOnlinePresenceRows.filter(row => {
+                const lastActive = row.lastActive && typeof row.lastActive.toDate === "function"
+                    ? row.lastActive.toDate().getTime()
+                    : (row.lastActive instanceof Date ? row.lastActive.getTime() : 0);
+                return lastActive >= cutoff;
+            }).length;
+            countEl.textContent = String(activeCount);
+        }
+        db.collection("presence").onSnapshot(snapshot => {
+            vpOnlinePresenceRows = snapshot.docs.map(doc => doc.data());
+            refreshVpOnlineUserCount();
+        }, error => {
+            const countEl = document.getElementById("vpOnlineUserCount");
+            if (countEl) countEl.textContent = "—";
+            console.warn("Online presence count unavailable:", error);
+        });
+        window.setInterval(refreshVpOnlineUserCount, 15000);
+        window.setInterval(() => {
+            if (!currentUserId) return;
+            db.collection("presence").doc(currentUserId).set({
+                uid: currentUserId,
+                lastActive: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+        }, 60000);
 
         window.switchAuthTab = function(mode) {
             currentAuthTabMode = mode;
