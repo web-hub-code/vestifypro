@@ -12639,7 +12639,9 @@ html body #pageHistory .buy-plan-btn *{color:#fff!important}
 /* Repair legacy muted/heading variables on ordinary light-theme pages without
    flattening semantic success, error, warning, or the intentionally dark game UI. */
 html:not([data-theme="dark"]) body .app-view-page:not(#pageGamesHub):not(#pageAviator)
- :is(.text-main,.text-muted,.text-secondary,.subtitle,.helper-text,.stat-label,.hint,.caption){
+ :is(.text-main){color:var(--vp-text)!important}
+html:not([data-theme="dark"]) body .app-view-page:not(#pageGamesHub):not(#pageAviator)
+ :is(.text-muted,.text-secondary,.subtitle,.helper-text,.stat-label,.hint,.caption){
   color:var(--vp-muted)!important;
 }
 html:not([data-theme="dark"]) body .app-view-page:not(#pageGamesHub):not(#pageAviator)
@@ -12653,7 +12655,7 @@ html:not([data-theme="dark"]) body .app-view-page:not(#pageGamesHub):not(#pageAv
 }
 html:not([data-theme="dark"]) body .app-view-page:not(#pageGamesHub):not(#pageAviator)
  :is(.info-card,.history-card,.stats-dashboard,.wallet-card,.settings-card,.support-card,.profile-card,.referral-card,.stat-card,.balance-card,.deposit-card,.withdraw-card,.transaction-card,.ticket-card,.plan-card,.task-card,.feature-card)
- :is(h1,h2,h3,h4,h5,h6,p,b,strong,span,small,label,time,li){
+ :is(h1,h2,h3,h4,h5,h6,p,b,strong,span:not([style*="color"]),small,label,time,li){
   color:var(--vp-text)!important;
 }
 html:not([data-theme="dark"]) body .app-view-page:not(#pageGamesHub):not(#pageAviator)
