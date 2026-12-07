@@ -5291,17 +5291,19 @@ let cachedBonusHistoryLogs = [];
                     let html = "";
                     snap.forEach(doc => {
                         const n = doc.data();
+                        const notifText = String((n.title || "") + " " + (n.message || "")).toLowerCase();
+                        const notifStatusClass = /approved|credited|successful|completed|paid/.test(notifText) ? "is-approved" : /rejected|declined|failed|cancelled|canceled/.test(notifText) ? "is-rejected" : /processing|reviewing/.test(notifText) ? "is-processing" : /pending|submitted|under review/.test(notifText) ? "is-pending" : "is-neutral";
                         const d = n.createdAt && typeof n.createdAt.toDate === 'function' ? n.createdAt.toDate() : new Date(Number(n.createdAt) || n.createdAt || NaN);
                         const dateLabel = d && !isNaN(d.getTime()) ? new Intl.DateTimeFormat('en-PK',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).format(d) + ' PKT' : 'Time unavailable';
                         if (!n.read) unread++;
                         html += `
-                            <div onclick="markNotificationRead('${doc.id}')" style="padding:10px 12px; border-radius:12px; margin-bottom:8px; cursor:pointer; background:${n.read ? 'rgba(255,255,255,0.03)' : 'rgba(14,165,233,0.14)'}; border:1px solid var(--border-color);">
+                            <div class="vp-notification-card ${n.read ? "is-read" : "is-unread"} ${notifStatusClass}" onclick="markNotificationRead('${doc.id}')">
                                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                                    <b style="font-size:12px; color:var(--text-main);">${n.title || "Notification"}</b>
-                                    <span style="font-size:9px; color:${n.read ? 'var(--text-muted)' : '#38bdf8'}; font-weight:800;">${n.read ? "READ" : "NEW"}</span>
+                                    <b class="vp-notification-title">${n.title || "Notification"}</b>
+                                    <span class="vp-notification-read-state">${n.read ? "READ" : "NEW"}</span>
                                 </div>
-                                <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">${n.message || ""}</p>
-                                <time style="display:block;font-size:9px;color:var(--text-muted);margin-top:6px;">🕒 ${dateLabel}</time>
+                                <p class="vp-notification-message">${n.message || ""}</p>
+                                <time class="vp-notification-time">🕒 ${dateLabel}</time>
                             </div>`;
                     });
                     const badge = document.getElementById("notifUnreadBadge");
@@ -5545,9 +5547,10 @@ let cachedBonusHistoryLogs = [];
         function renderFilteredHistoryLogs(logsList) {
             let html = "";
             logsList.forEach(item => {
-                let statusColor = item.status === 'approved' ? '#10b981' : (item.status === 'rejected' ? '#ef4444' : '#eab308');
+                const normalizedStatus = String(item.status || 'pending').toLowerCase().replace(/[ _]+/g, '-');
+                const statusClass = /^(approved|complete|completed|success|successful|paid)$/.test(normalizedStatus) ? 'is-approved' : /^(rejected|declined|failed|cancelled|canceled)$/.test(normalizedStatus) ? 'is-rejected' : /^(processing|in-progress|reviewing)$/.test(normalizedStatus) ? 'is-processing' : 'is-pending';
                 let amountSign = item.type === 'debit' ? '-' : '+';
-                let amountColor = item.type === 'debit' ? '#ef4444' : '#10b981';
+                let amountClass = item.type === 'debit' ? 'is-debit' : 'is-credit';
                 const dt = item.ts ? new Date(item.ts) : null;
                 const dateLabel = dt && !isNaN(dt.getTime()) ? new Intl.DateTimeFormat('en-PK',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).format(dt) + ' PKT' : 'Date/time unavailable';
                 
@@ -5555,10 +5558,10 @@ let cachedBonusHistoryLogs = [];
                     <div>
                         <b style="font-size:13px; color:var(--text-main);">${item.title}</b>
                         <p style="font-size:10px; color:var(--text-muted); margin-top:2px;">${item.sub}</p>
-                        <span style="font-size:9px; color:${statusColor}; font-weight:700; text-transform:uppercase;">${item.status}</span>
+                        <span class="vp-transaction-status ${statusClass}">${String(item.status || "Pending").replace(/[-_]+/g, " ")}</span>
                         <time style="display:block;font-size:10px;color:var(--text-muted);margin-top:5px;">🕒 ${dateLabel}</time>
                     </div>
-                    <b style="color:${amountColor}; font-size:13px;">${amountSign}Rs. ${item.amount.toLocaleString()}</b>
+                    <b class="vp-transaction-amount ${amountClass}">${amountSign}Rs. ${Number(item.amount || 0).toLocaleString()}</b>
                 </div>`;
             });
             document.getElementById('userHistoryRecordsList').innerHTML = html || "<p style='color:var(--text-muted); font-size:12px; text-align:center;'>No transaction history found.</p>";
@@ -13772,6 +13775,34 @@ html[data-theme="dark"] .vp-lucky-wheel-hub{background:#14283a!important;color:#
 }
 </style>
 
+
+<style id="vp-history-notification-status-colours-v23">
+html:not([data-theme="dark"]){--vp-status-success-bg:#e5f5ec;--vp-status-success-text:#145c38;--vp-status-success-border:#a9d9bd;--vp-status-danger-bg:#fdebed;--vp-status-danger-text:#982b35;--vp-status-danger-border:#efb8be;--vp-status-warning-bg:#fff4d9;--vp-status-warning-text:#79520a;--vp-status-warning-border:#e9d39b;--vp-status-info-bg:#e6f3fb;--vp-status-info-text:#175b83;--vp-status-info-border:#b6d8eb;--vp-status-neutral-bg:#edf2f6;--vp-status-neutral-text:#43596b;--vp-status-neutral-border:#cbd6df}
+html[data-theme="dark"]{--vp-status-success-bg:rgba(34,197,94,.16);--vp-status-success-text:#86efac;--vp-status-success-border:rgba(74,222,128,.38);--vp-status-danger-bg:rgba(239,68,68,.16);--vp-status-danger-text:#fca5a5;--vp-status-danger-border:rgba(248,113,113,.38);--vp-status-warning-bg:rgba(234,179,8,.16);--vp-status-warning-text:#fcd34d;--vp-status-warning-border:rgba(250,204,21,.38);--vp-status-info-bg:rgba(56,189,248,.16);--vp-status-info-text:#7dd3fc;--vp-status-info-border:rgba(56,189,248,.38);--vp-status-neutral-bg:rgba(148,163,184,.14);--vp-status-neutral-text:#cbd5e1;--vp-status-neutral-border:rgba(148,163,184,.3)}
+html body #pageHistory .vp-transaction-status,html body #notificationsInboxModal .vp-notification-read-state{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:max-content!important;max-width:100%!important;padding:3px 8px!important;border:1px solid var(--vp-status-neutral-border)!important;border-radius:999px!important;background:var(--vp-status-neutral-bg)!important;color:var(--vp-status-neutral-text)!important;font-size:9px!important;font-weight:800!important;line-height:1.35!important;letter-spacing:.25px!important;text-transform:uppercase!important;white-space:nowrap!important}
+html body #pageHistory .vp-transaction-status.is-approved,html body #notificationsInboxModal .vp-notification-card.is-approved .vp-notification-read-state{background:var(--vp-status-success-bg)!important;color:var(--vp-status-success-text)!important;border-color:var(--vp-status-success-border)!important}
+html body #pageHistory .vp-transaction-status.is-rejected,html body #notificationsInboxModal .vp-notification-card.is-rejected .vp-notification-read-state{background:var(--vp-status-danger-bg)!important;color:var(--vp-status-danger-text)!important;border-color:var(--vp-status-danger-border)!important}
+html body #pageHistory .vp-transaction-status.is-pending,html body #notificationsInboxModal .vp-notification-card.is-pending .vp-notification-read-state{background:var(--vp-status-warning-bg)!important;color:var(--vp-status-warning-text)!important;border-color:var(--vp-status-warning-border)!important}
+html body #pageHistory .vp-transaction-status.is-processing,html body #notificationsInboxModal .vp-notification-card.is-processing .vp-notification-read-state{background:var(--vp-status-info-bg)!important;color:var(--vp-status-info-text)!important;border-color:var(--vp-status-info-border)!important}
+html body #pageHistory .vp-transaction-amount{font-size:13px!important;font-weight:800!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+html body #pageHistory .vp-transaction-amount.is-credit{color:var(--vp-status-success-text)!important}
+html body #pageHistory .vp-transaction-amount.is-debit{color:var(--vp-status-danger-text)!important}
+html body #notificationsInboxModal .vp-notification-card{display:block!important;padding:11px 12px!important;margin:0 0 9px!important;border:1px solid var(--vp-border)!important;border-left:3px solid var(--vp-status-neutral-border)!important;border-radius:12px!important;background:var(--vp-surface)!important;color:var(--vp-text)!important;cursor:pointer!important;transition:background .18s ease,border-color .18s ease!important}
+html body #notificationsInboxModal .vp-notification-card.is-unread{background:var(--vp-surface-soft)!important}
+html body #notificationsInboxModal .vp-notification-card.is-approved{border-left-color:var(--vp-status-success-text)!important}
+html body #notificationsInboxModal .vp-notification-card.is-rejected{border-left-color:var(--vp-status-danger-text)!important}
+html body #notificationsInboxModal .vp-notification-card.is-pending{border-left-color:var(--vp-status-warning-text)!important}
+html body #notificationsInboxModal .vp-notification-card.is-processing{border-left-color:var(--vp-status-info-text)!important}
+html body #notificationsInboxModal .vp-notification-title{font-size:12px!important;color:var(--vp-text)!important;font-weight:800!important;line-height:1.4!important}
+html body #notificationsInboxModal .vp-notification-message{font-size:11px!important;color:var(--vp-muted)!important;margin:5px 0 0!important;line-height:1.5!important;overflow-wrap:anywhere!important}
+html body #notificationsInboxModal .vp-notification-time{display:block!important;font-size:9px!important;color:var(--vp-muted)!important;margin-top:7px!important}
+html body #notificationsInboxModal .vp-notification-read-state{font-size:9px!important;color:var(--vp-muted)!important}
+html body #notificationsInboxModal .vp-notification-card.is-unread .vp-notification-read-state{background:var(--vp-status-info-bg)!important;color:var(--vp-status-info-text)!important;border-color:var(--vp-status-info-border)!important}
+html body #notificationsInboxModal .vp-notification-card.is-approved.is-unread .vp-notification-read-state{background:var(--vp-status-success-bg)!important;color:var(--vp-status-success-text)!important;border-color:var(--vp-status-success-border)!important}
+html body #notificationsInboxModal .vp-notification-card.is-rejected.is-unread .vp-notification-read-state{background:var(--vp-status-danger-bg)!important;color:var(--vp-status-danger-text)!important;border-color:var(--vp-status-danger-border)!important}
+html body #notificationsInboxModal .vp-notification-card.is-pending.is-unread .vp-notification-read-state{background:var(--vp-status-warning-bg)!important;color:var(--vp-status-warning-text)!important;border-color:var(--vp-status-warning-border)!important}
+html body #notificationsInboxModal .vp-notification-card.is-processing.is-unread .vp-notification-read-state{background:var(--vp-status-info-bg)!important;color:var(--vp-status-info-text)!important;border-color:var(--vp-status-info-border)!important}
+</style>
 </body>
 
 </html>
