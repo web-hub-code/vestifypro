@@ -12064,14 +12064,14 @@ html[data-theme="light"] .bottom-nav .nav-item.active{color:#087e78!important;ba
     var coin=document.getElementById("htCoinVisual");
     if(!coin) return;
     var observer=new MutationObserver(function(records){
-      if(records.some(function(r){return r.attributeName==="style" || r.attributeName==="class";})){
+      if(records.some(function(r){return r.attributeName==="style";})){
         coin.classList.remove("vp-coin-flipping");
         void coin.offsetWidth;
         coin.classList.add("vp-coin-flipping");
         window.setTimeout(function(){coin.classList.remove("vp-coin-flipping");},1050);
       }
     });
-    observer.observe(coin,{attributes:true,attributeFilter:["style","class"]});
+    observer.observe(coin,{attributes:true,attributeFilter:["style"]});
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",watchCoin,{once:true});
   else watchCoin();
