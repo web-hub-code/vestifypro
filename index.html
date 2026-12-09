@@ -155,7 +155,7 @@
         .wallet-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
         .wallet-sub-box { background: var(--bg-sub); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px 12px; }
 
-        .quick-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 16px 20px 16px; }
+        .quick-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 16px 20px 16px; }
         .action-btn { padding: 14px 8px; border-radius: 16px; font-size: 12px; font-weight: 700; color: var(--text-main); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: all 0.2s; background: var(--bg-card); border: 1px solid var(--border-color); }
         .action-btn i { font-size: 18px; }
         .btn-deposit { color: #10b981; }
@@ -1675,6 +1675,7 @@
             <button class="action-btn btn-deposit" onclick="openDepositModal()"><i class="fa-solid fa-wallet"></i>Deposit</button>
             <button class="action-btn btn-withdraw" onclick="openWithdrawModal()"><i class="fa-solid fa-money-bill-transfer"></i>Withdraw</button>
             <button class="action-btn btn-transfer" onclick="openTransferModal()"><i class="fa-solid fa-paper-plane"></i>Transfer</button>
+            <button class="action-btn btn-network" onclick="routeToView('pageAffiliate','nvAffiliate')"><i class="fa-solid fa-users"></i>My Network</button>
         </div>
 
 
