@@ -3322,13 +3322,36 @@ let cachedBonusHistoryLogs = [];
         function makeCasinoCardMarkup(card, compact = false) {
             const rank = String(card.label);
             const suit = String(card.suit);
+            const number = Number(rank);
+            const layouts = {
+                2:[[1,2,0],[5,2,180]],
+                3:[[1,2,0],[3,2,0],[5,2,180]],
+                4:[[1,1,0],[1,3,0],[5,1,180],[5,3,180]],
+                5:[[1,1,0],[1,3,0],[3,2,0],[5,1,180],[5,3,180]],
+                6:[[1,1,0],[1,3,0],[3,1,0],[3,3,180],[5,1,180],[5,3,180]],
+                7:[[1,1,0],[1,3,0],[2,2,0],[3,1,0],[3,3,180],[5,1,180],[5,3,180]],
+                8:[[1,1,0],[1,3,0],[2,2,0],[3,1,0],[3,3,180],[4,2,180],[5,1,180],[5,3,180]],
+                9:[[1,1,0],[1,3,0],[2,1,0],[2,3,0],[3,2,0],[4,1,180],[4,3,180],[5,1,180],[5,3,180]],
+                10:[[1,1,0],[1,3,0],[2,1,0],[2,3,0],[4,1,180],[4,3,180],[5,1,180],[5,3,180],[3,2,0],[3,2,180]]
+            };
+            let centerMarkup = "";
+            if (rank === "A") {
+                centerMarkup = `<div class="vp-playing-ace">${suit}</div>`;
+            } else if (layouts[number]) {
+                centerMarkup = `<div class="vp-playing-pips vp-playing-pips-${number}">${layouts[number].map(([row,col,rotation]) => `<span style="grid-row:${row};grid-column:${col};transform:rotate(${rotation}deg)">${suit}</span>`).join("")}</div>`;
+            } else {
+                centerMarkup = `<div class="vp-playing-court vp-playing-court-${rank}">
+                    <div class="vp-court-panel"><span class="vp-court-crown">♛</span><strong>${rank}</strong><span class="vp-court-suit">${suit}</span><span class="vp-court-flourish">❧</span></div>
+                    <div class="vp-court-divider"></div>
+                    <div class="vp-court-panel vp-court-panel-reversed"><span class="vp-court-crown">♛</span><strong>${rank}</strong><span class="vp-court-suit">${suit}</span><span class="vp-court-flourish">❧</span></div>
+                </div>`;
+            }
             return `<div class="card-3d-inner">
                 <div class="card-face-side card-face-back"><span class="card-back-mark">VP</span><i class="fa-solid fa-crown"></i></div>
-                <div class="card-face-side card-face-front ${card.color} vp-clean-casino-card">
-                    <span class="vp-clean-card-index vp-clean-card-index-top">${rank}<small>${suit}</small></span>
-                    <span class="vp-clean-card-center-rank">${rank}</span>
-                    <span class="vp-clean-card-center-suit">${suit}</span>
-                    <span class="vp-clean-card-index vp-clean-card-index-bottom">${rank}<small>${suit}</small></span>
+                <div class="card-face-side card-face-front ${card.color} vp-authentic-playing-card">
+                    <span class="vp-auth-card-index vp-auth-card-index-top">${rank}<small>${suit}</small></span>
+                    ${centerMarkup}
+                    <span class="vp-auth-card-index vp-auth-card-index-bottom">${rank}<small>${suit}</small></span>
                 </div>
             </div>`;
         }
@@ -15326,44 +15349,69 @@ window.selectStandardGameChip = function(inputId, amount, button) {
 
 
 
-<style id="vp-andar-bahar-clean-casino-card-style-v6">
-/* Match the clean card layout in the user's reference: corner indices + centered rank and suit. */
-#pageGamesHub #gamePaneAB .vp-clean-casino-card{
- position:absolute!important;inset:0!important;display:flex!important;
+
+<style id="vp-andar-bahar-authentic-playing-cards-v7">
+/* Authentic standard playing-card faces: corner indices, true pip counts, and mirrored court-card art. */
+#pageGamesHub #gamePaneAB .vp-authentic-playing-card{
+ position:absolute!important;inset:0!important;display:block!important;overflow:hidden!important;
+ box-sizing:border-box!important;border:1px solid #d7d3c9!important;border-radius:10px!important;
+ background:linear-gradient(145deg,#fff 0%,#fff 76%,#f5f2eb 100%)!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 4px 10px rgba(0,0,0,.22)!important;
+ color:#172638!important;
+}
+#pageGamesHub #gamePaneAB .vp-authentic-playing-card.card-red{color:#c92738!important}
+#pageGamesHub #gamePaneAB .vp-authentic-playing-card.card-black{color:#172638!important}
+#pageGamesHub #gamePaneAB .vp-auth-card-index{
+ position:absolute!important;z-index:4!important;display:flex!important;
  flex-direction:column!important;align-items:center!important;justify-content:center!important;
- gap:2px!important;overflow:hidden!important;box-sizing:border-box!important;
- padding:8px!important;border:2px solid #e4dfd2!important;border-radius:12px!important;
- background:linear-gradient(145deg,#fff 0%,#fff 72%,#f4f1e9 100%)!important;
- color:#182638!important;box-shadow:inset 0 0 0 1px #fff,0 5px 12px rgba(0,0,0,.22)!important;
+ width:17px!important;height:28px!important;gap:1px!important;padding:0!important;
+ font:900 13px/1 Georgia,'Times New Roman',serif!important;
 }
-#pageGamesHub #gamePaneAB .vp-clean-casino-card.card-red{color:#d3293c!important}
-#pageGamesHub #gamePaneAB .vp-clean-casino-card.card-black{color:#182638!important}
-#pageGamesHub #gamePaneAB .vp-clean-card-index{
- position:absolute!important;display:flex!important;flex-direction:column!important;
- align-items:center!important;justify-content:center!important;gap:1px!important;
- font-family:Georgia,'Times New Roman',serif!important;font-weight:900!important;
- font-size:12px!important;line-height:1!important;letter-spacing:-.3px!important;
-}
-#pageGamesHub #gamePaneAB .vp-clean-card-index small{
+#pageGamesHub #gamePaneAB .vp-auth-card-index small{
  font:900 12px/1 Georgia,'Times New Roman',serif!important;
 }
-#pageGamesHub #gamePaneAB .vp-clean-card-index-top{top:6px!important;left:6px!important}
-#pageGamesHub #gamePaneAB .vp-clean-card-index-bottom{
- right:6px!important;bottom:6px!important;transform:rotate(180deg)!important;
+#pageGamesHub #gamePaneAB .vp-auth-card-index-top{top:5px!important;left:5px!important}
+#pageGamesHub #gamePaneAB .vp-auth-card-index-bottom{right:5px!important;bottom:5px!important;transform:rotate(180deg)!important}
+#pageGamesHub #gamePaneAB .vp-playing-pips{
+ position:absolute!important;inset:17px 7px!important;z-index:2!important;
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(5,minmax(0,1fr))!important;
+ align-items:center!important;justify-items:center!important;
 }
-#pageGamesHub #gamePaneAB .vp-clean-card-center-rank{
- font-family:Georgia,'Times New Roman',serif!important;font-weight:900!important;
- font-size:27px!important;line-height:1!important;letter-spacing:-1px!important;
- text-shadow:0 1px 0 rgba(0,0,0,.08)!important;
+#pageGamesHub #gamePaneAB .vp-playing-pips span{
+ display:block!important;font:700 16px/1 Georgia,'Times New Roman',serif!important;
 }
-#pageGamesHub #gamePaneAB .vp-clean-card-center-suit{
- font-family:Georgia,'Times New Roman',serif!important;font-size:25px!important;
- line-height:1!important;margin-top:1px!important;
+#pageGamesHub #gamePaneAB .vp-playing-ace{
+ position:absolute!important;inset:19px 8px!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;
+ font:normal 54px/1 Georgia,'Times New Roman',serif!important;
 }
-#pageGamesHub #gamePaneAB #abJokerCardSlot .vp-clean-card-index{font-size:15px!important}
-#pageGamesHub #gamePaneAB #abJokerCardSlot .vp-clean-card-index small{font-size:14px!important}
-#pageGamesHub #gamePaneAB #abJokerCardSlot .vp-clean-card-center-rank{font-size:34px!important}
-#pageGamesHub #gamePaneAB #abJokerCardSlot .vp-clean-card-center-suit{font-size:31px!important}
+#pageGamesHub #gamePaneAB .vp-playing-court{
+ position:absolute!important;inset:18px 8px!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ border:2px double currentColor!important;border-radius:5px!important;
+ background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(125,100,65,.045) 5px 7px)!important;
+ overflow:hidden!important;
+}
+#pageGamesHub #gamePaneAB .vp-court-panel{
+ width:100%!important;flex:1 1 50%!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;gap:3px!important;
+ font-family:Georgia,'Times New Roman',serif!important;
+}
+#pageGamesHub #gamePaneAB .vp-court-panel strong{font-size:23px!important;font-weight:900!important;line-height:1!important}
+#pageGamesHub #gamePaneAB .vp-court-crown{font-size:14px!important}
+#pageGamesHub #gamePaneAB .vp-court-suit{font-size:19px!important}
+#pageGamesHub #gamePaneAB .vp-court-flourish{font-size:13px!important}
+#pageGamesHub #gamePaneAB .vp-court-divider{width:80%!important;border-top:1px solid currentColor!important;opacity:.55!important}
+#pageGamesHub #gamePaneAB .vp-court-panel-reversed{transform:rotate(180deg)!important}
+#pageGamesHub #gamePaneAB #abJokerCardSlot .vp-auth-card-index{font-size:15px!important;width:20px!important;height:32px!important}
+#pageGamesHub #gamePaneAB #abJokerCardSlot .vp-auth-card-index small{font-size:14px!important}
+#pageGamesHub #gamePaneAB #abJokerCardSlot .vp-playing-pips{inset:22px 9px!important}
+#pageGamesHub #gamePaneAB #abJokerCardSlot .vp-playing-pips span{font-size:20px!important}
+#pageGamesHub #gamePaneAB #abJokerCardSlot .vp-playing-ace{font-size:68px!important}
+#pageGamesHub #gamePaneAB #abJokerCardSlot .vp-playing-court{inset:22px 10px!important}
+#pageGamesHub #gamePaneAB #abJokerCardSlot .vp-court-panel strong{font-size:30px!important}
+#pageGamesHub #gamePaneAB #abJokerCardSlot .vp-court-suit{font-size:24px!important}
 #pageGamesHub #gamePaneAB .ab-cards-track .mini-deal-card{
  width:58px!important;min-width:58px!important;height:82px!important;
  flex:0 0 58px!important;border-radius:9px!important;overflow:visible!important;
@@ -15376,12 +15424,13 @@ window.selectStandardGameChip = function(inputId, amount, button) {
  padding:8px!important;box-sizing:border-box!important;
 }
 @media(max-width:380px){
- #pageGamesHub #gamePaneAB .vp-clean-card-index{font-size:10px!important}
- #pageGamesHub #gamePaneAB .vp-clean-card-index small{font-size:10px!important}
- #pageGamesHub #gamePaneAB .vp-clean-card-center-rank{font-size:23px!important}
- #pageGamesHub #gamePaneAB .vp-clean-card-center-suit{font-size:21px!important}
- #pageGamesHub #gamePaneAB #abJokerCardSlot .vp-clean-card-center-rank{font-size:30px!important}
- #pageGamesHub #gamePaneAB #abJokerCardSlot .vp-clean-card-center-suit{font-size:27px!important}
+ #pageGamesHub #gamePaneAB .vp-auth-card-index{font-size:11px!important;width:14px!important}
+ #pageGamesHub #gamePaneAB .vp-auth-card-index small{font-size:10px!important}
+ #pageGamesHub #gamePaneAB .vp-playing-pips{inset:15px 5px!important}
+ #pageGamesHub #gamePaneAB .vp-playing-pips span{font-size:12px!important}
+ #pageGamesHub #gamePaneAB .vp-playing-ace{font-size:45px!important}
+ #pageGamesHub #gamePaneAB .vp-court-panel strong{font-size:19px!important}
+ #pageGamesHub #gamePaneAB .vp-court-suit{font-size:15px!important}
  #pageGamesHub #gamePaneAB .ab-cards-track .mini-deal-card{width:54px!important;min-width:54px!important;height:76px!important;flex-basis:54px!important}
  #pageGamesHub #gamePaneAB .ab-cards-track{min-height:92px!important;height:92px!important}
 }
