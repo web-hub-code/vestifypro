@@ -4541,13 +4541,21 @@ let cachedBonusHistoryLogs = [];
                 triggerToastDisplay("Play Rs. 5,000 in games to unlock a free spin!");
                 return;
             }
+            const milestoneHint = document.querySelector("#aviatorMilestoneSpinModal p");
+            if (milestoneHint) milestoneHint.innerHTML = userWalletCurrency === "USDT"
+                ? 'Available Spins: <b id="milestoneModalSpinsCount" style="color:#10b981;">' + aviatorFreeSpinsAvailable + '</b> | Win up to <b>0.35 USDT</b> per spin!'
+                : 'Available Spins: <b id="milestoneModalSpinsCount" style="color:#10b981;">' + aviatorFreeSpinsAvailable + '</b> | Win up to <b>Rs. 100</b> per spin!';
+            const center = document.getElementById("milestoneWheelCenterText");
+            if (center) center.innerHTML = userWalletCurrency === "USDT" ? "0 - 0.35<br>USDT" : "0 - 100<br>PKR";
             refreshMilestoneModalButtons();
             openModal("aviatorMilestoneSpinModal");
         };
 
         function rollSingleSafeMilestoneReward() {
-            // Exact original company-safe bonus tiers & weights
-            const actualBonusTiers = [0, 5, 10, 15, 25, 40, 60, 80, 100];
+            // Keep PKR rewards unchanged; cap international promotional rewards at 0.35 USDT per spin.
+            const actualBonusTiers = userWalletCurrency === "USDT"
+                ? [0, 0.02, 0.04, 0.05, 0.09, 0.14, 0.21, 0.28, 0.35]
+                : [0, 5, 10, 15, 25, 40, 60, 80, 100];
             const weights = [10, 20, 22, 18, 12, 8, 5, 2, 1];
             let rand = Math.random() * 100, sum = 0, rewardAmount = 10;
             for (let i = 0; i < actualBonusTiers.length; i++) {
@@ -4572,7 +4580,7 @@ let cachedBonusHistoryLogs = [];
             for (let s = 0; s < spinsToUse; s++) {
                 const r = rollSingleSafeMilestoneReward();
                 totalReward += r;
-                breakdown.push(`Rs.${r}`);
+                breakdown.push(`${userWalletCurrency === "USDT" ? "USDT " : "Rs."}${r}`);
             }
 
             if (wheel) wheel.style.transform = spinAll ? "rotate(2520deg)" : "rotate(1800deg)";
@@ -4591,14 +4599,14 @@ let cachedBonusHistoryLogs = [];
                     balance: getTotalPlayableBalance()
                 }).then(() => {
                     const summaryMsg = spinsToUse > 1
-                        ? `Used ${spinsToUse} Spins! Won Total +Rs. ${totalReward.toLocaleString()} Bonus (${breakdown.slice(0, 6).join(", ")}${breakdown.length > 6 ? "..." : ""})`
-                        : `VIP Milestone Spin Won +Rs. ${totalReward.toLocaleString()} Bonus!`;
+                        ? `Used ${spinsToUse} Spins! Won Total +${userWalletCurrency === "USDT" ? "USDT " : "Rs. "}${totalReward.toLocaleString()} Bonus (${breakdown.slice(0, 6).join(", ")}${breakdown.length > 6 ? "..." : ""})`
+                        : `VIP Milestone Spin Won +${userWalletCurrency === "USDT" ? "USDT " : "Rs. "}${totalReward.toLocaleString()} Bonus!`;
                     triggerToastDisplay(summaryMsg);
                     if (typeof pushInAppNotification === "function") {
                         pushInAppNotification("VIP Milestone Spin Reward", summaryMsg, "promo");
                     }
                     if (wheel) wheel.style.transform = "rotate(0deg)";
-                    if (centerTxt) centerTxt.innerHTML = `100 - 50000<br>PKR`;
+                    if (centerTxt) centerTxt.innerHTML = userWalletCurrency === "USDT" ? `0 - 0.35<br>USDT` : `0 - 100<br>PKR`;
                     if (btn1) btn1.disabled = false;
                     if (btnAll) btnAll.disabled = false;
                     if (aviatorFreeSpinsAvailable <= 0) {
@@ -4687,6 +4695,23 @@ let cachedBonusHistoryLogs = [];
             setWalletText('hubSharedBalanceLbl', fmtTotal);
             setWalletText('avCashSubLbl', formatWalletMoney(cash));
             setWalletText('avBonusSubLbl', formatWalletMoney(bonus));
+            const checkinText = document.querySelector("#btnDailyCheckin")?.parentElement?.querySelector("p");
+            if (checkinText) checkinText.textContent = userWalletCurrency === "USDT"
+                ? "Claim free USDT 0.01 play bonus daily"
+                : "Claim free Rs. 5 PKR play bonus daily";
+            const wheelPrizes = userWalletCurrency === "USDT"
+                ? [0, 0.01, 0.01, 0, 0.02, 0.01, 0.03, 0, 0.02, 0.01]
+                : [5, 10, 4, 0, 10, 15, 20, 0, 12, 18];
+            const wheelPrefix = userWalletCurrency === "USDT" ? "USDT " : "Rs. ";
+            document.querySelectorAll("#vpLuckyWheelDisc .vp-lucky-wheel-label").forEach((label, index) => {
+                if (wheelPrizes[index] !== undefined) label.textContent = wheelPrefix + wheelPrizes[index];
+            });
+            const socialTaskText = document.querySelector("#btnFbTask")?.parentElement?.querySelector("p");
+            if (socialTaskText && !document.getElementById("btnFbTask")?.disabled) {
+                socialTaskText.textContent = userWalletCurrency === "USDT"
+                    ? "Follow page & earn USDT 0.01 play bonus"
+                    : "Follow page & earn Rs. 20 play bonus";
+            }
             if (typeof updateAviatorMilestoneUI === 'function') updateAviatorMilestoneUI();
         }
 
@@ -5533,16 +5558,31 @@ let cachedBonusHistoryLogs = [];
         };
 
         window.completeSocialTask = function(taskType) {
-            if(taskType === 'fb') {
-                db.collection("users").doc(currentUserId).update({
-                    bonusBalance: firebase.firestore.FieldValue.increment(20),
-                    balance: firebase.firestore.FieldValue.increment(20),
+            if (taskType !== "fb" || !currentUserId) return;
+            const userRef = db.collection("users").doc(currentUserId);
+            db.runTransaction(async tx => {
+                const userDoc = await tx.get(userRef);
+                if (!userDoc.exists) throw new Error("USER_NOT_FOUND");
+                const profile = userDoc.data() || {};
+                const currency = String(profile.walletCurrency || (profile.countryCode && profile.countryCode !== "PK" ? "USDT" : "PKR")).toUpperCase();
+                if (profile.completedFbTask) throw new Error("TASK_ALREADY_CLAIMED");
+                const amount = currency === "USDT" ? 0.01 : 20;
+                tx.update(userRef, {
+                    bonusBalance: firebase.firestore.FieldValue.increment(amount),
+                    balance: firebase.firestore.FieldValue.increment(amount),
                     completedFbTask: true
-                }).then(() => {
-                    triggerToastDisplay("Facebook Task Complete! +Rs. 20 Play Bonus Added.");
-                    pushInAppNotification("Social Task Bonus Credited", "Rs. 20 social task play bonus has been added to your bonus balance.", "bonus", {amount:20,transactionType:"social_bonus"});
                 });
-            }
+                return { amount, currency };
+            }).then(({amount, currency}) => {
+                const label = currency === "USDT" ? "USDT" : "Rs.";
+                triggerToastDisplay(`Facebook Task Complete! +${label} ${amount} Play Bonus Added.`);
+                pushInAppNotification("Social Task Bonus Credited", `${label} ${amount} social task play bonus has been added to your bonus balance.`, "bonus", {amount, currency, transactionType:"social_bonus"});
+                const taskText = document.querySelector("#btnFbTask")?.parentElement?.querySelector("p");
+                if (taskText) taskText.textContent = "Follow page & earn " + label + " " + amount + " play bonus";
+            }).catch(err => {
+                if (err.message === "TASK_ALREADY_CLAIMED") triggerToastDisplay("You have already claimed this task.");
+                else triggerToastDisplay("Unable to claim the Facebook task bonus.");
+            });
         };
 
         // Create one welcome notification for newly registered accounts only.
@@ -5729,9 +5769,16 @@ let cachedBonusHistoryLogs = [];
 
             db.runTransaction(async (tx) => {
                 const doc = await tx.get(codeRef);
+                const userDoc = await tx.get(userRef);
                 if (!doc.exists) throw new Error("INVALID_CODE");
+                if (!userDoc.exists) throw new Error("USER_NOT_FOUND");
                 const d = doc.data();
                 if (d.active === false) throw new Error("INACTIVE_CODE");
+                const profile = userDoc.data() || {};
+                const userCurrency = String(profile.walletCurrency || (profile.countryCode && profile.countryCode !== "PK" ? "USDT" : "PKR")).toUpperCase();
+                // Legacy gift codes without an explicit currency are PKR-only; never convert them into USDT.
+                const codeCurrency = String(d.currency || d.walletCurrency || "PKR").toUpperCase();
+                if (codeCurrency !== userCurrency) throw new Error("CURRENCY_MISMATCH");
 
                 const redeemedBy = d.redeemedBy || {};
                 if (redeemedBy[currentUserId]) throw new Error("ALREADY_CLAIMED_BY_USER");
@@ -5741,6 +5788,7 @@ let cachedBonusHistoryLogs = [];
                 if (maxRedemptions > 0 && count >= maxRedemptions) throw new Error("LIMIT_REACHED");
 
                 const bonusAmt = Number(d.amount || 0);
+                if (!Number.isFinite(bonusAmt) || bonusAmt <= 0) throw new Error("INVALID_AMOUNT");
                 tx.update(codeRef, {
                     [`redeemedBy.${currentUserId}`]: Date.now(),
                     redeemedCount: firebase.firestore.FieldValue.increment(1),
@@ -5751,17 +5799,20 @@ let cachedBonusHistoryLogs = [];
                     bonusBalance: firebase.firestore.FieldValue.increment(bonusAmt),
                     balance: firebase.firestore.FieldValue.increment(bonusAmt)
                 });
-                return bonusAmt;
-            }).then((bonusAmt) => {
-                triggerToastDisplay(`Gift Code Claimed! +Rs. ${bonusAmt} Play Bonus Added.`);
+                return { bonusAmt, userCurrency };
+            }).then(({bonusAmt, userCurrency}) => {
+                const currencyLabel = userCurrency === "USDT" ? "USDT" : "Rs.";
+                triggerToastDisplay(`Gift Code Claimed! +${currencyLabel} ${bonusAmt} Play Bonus Added.`);
                 document.getElementById('userGiftCodeInput').value = "";
-                pushInAppNotification("Promo Code Bonus Credited", `Added +Rs. ${bonusAmt} Play Bonus using code ${code}.`, "bonus", {amount:bonusAmt,transactionType:"promo_bonus"});
+                pushInAppNotification("Promo Code Bonus Credited", `Added +${currencyLabel} ${bonusAmt} Play Bonus using code ${code}.`, "bonus", {amount:bonusAmt,currency:userCurrency,transactionType:"promo_bonus"});
             }).catch((err) => {
                 const msgs = {
                     INVALID_CODE: "Invalid gift code.",
                     INACTIVE_CODE: "This promo code is disabled.",
                     ALREADY_CLAIMED_BY_USER: "You have already redeemed this promo code.",
-                    LIMIT_REACHED: "This promo code has reached its redemption limit."
+                    LIMIT_REACHED: "This promo code has reached its redemption limit.",
+                    CURRENCY_MISMATCH: "This gift code is not valid for your wallet currency.",
+                    INVALID_AMOUNT: "This gift code has an invalid reward amount."
                 };
                 triggerToastDisplay(msgs[err.message] || "Unable to redeem the gift code.");
             });
@@ -7040,14 +7091,21 @@ window.authenticateAdminSystemKey = function() {
   window.vpClaimDailyCashback = function () {
     const today = new Date().toISOString().slice(0, 10);
     if (VP.cashbackDate === today) return toast("Today's cashback already claimed.");
+    const isUsdt = typeof userWalletCurrency !== "undefined" && userWalletCurrency === "USDT";
+    // This legacy cashback tracker is browser-session-only and has no server-side loss ledger.
+    // Do not advertise or award it to international wallets until the backend can verify and credit it.
+    if (isUsdt) return toast("USDT cashback will be available after server-side loss tracking is enabled.");
     const rebate = Math.min(VP.maxPayoutCap, Math.round(VP.todayLoss * 0.10));
     if (rebate <= 0) return toast("No eligible net loss today for cashback.");
     VP.cashbackDate = today;
     VP.todayLoss = 0;
-    if (typeof window.userBonusBalance === "number") window.userBonusBalance += rebate;
+    if (typeof userBonusBalance === "number") {
+        userBonusBalance = Number((userBonusBalance + rebate).toFixed(2));
+        if (typeof updateWalletUI === "function") updateWalletUI();
+    }
     feedback("win");
     toast(`Claimed Rs. ${rebate} cashback into Bonus Balance!`);
-    window.vpPushNotification("Cashback Credited", `Rs. ${rebate} added to bonus balance.`);
+    window.vpPushNotification("Cashback Reward", `Rs. ${rebate} cashback reward calculated for today's eligible net loss.`);
   };
 
   window.vpQuickAdjustChip = function (game, mode) {
