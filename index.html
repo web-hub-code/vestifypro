@@ -15386,6 +15386,27 @@ window.selectStandardGameChip = function(inputId, amount, button) {
  #pageGamesHub :is(#gamePaneDT,#gamePaneAB) .ab-cards-track{min-height:92px!important;height:92px!important}
 }
 </style>
+
+/* VESTIFY PRO — PREMIUM RESPONSIVE UI POLISH
+   Visual-only layer: preserves existing markup and behavior. */
+:root{--vp-radius-card:20px;--vp-radius-control:13px;--vp-shadow-card:0 14px 36px rgba(2,8,23,.16);--vp-shadow-hover:0 20px 44px rgba(2,8,23,.24)}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+button,a,[role="button"],input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,.btn,.action-btn,.nav-item,.game-card,.plan-card,.wallet-card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background-color .2s ease,opacity .2s ease}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(56,189,248,.7)!important;outline-offset:3px!important}
+.vestify-header{backdrop-filter:blur(22px) saturate(150%)!important;-webkit-backdrop-filter:blur(22px) saturate(150%)!important}
+.app-view-page{width:min(100%,1480px)}
+:is(.wallet-card,.balance-card,.stat-card,.plan-card,.game-card,.feature-card,.auth-card,.profile-card,.dashboard-card){border-radius:var(--vp-radius-card)!important;box-shadow:var(--vp-shadow-card)}
+:is(.wallet-card,.balance-card,.stat-card,.plan-card,.game-card,.feature-card,.dashboard-card):hover{box-shadow:var(--vp-shadow-hover)}
+:is(input,select,textarea){border-radius:var(--vp-radius-control)!important;min-height:44px}
+:is(button,.btn,.action-btn){border-radius:var(--vp-radius-control);font-weight:750}
+img{max-width:100%;height:auto}
+@media(hover:hover) and (pointer:fine){:is(.game-card,.plan-card,.feature-card,.wallet-card):hover{transform:translateY(-3px)}:is(button,.btn,.action-btn):not(:disabled):hover{filter:brightness(1.06)}}
+@media(max-width:768px){body{padding-bottom:max(84px,env(safe-area-inset-bottom))}.app-view-page{padding:18px 14px calc(112px + env(safe-area-inset-bottom))!important}.brand-row{padding:10px 14px!important}:is(.wallet-card,.balance-card,.stat-card,.plan-card,.game-card,.feature-card,.dashboard-card){border-radius:17px!important}:is(button,.btn,.action-btn){min-height:42px}}
+@media(max-width:420px){.app-view-page{padding-left:12px!important;padding-right:12px!important}.brand-row{padding-left:12px!important;padding-right:12px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
 </body>
 
 </html>
