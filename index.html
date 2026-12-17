@@ -15436,3 +15436,82 @@ body{background-image:radial-gradient(ellipse at 12% 0%,rgba(32,132,255,.13),tra
 </body>
 
 </html>
+
+
+<style id="vp-neon-fusion-refinement">
+/* Finish the Neon Fusion system: consistent auth surface and intentional button hierarchy. */
+#authScreen{
+ background:radial-gradient(ellipse at 12% 8%,rgba(41,157,255,.20),transparent 38%),
+            radial-gradient(ellipse at 88% 18%,rgba(255,59,92,.17),transparent 34%),
+            linear-gradient(145deg,#080d19 0%,#0d1729 55%,#101327 100%)!important;
+ color:#f4f7ff!important;
+}
+#authScreen .auth-bg-overlay{
+ background:linear-gradient(180deg,rgba(8,13,25,.56),rgba(8,13,25,.88))!important;
+}
+#authScreen .auth-container{
+ background:linear-gradient(155deg,rgba(20,32,54,.97),rgba(12,21,39,.97))!important;
+ color:#f4f7ff!important;border:1px solid rgba(75,157,255,.30)!important;
+ box-shadow:0 24px 65px rgba(0,0,0,.42),0 0 28px rgba(41,157,255,.10)!important;
+}
+#authScreen :is(h1,h2,h3,h4,label,p,small){color:#f4f7ff}
+#authScreen :is(.auth-live-payout-strip,.auth-tabs,.auth-feature-pills .auth-pill-box){
+ background:rgba(30,52,82,.62)!important;color:#dceaff!important;
+ border-color:rgba(75,157,255,.26)!important;
+}
+#authScreen .auth-live-payout-strip{box-shadow:0 8px 22px rgba(0,0,0,.18)!important}
+#authScreen .auth-stats-bar{
+ background:linear-gradient(110deg,#bd294e,#7e315e 52%,#205fae)!important;
+ box-shadow:0 8px 22px rgba(32,95,174,.18)!important;
+}
+#authScreen .auth-pill-box b,#authScreen .auth-pill-box span{color:#dceaff!important}
+#authScreen .auth-promo-banner{
+ background:rgba(255,59,92,.10)!important;border:1px dashed rgba(255,113,136,.55)!important;
+ color:#ffb1bf!important;
+}
+#authScreen .auth-tabs{background:rgba(7,16,32,.72)!important}
+#authScreen .auth-tab-btn{background:transparent!important;color:#b6c7df!important;box-shadow:none!important}
+#authScreen .auth-tab-btn.active{
+ background:linear-gradient(110deg,#e9365a,#a83265 58%,#236fca)!important;color:#fff!important;
+ box-shadow:0 5px 16px rgba(230,54,90,.20)!important;
+}
+#authScreen .google-auth-btn{
+ background:rgba(255,255,255,.96)!important;color:#172338!important;
+ border-color:rgba(255,255,255,.38)!important;
+}
+#authScreen .modal-input,#authScreen input,#authScreen select{
+ background:rgba(5,13,27,.88)!important;color:#f4f7ff!important;
+ border:1px solid rgba(75,157,255,.32)!important;
+}
+#authScreen input::placeholder{color:#8fa4c2!important}
+
+/* Small utility and game controls stay calm; only primary actions get the neon gradient. */
+button:not(.btn):not(.buy-plan-btn):not(.vp-primary-btn):not(.auth-tab-btn.active):not(.plan-tab-trigger.active-tab):not(.game-hub-tab-btn.active):not(.aviator-subtab-btn.active){
+ background-image:none!important;
+}
+:is(.action-btn,.theme-toggle-btn,.aviator-icon-btn,.aviator-chip-btn,.game-hub-tab-btn,.plan-tab-trigger,.auth-tab-btn,.vp-icon-btn){
+ background-color:rgba(19,34,57,.92)!important;
+ color:#dceaff!important;border:1px solid rgba(67,145,232,.25)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+:is(.action-btn,.theme-toggle-btn,.aviator-icon-btn,.aviator-chip-btn,.game-hub-tab-btn,.plan-tab-trigger):hover{
+ border-color:rgba(255,113,136,.48)!important;
+}
+:is(.buy-plan-btn,.vp-primary-btn,.btn-primary,.auth-submit-btn){
+ background:linear-gradient(110deg,#ed3459 0%,#b83265 54%,#246fd0 100%)!important;
+ color:#fff!important;border:1px solid rgba(255,130,151,.38)!important;
+ box-shadow:0 7px 20px rgba(255,49,89,.16),0 5px 18px rgba(35,116,235,.14)!important;
+}
+:is(.plan-tab-trigger.active-tab,.game-hub-tab-btn.active,.aviator-subtab-btn.active){
+ background:linear-gradient(110deg,#e9365a,#a83265 58%,#236fca)!important;
+ color:#fff!important;border-color:rgba(112,171,255,.45)!important;
+}
+:is(.btn-deposit,.btn-withdraw,.btn-transfer){color:#dceaff!important}
+:is(.info-card,.history-card,.wallet-sub-box,.aviator-bet-card,.aviator-topbar,.spin-box-card){
+ border-color:rgba(67,145,232,.22)!important;
+}
+:focus-visible{outline:2px solid #63b7ff!important;outline-offset:2px!important}
+@media(prefers-reduced-motion:reduce){
+ :is(button,.btn,.action-btn,.game-card,.plan-card,.wallet-card){transition:none!important}
+}
+</style>
