@@ -4688,9 +4688,11 @@ let cachedBonusHistoryLogs = [];
             const formatWalletMoney = value => currencyPrefix + safeMoney(value);
             const fmtTotal = formatWalletMoney(total);
             const setWalletText = (id, value) => { const element = document.getElementById(id); if (element) element.textContent = value; };
-            setWalletText('assetDisplay', fmtTotal);
-            setWalletText('withdrawableBalanceDisplay', formatWalletMoney(cash));
-            setWalletText('bonusBalanceDisplay', formatWalletMoney(bonus));
+            // These three amounts sit inside markup that already owns the currency prefix.
+            // Keep their spans numeric-only so the international display guard cannot produce "$".
+            setWalletText('assetDisplay', safeMoney(total));
+            setWalletText('withdrawableBalanceDisplay', safeMoney(cash));
+            setWalletText('bonusBalanceDisplay', safeMoney(bonus));
             setWalletText('aviatorWalletBalanceLbl', fmtTotal);
             setWalletText('hubSharedBalanceLbl', fmtTotal);
             setWalletText('avCashSubLbl', formatWalletMoney(cash));
