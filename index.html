@@ -4695,6 +4695,12 @@ let cachedBonusHistoryLogs = [];
             setWalletText('hubSharedBalanceLbl', fmtTotal);
             setWalletText('avCashSubLbl', formatWalletMoney(cash));
             setWalletText('avBonusSubLbl', formatWalletMoney(bonus));
+            const socialTaskText = document.querySelector("#btnFbTask")?.parentElement?.querySelector("p");
+            if (socialTaskText && !document.getElementById("btnFbTask")?.disabled) {
+                socialTaskText.textContent = userWalletCurrency === "USDT"
+                    ? "Follow page & earn USDT 0.01 play bonus"
+                    : "Follow page & earn Rs. 20 play bonus";
+            }
             if (typeof updateAviatorMilestoneUI === 'function') updateAviatorMilestoneUI();
         }
 
@@ -7074,19 +7080,21 @@ window.authenticateAdminSystemKey = function() {
   window.vpClaimDailyCashback = function () {
     const today = new Date().toISOString().slice(0, 10);
     if (VP.cashbackDate === today) return toast("Today's cashback already claimed.");
-    const isUsdt = window.userWalletCurrency === "USDT";
-    const rawRebate = VP.todayLoss * 0.10;
-    const rebate = isUsdt
-      ? Math.min(0.05, Math.floor(rawRebate * 100) / 100)
-      : Math.min(VP.maxPayoutCap, Math.round(rawRebate));
+    const isUsdt = typeof userWalletCurrency !== "undefined" && userWalletCurrency === "USDT";
+    // This legacy cashback tracker is browser-session-only and has no server-side loss ledger.
+    // Do not advertise or award it to international wallets until the backend can verify and credit it.
+    if (isUsdt) return toast("USDT cashback will be available after server-side loss tracking is enabled.");
+    const rebate = Math.min(VP.maxPayoutCap, Math.round(VP.todayLoss * 0.10));
     if (rebate <= 0) return toast("No eligible net loss today for cashback.");
     VP.cashbackDate = today;
     VP.todayLoss = 0;
-    if (typeof window.userBonusBalance === "number") window.userBonusBalance = Number((window.userBonusBalance + rebate).toFixed(2));
+    if (typeof userBonusBalance === "number") {
+        userBonusBalance = Number((userBonusBalance + rebate).toFixed(2));
+        if (typeof updateWalletUI === "function") updateWalletUI();
+    }
     feedback("win");
-    const currencyLabel = isUsdt ? "USDT" : "Rs.";
-    toast(`Claimed ${currencyLabel} ${rebate} cashback into Bonus Balance!`);
-    window.vpPushNotification("Cashback Reward", `${currencyLabel} ${rebate} cashback reward calculated for today's eligible net loss.`);
+    toast(`Claimed Rs. ${rebate} cashback into Bonus Balance!`);
+    window.vpPushNotification("Cashback Reward", `Rs. ${rebate} cashback reward calculated for today's eligible net loss.`);
   };
 
   window.vpQuickAdjustChip = function (game, mode) {
