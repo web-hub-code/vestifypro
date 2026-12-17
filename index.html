@@ -3042,6 +3042,28 @@
         window.vpChatGetDb = () => db;
         let userWithdrawableBalance = 0.00;
         let userBonusBalance = 0.00;
+        let userWalletCurrency = "PKR";
+        let userCountryCode = "PK";
+        let userCountryName = "Pakistan";
+        let walletCurrencyConfig = { PKR: { minBet: 10, maxBet: 50000, minDeposit: 200 }, USDT: { minBet: 1, maxBet: 500, minDeposit: 10 } };
+        function getWalletCurrencySymbol() { return userWalletCurrency === "USDT" ? "$" : "Rs. "; }
+        function getGameBetLimits() { const c = walletCurrencyConfig[userWalletCurrency] || walletCurrencyConfig.PKR; return { min: Number(c.minBet), max: Number(c.maxBet) }; }
+        function isValidGameBet(amount) { const l = getGameBetLimits(); return Number.isFinite(Number(amount)) && Number(amount) >= l.min && Number(amount) <= l.max; }
+        function applyWalletCurrencyToGameInputs() {
+            const l = getGameBetLimits();
+            ["aviatorBetAmountInput","aviatorBetAmountInput2","minesBetInput","mcBetInput","htBetInput","dtBetAmount","abBetAmount"].forEach(id => { const el = document.getElementById(id); if (!el) return; el.min = String(l.min); el.max = String(l.max); if (Number(el.value) < l.min || Number(el.value) > l.max) el.value = String(l.min); });
+            const input = document.getElementById("pkrDepositInput");
+            if (input) { input.min = String(walletCurrencyConfig[userWalletCurrency].minDeposit); input.placeholder = userWalletCurrency === "USDT" ? "Enter USDT amount (Min: $10)" : "Enter Amount in PKR (Min: 200)"; }
+        }
+        function loadWalletCurrencyConfig() {
+            db.collection("system_settings").doc("wallet_currency_config").onSnapshot(doc => {
+                if (!doc.exists) return;
+                const data = doc.data() || {};
+                ["PKR","USDT"].forEach(code => { const v = data[code]; if (!v || typeof v !== "object") return; const c = walletCurrencyConfig[code]; const minBet = Number(v.minBet), maxBet = Number(v.maxBet), minDeposit = Number(v.minDeposit); if (Number.isFinite(minBet) && minBet > 0) c.minBet = minBet; if (Number.isFinite(maxBet) && maxBet >= c.minBet) c.maxBet = maxBet; if (Number.isFinite(minDeposit) && minDeposit > 0) c.minDeposit = minDeposit; });
+                applyWalletCurrencyToGameInputs();
+            }, err => console.warn("Wallet currency settings unavailable; using defaults.", err));
+        }
+        loadWalletCurrencyConfig();
         let aviatorWagerProgress = 0.00;
         let aviatorFreeSpinsAvailable = 0;
 
@@ -3153,8 +3175,9 @@ let cachedBonusHistoryLogs = [];
                 triggerToastDisplay("Please sign in to play.");
                 return false;
             }
-            if (isNaN(amount) || amount < 10) {
-                triggerToastDisplay("Minimum bet is Rs. 10.");
+            if (!isValidGameBet(amount)) {
+                const l = getGameBetLimits();
+                triggerToastDisplay("Bet must be between " + getWalletCurrencySymbol() + l.min + " and " + getWalletCurrencySymbol() + l.max + ".");
                 return false;
             }
             if (amount > getTotalPlayableBalance()) {
@@ -3718,8 +3741,9 @@ let cachedBonusHistoryLogs = [];
             if (!minesState.active) {
                 const bet = parseFloat(document.getElementById("minesBetInput").value);
                 const mines = getSafeMinesCount(document.getElementById("minesCountSelect").value);
-                if (isNaN(bet) || bet < 10 || bet > 50000) {
-                    triggerToastDisplay("Bet must be between Rs. 10 and Rs. 50,000.");
+                if (!isValidGameBet(bet)) {
+                    const l = getGameBetLimits();
+                    triggerToastDisplay("Bet must be between " + getWalletCurrencySymbol() + l.min + " and " + getWalletCurrencySymbol() + l.max + ".");
                     return;
                 }
                 if (!placeSharedGameBet(bet)) return;
@@ -4143,8 +4167,9 @@ let cachedBonusHistoryLogs = [];
             const input = document.getElementById(panel === 1 ? "aviatorBetAmountInput" : "aviatorBetAmountInput2");
             const amount = parseFloat(input.value);
 
-            if (isNaN(amount) || amount < 10 || amount > 50000) {
-                if (!isAuto) triggerToastDisplay("Bet amount must be between PKR 10 and PKR 50,000.");
+            if (!isValidGameBet(amount)) {
+                const l = getGameBetLimits();
+                if (!isAuto) triggerToastDisplay("Bet amount must be between " + getWalletCurrencySymbol() + l.min + " and " + getWalletCurrencySymbol() + l.max + ".");
                 return false;
             }
             if (amount > getTotalPlayableBalance()) {
@@ -4849,6 +4874,10 @@ let cachedBonusHistoryLogs = [];
                         triggerToastDisplay("Account is blocked by admin.");
                         return;
                     }
+                    userWalletCurrency = d.walletCurrency === "USDT" ? "USDT" : "PKR";
+                    userCountryCode = d.countryCode || (userWalletCurrency === "PKR" ? "PK" : "");
+                    userCountryName = d.countryName || (userWalletCurrency === "PKR" ? "Pakistan" : "International");
+                    applyWalletCurrencyToGameInputs();
 
                     if (d.withdrawableBalance === undefined && d.bonusBalance === undefined) {
                         userWithdrawableBalance = d.balance || 0.00;
@@ -8371,8 +8400,9 @@ window.authenticateAdminSystemKey = function() {
         }
         const betInput = document.getElementById("mcBetInput");
         const bet = parseFloat(betInput ? betInput.value : "50");
-        if (isNaN(bet) || bet < 10 || bet > 50000) {
-            if (typeof triggerToastDisplay === "function") triggerToastDisplay("Bet must be between Rs. 10 and Rs. 50,000.");
+        if (!isValidGameBet(bet)) {
+            const l = getGameBetLimits();
+            if (typeof triggerToastDisplay === "function") triggerToastDisplay("Bet must be between " + getWalletCurrencySymbol() + l.min + " and " + getWalletCurrencySymbol() + l.max + ".");
             return;
         }
         if (typeof placeSharedGameBet === "function" && !placeSharedGameBet(bet)) {
@@ -10598,10 +10628,9 @@ window.authenticateAdminSystemKey = function() {
 
     const inputEl = document.getElementById("mcBetInput");
     const amt = parseFloat(inputEl ? inputEl.value : "0");
-    if (isNaN(amt) || amt < 10 || amt > 50000) {
-      if (typeof triggerToastDisplay === "function") {
-        triggerToastDisplay("Bet amount Rs. 10 se Rs. 50,000 ke darmiyan rakhein.");
-      }
+    if (!isValidGameBet(amt)) {
+      const l = getGameBetLimits();
+      if (typeof triggerToastDisplay === "function") triggerToastDisplay("Bet amount " + getWalletCurrencySymbol() + l.min + " se " + getWalletCurrencySymbol() + l.max + " ke darmiyan rakhein.");
       return;
     }
 
