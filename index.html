@@ -7595,7 +7595,7 @@ window.authenticateAdminSystemKey = function() {
         const index = Number(optionIndex);
         if (!Number.isInteger(index) || index < 0 || index >= options.length) throw new Error("INVALID_OPTION");
         const votes = d.votes || {};
-        if (votes[currentUserId]) throw new Error("ALREADY_VOTED");
+        if (Object.prototype.hasOwnProperty.call(votes,currentUserId)) throw new Error("ALREADY_VOTED");
         const counts = d.voteCounts || {};
         counts[String(index)] = (Number(counts[String(index)]) || 0) + 1;
         votes[currentUserId] = index;
