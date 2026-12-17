@@ -15860,6 +15860,126 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
 })();
 </script>
 
+<script>
+/* International display guard: keep Pakistan currency intact, present all international user-facing money labels in USD-style USDT notation. */
+(function () {
+  function isInternational() {
+    return String(window.userWalletCurrency || "PKR").toUpperCase() === "USDT";
+  }
+  function isExcluded(node) {
+    const el = node && (node.nodeType === 1 ? node : node.parentElement);
+    if (!el || !el.closest) return true;
+    if (el.closest("#authScreen")) return true; // Keep country choices (Pakistan — PKR) explicit during onboarding.
+    if (el.closest('[id^="admin" i], [id*="Admin"], .admin-panel, .admin-container')) return true;
+    if (el.closest("script, style, noscript")) return true;
+    return false;
+  }
+  function localize(value) {
+    if (!isInternational() || typeof value !== "string") return value;
+    return value
+      .replace(/\bPKR\s*(?=\d)/gi, "$")
+      .replace(/\bPKR\b/gi, "USDT")
+      .replace(/\bRs\.?\s*/gi, "$")
+      .replace(/\bUSDT\s+(?=[+\-]?\d)/gi, "$")
+      .replace(/\bRupees?\b/gi, "USDT");
+  }
+  function visit(root) {
+    if (!isInternational() || !root) return;
+    if (root.nodeType === 3) {
+      if (!isExcluded(root)) {
+        const next = localize(root.nodeValue);
+        if (next !== root.nodeValue) root.nodeValue = next;
+      }
+      return;
+    }
+    if (root.nodeType !== 1 && root !== document) return;
+    if (root.nodeType === 1 && isExcluded(root)) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (isExcluded(node)) continue;
+      const next = localize(node.nodeValue);
+      if (next !== node.nodeValue) node.nodeValue = next;
+    }
+    const elements = root.querySelectorAll ? root.querySelectorAll("*") : [];
+    for (const el of elements) {
+      if (isExcluded(el)) continue;
+      for (const attr of ["placeholder", "title", "aria-label"]) {
+        if (!el.hasAttribute(attr)) continue;
+        const oldValue = el.getAttribute(attr);
+        const nextValue = localize(oldValue);
+        if (nextValue !== oldValue) el.setAttribute(attr, nextValue);
+      }
+    }
+    if (root.nodeType === 1 && !isExcluded(root)) {
+      for (const attr of ["placeholder", "title", "aria-label"]) {
+        if (root.hasAttribute(attr)) {
+          const oldValue = root.getAttribute(attr), nextValue = localize(oldValue);
+          if (nextValue !== oldValue) root.setAttribute(attr, nextValue);
+        }
+      }
+    }
+  }
+  function refresh() { if (isInternational()) visit(document.body); }
+  const originalAlert = window.alert.bind(window);
+  const originalConfirm = window.confirm.bind(window);
+  const originalPrompt = window.prompt.bind(window);
+  window.alert = message => originalAlert(localize(String(message)));
+  window.confirm = message => originalConfirm(localize(String(message)));
+  window.prompt = (message, value) => originalPrompt(localize(String(message)), value);
+  if (document.body) {
+    refresh();
+    const observer = new MutationObserver(records => {
+      if (!isInternational()) return;
+      for (const record of records) {
+        if (record.type === "characterData") visit(record.target);
+        else if (record.type === "attributes") {
+          if (!isExcluded(record.target)) {
+            const oldValue = record.target.getAttribute(record.attributeName);
+            const nextValue = localize(oldValue);
+            if (nextValue !== oldValue) record.target.setAttribute(record.attributeName, nextValue);
+          }
+        } else {
+          for (const added of record.addedNodes) visit(added);
+        }
+      }
+    });
+    observer.observe(document.body, {subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","title","aria-label"]});
+  } else {
+    document.addEventListener("DOMContentLoaded", () => {
+      refresh();
+      const observer = new MutationObserver(records => {
+        if (!isInternational()) return;
+        for (const record of records) {
+          if (record.type === "characterData") visit(record.target);
+          else if (record.type === "attributes") {
+            if (!isExcluded(record.target)) {
+              const oldValue = record.target.getAttribute(record.attributeName);
+              const nextValue = localize(oldValue);
+              if (nextValue !== oldValue) record.target.setAttribute(record.attributeName, nextValue);
+            }
+          } else for (const added of record.addedNodes) visit(added);
+        }
+      });
+      observer.observe(document.body, {subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","title","aria-label"]});
+    }, {once:true});
+  }
+  // Currency is loaded asynchronously from the signed-in user's profile; refresh immediately when it changes.
+  let currency = window.userWalletCurrency || "PKR";
+  try {
+    Object.defineProperty(window, "userWalletCurrency", {
+      configurable: true,
+      enumerable: true,
+      get() { return currency; },
+      set(value) {
+        currency = value;
+        if (String(value).toUpperCase() === "USDT") setTimeout(refresh, 0);
+      }
+    });
+  } catch (e) {}
+  window.addEventListener("vp-wallet-currency-updated", refresh);
+})();
+</script>
 </body>
 
 </html>
