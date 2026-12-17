@@ -15987,3 +15987,99 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
 </body>
 
 </html>
+
+<style id="vp-mobile-node-card-compact-v1">
+/* Keep node cards compact and readable on narrow screens without changing desktop layout. */
+@media (max-width: 600px) {
+  html body #pageNodes .plan-card {
+    display: grid !important;
+    grid-template-columns: 54px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    column-gap: 10px !important;
+    row-gap: 7px !important;
+    min-width: 0 !important;
+    padding: 10px !important;
+    margin: 0 0 10px !important;
+    border-radius: 14px !important;
+  }
+  html body #pageNodes .plan-card > .plan-node-img {
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+    width: 54px !important;
+    height: 54px !important;
+    min-width: 54px !important;
+    border-radius: 11px !important;
+    object-fit: cover !important;
+  }
+  html body #pageNodes .plan-card > .plan-details {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    overflow-wrap: anywhere !important;
+  }
+  html body #pageNodes .plan-card .plan-details h4 {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    margin: 0 0 3px !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+  html body #pageNodes .plan-card .plan-details p {
+    margin: 2px 0 0 !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere !important;
+  }
+  html body #pageNodes .plan-card > .buy-plan-btn {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    justify-self: start !important;
+    width: auto !important;
+    min-width: 88px !important;
+    min-height: 32px !important;
+    padding: 6px 13px !important;
+    border-radius: 9px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  html body #pageNodes .plan-tabs-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    margin-inline: 10px !important;
+    padding: 4px !important;
+  }
+  html body #pageNodes .plan-tab-trigger {
+    min-width: 0 !important;
+    padding: 8px 4px !important;
+    text-align: center !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+  }
+}
+@media (max-width: 360px) {
+  html body #pageNodes .plan-card {
+    grid-template-columns: 48px minmax(0, 1fr) !important;
+    column-gap: 8px !important;
+    padding: 9px !important;
+  }
+  html body #pageNodes .plan-card > .plan-node-img {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+  }
+  html body #pageNodes .plan-card .plan-details h4 {
+    font-size: 12px !important;
+  }
+  html body #pageNodes .plan-card > .buy-plan-btn {
+    min-height: 30px !important;
+    padding: 5px 11px !important;
+  }
+}
+</style>
