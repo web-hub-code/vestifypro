@@ -3102,13 +3102,13 @@ let cachedBonusHistoryLogs = [];
         };
 
         const defaultNodesCatalog = [
-            { nodeId: "Pod Alpha-1", category: "normal", cost: 200, dailyYield: 16, duration: 30, imageUrl: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=120&auto=format&fit=crop&q=60" },
-            { nodeId: "Pod Alpha-2", category: "normal", cost: 500, dailyYield: 42, duration: 30, imageUrl: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=120&auto=format&fit=crop&q=60" },
-            { nodeId: "Pod Alpha-3", category: "normal", cost: 800, dailyYield: 70, duration: 30, imageUrl: "https://images.unsplash.com/photo-1563770660941-20978e870e26?w=120&auto=format&fit=crop&q=60" },
-            { nodeId: "Pod Alpha-4", category: "normal", cost: 1200, dailyYield: 105, duration: 30, imageUrl: "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?w=120&auto=format&fit=crop&q=60" },
-            { nodeId: "Rig Stratum-1", category: "special", cost: 4000, dailyYield: 380, duration: 30, imageUrl: "https://images.unsplash.com/photo-1640340434855-6084b1f4901c?w=120&auto=format&fit=crop&q=60" },
-            { nodeId: "Rig Stratum-2", category: "special", cost: 6000, dailyYield: 580, duration: 30, imageUrl: "https://images.unsplash.com/photo-1624996379697-f01d168b1a52?w=120&auto=format&fit=crop&q=60" },
-            { nodeId: "Matrix Overdrive-1", category: "offer", cost: 30000, dailyYield: 3400, duration: 30, imageUrl: "https://images.unsplash.com/photo-1639322537228-f710d846310a?w=120&auto=format&fit=crop&q=60" }
+            { nodeId: "Pod Alpha-1", category: "normal", currency: "PKR", isActive: true, sortOrder: 10, cost: 200, dailyYield: 16, duration: 30, imageUrl: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=120&auto=format&fit=crop&q=60" },
+            { nodeId: "Pod Alpha-2", category: "normal", currency: "PKR", isActive: true, sortOrder: 20, cost: 500, dailyYield: 42, duration: 30, imageUrl: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=120&auto=format&fit=crop&q=60" },
+            { nodeId: "Pod Alpha-3", category: "normal", currency: "PKR", isActive: true, sortOrder: 30, cost: 800, dailyYield: 70, duration: 30, imageUrl: "https://images.unsplash.com/photo-1563770660941-20978e870e26?w=120&auto=format&fit=crop&q=60" },
+            { nodeId: "Pod Alpha-4", category: "normal", currency: "PKR", isActive: true, sortOrder: 40, cost: 1200, dailyYield: 105, duration: 30, imageUrl: "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?w=120&auto=format&fit=crop&q=60" },
+            { nodeId: "Rig Stratum-1", category: "special", currency: "PKR", isActive: true, sortOrder: 50, cost: 4000, dailyYield: 380, duration: 30, imageUrl: "https://images.unsplash.com/photo-1640340434855-6084b1f4901c?w=120&auto=format&fit=crop&q=60" },
+            { nodeId: "Rig Stratum-2", category: "special", currency: "PKR", isActive: true, sortOrder: 60, cost: 6000, dailyYield: 580, duration: 30, imageUrl: "https://images.unsplash.com/photo-1624996379697-f01d168b1a52?w=120&auto=format&fit=crop&q=60" },
+            { nodeId: "Matrix Overdrive-1", category: "offer", currency: "PKR", isActive: true, sortOrder: 70, cost: 30000, dailyYield: 3400, duration: 30, imageUrl: "https://images.unsplash.com/photo-1639322537228-f710d846310a?w=120&auto=format&fit=crop&q=60" }
         ];
         let activeNodesMap = {};
 
@@ -4967,6 +4967,7 @@ let cachedBonusHistoryLogs = [];
                     userCountryCode = d.countryCode || (userWalletCurrency === "PKR" ? "PK" : "");
                     userCountryName = d.countryName || (userWalletCurrency === "PKR" ? "Pakistan" : "International");
                     applyWalletCurrencyToGameInputs();
+                    renderAllNodeCards();
 
                     if (d.withdrawableBalance === undefined && d.bonusBalance === undefined) {
                         userWithdrawableBalance = d.balance || 0.00;
@@ -5122,9 +5123,13 @@ let cachedBonusHistoryLogs = [];
                         activeNodesMap[id] = {
                             nodeId: id,
                             category: data.category || "normal",
-                            cost: Number(data.cost) || 200,
-                            dailyYield: Number(data.dailyYield) || 16,
-                            duration: Number(data.duration) || 30,
+                            currency: String(data.currency || "PKR").toUpperCase(),
+                            isActive: data.isActive !== false,
+                            sortOrder: Number.isFinite(Number(data.sortOrder)) ? Number(data.sortOrder) : 100,
+                            description: data.description || "",
+                            cost: Number.isFinite(Number(data.cost)) ? Number(data.cost) : 200,
+                            dailyYield: Number.isFinite(Number(data.dailyYield)) ? Number(data.dailyYield) : 16,
+                            duration: Number.isFinite(Number(data.duration)) ? Number(data.duration) : 30,
                             imageUrl: data.imageUrl || "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=120&auto=format&fit=crop&q=60"
                         };
                     }
@@ -5145,7 +5150,10 @@ let cachedBonusHistoryLogs = [];
             gSpec.innerHTML = "";
             gOffr.innerHTML = "";
 
-            Object.values(activeNodesMap).forEach(node => {
+            Object.values(activeNodesMap)
+              .filter(node => node.isActive !== false && String(node.currency || "PKR").toUpperCase() === userWalletCurrency)
+              .sort((a, b) => (Number(a.sortOrder ?? 100) - Number(b.sortOrder ?? 100)) || String(a.nodeId).localeCompare(String(b.nodeId)))
+              .forEach(node => {
                 const isSpec = node.category === "special";
                 const isOffr = node.category === "offer";
                 const borderClass = isSpec ? "special-border" : (isOffr ? "offer-border" : "");
@@ -5156,14 +5164,17 @@ let cachedBonusHistoryLogs = [];
                     ? `<i class="fa-solid fa-crown" style="color:#eab308; font-size:10px;"></i>`
                     : (isOffr ? `<i class="fa-solid fa-bolt-lightning" style="color:#a855f7; font-size:10px;"></i>` : `<i class="fa-solid fa-circle-check" style="color:#0ea5e9; font-size:10px;"></i>`);
 
+                const currencyLabel = node.currency === "USDT" ? "USDT" : "Rs.";
+                const safeNodeName = String(node.nodeId).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/</g, "&lt;");
                 const cardHtml = `<div class="plan-card ${borderClass}">
                     <img src="${node.imageUrl}" class="plan-node-img" alt="Node">
                     <div class="plan-details">
                         <h4>${node.nodeId} ${iconHtml}</h4>
-                        <p>Price: <b>Rs. ${node.cost.toLocaleString()}</b> | Daily: <span>Rs. ${node.dailyYield}/Day</span></p>
+                        <p>Price: <b>${currencyLabel} ${node.cost.toLocaleString()}</b> | Daily: <span>${currencyLabel} ${node.dailyYield}/Day</span></p>
+                        ${node.description ? `<p>${node.description}</p>` : ""}
                         <p style="color:var(--text-muted); font-size:10px;">Duration: ${node.duration} Days</p>
                     </div>
-                    <button class="buy-plan-btn" style="${btnStyle}" onclick="leaseHardwareNode('${node.nodeId.replace(/'/g, "\\'")}', ${node.cost}, ${node.dailyYield}, ${node.duration})">Activate</button>
+                    <button class="buy-plan-btn" style="${btnStyle}" onclick="leaseHardwareNode('${safeNodeName}', ${node.cost}, ${node.dailyYield}, ${node.duration}, '${node.currency}')">Activate</button>
                 </div>`;
 
                 if (isSpec) gSpec.innerHTML += cardHtml;
@@ -5172,7 +5183,16 @@ let cachedBonusHistoryLogs = [];
             });
         }
 
-        window.leaseHardwareNode = function(name, price, dailyProfitValue, durationDays = 30) {
+        window.leaseHardwareNode = function(name, price, dailyProfitValue, durationDays = 30, requestedCurrency = "PKR") {
+            const liveNode = activeNodesMap[name];
+            const nodeCurrency = String(liveNode?.currency || "PKR").toUpperCase();
+            if (!liveNode || liveNode.isActive === false || nodeCurrency !== userWalletCurrency || nodeCurrency !== String(requestedCurrency || "PKR").toUpperCase()) {
+                triggerToastDisplay("This node is unavailable for your wallet currency. Refresh and try again.");
+                return;
+            }
+            price = Number(liveNode.cost);
+            dailyProfitValue = Number(liveNode.dailyYield);
+            durationDays = Number(liveNode.duration);
             if(getTotalPlayableBalance() < price) {
                 triggerToastDisplay("Insufficient balance for this node.");
                 return;
@@ -5201,6 +5221,10 @@ let cachedBonusHistoryLogs = [];
                 cost: price,
                 dailyYield: dailyProfitValue,
                 durationDays: durationDays,
+                currency: nodeCurrency,
+                countryCode: userCountryCode || null,
+                countryName: userCountryName || null,
+                nodeSnapshot: { nodeId: name, category: liveNode.category || "normal", currency: nodeCurrency, cost: price, dailyYield: dailyProfitValue, durationDays: durationDays, imageUrl: liveNode.imageUrl || "", description: liveNode.description || "" },
                 timestamp: firebase.firestore.FieldValue.serverTimestamp()
             });
 
