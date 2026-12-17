@@ -5183,54 +5183,97 @@ let cachedBonusHistoryLogs = [];
             });
         }
 
+        const pendingNodePurchases = new Set();
+        function isExistingNodeLeaseStillActive(leaseData, nowMs) {
+            const duration = Math.max(1, Number(leaseData.durationDays) || 30);
+            const stamp = leaseData.timestamp;
+            let startMs = null;
+            if (stamp && typeof stamp.toDate === "function") startMs = stamp.toDate().getTime();
+            else if (stamp && Number.isFinite(Number(stamp.seconds))) startMs = Number(stamp.seconds) * 1000;
+            else if (stamp instanceof Date) startMs = stamp.getTime();
+            // An old record with no readable start date is treated as active to avoid an accidental duplicate sale.
+            if (!Number.isFinite(startMs)) return true;
+            return nowMs < startMs + duration * 24 * 60 * 60 * 1000;
+        }
+
         window.leaseHardwareNode = function(name, price, dailyProfitValue, durationDays = 30, requestedCurrency = "PKR") {
+            if (!currentUserId) {
+                triggerToastDisplay("Please sign in before purchasing a node.");
+                return;
+            }
             const liveNode = activeNodesMap[name];
             const nodeCurrency = String(liveNode?.currency || "PKR").toUpperCase();
             if (!liveNode || liveNode.isActive === false || nodeCurrency !== userWalletCurrency || nodeCurrency !== String(requestedCurrency || "PKR").toUpperCase()) {
                 triggerToastDisplay("This node is unavailable for your wallet currency. Refresh and try again.");
                 return;
             }
-            price = Number(liveNode.cost);
-            dailyProfitValue = Number(liveNode.dailyYield);
-            durationDays = Number(liveNode.duration);
-            if(getTotalPlayableBalance() < price) {
-                triggerToastDisplay("Insufficient balance for this node.");
-                return;
-            }
-            
-            let fromBonus = Math.min(userBonusBalance, price);
-            let fromWithdrawable = price - fromBonus;
-            userBonusBalance -= fromBonus;
-            userWithdrawableBalance -= fromWithdrawable;
+            if (pendingNodePurchases.has(name)) return;
+            pendingNodePurchases.add(name);
 
-            const operationalBatch = db.batch();
-            const userRef = db.collection("users").doc(currentUserId);
-            
-            operationalBatch.update(userRef, {
-                bonusBalance: userBonusBalance,
-                withdrawableBalance: userWithdrawableBalance,
-                balance: getTotalPlayableBalance(),
-                minersCount: totalActiveCoresCount + 1,
-                hasDepositedBefore: true
+            // Check every lease for this user so legacy and new PKR/USDT contracts follow the same expiry rule.
+            db.collection("leases").where("userId", "==", currentUserId).get().then(snapshot => {
+                const nowMs = Date.now();
+                let activeDuplicate = false;
+                snapshot.forEach(doc => {
+                    const lease = doc.data() || {};
+                    if (String(lease.planName || lease.nodeSnapshot?.nodeId || "") === String(name) &&
+                        isExistingNodeLeaseStillActive(lease, nowMs)) {
+                        activeDuplicate = true;
+                    }
+                });
+
+                if (activeDuplicate) {
+                    triggerToastDisplay("You already own this active node. You can purchase it again after your current lease expires. Please choose another node.");
+                    return;
+                }
+
+                // Re-read live admin values only after the duplicate-lease check.
+                price = Number(liveNode.cost);
+                dailyProfitValue = Number(liveNode.dailyYield);
+                durationDays = Number(liveNode.duration);
+                if (getTotalPlayableBalance() < price) {
+                    triggerToastDisplay("Insufficient balance for this node.");
+                    return;
+                }
+
+                let fromBonus = Math.min(userBonusBalance, price);
+                let fromWithdrawable = price - fromBonus;
+                userBonusBalance -= fromBonus;
+                userWithdrawableBalance -= fromWithdrawable;
+
+                const operationalBatch = db.batch();
+                const userRef = db.collection("users").doc(currentUserId);
+                operationalBatch.update(userRef, {
+                    bonusBalance: userBonusBalance,
+                    withdrawableBalance: userWithdrawableBalance,
+                    balance: getTotalPlayableBalance(),
+                    minersCount: totalActiveCoresCount + 1,
+                    hasDepositedBefore: true
+                });
+
+                const newLeaseRef = db.collection("leases").doc();
+                operationalBatch.set(newLeaseRef, {
+                    userId: currentUserId,
+                    planName: name,
+                    cost: price,
+                    dailyYield: dailyProfitValue,
+                    durationDays: durationDays,
+                    currency: nodeCurrency,
+                    countryCode: userCountryCode || null,
+                    countryName: userCountryName || null,
+                    nodeSnapshot: { nodeId: name, category: liveNode.category || "normal", currency: nodeCurrency, cost: price, dailyYield: dailyProfitValue, durationDays: durationDays, imageUrl: liveNode.imageUrl || "", description: liveNode.description || "" },
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                return operationalBatch.commit().then(() => {
+                    triggerToastDisplay(`Activated ${name} successfully! Daily profit goes to Withdrawable Cash.`);
+                });
+            }).catch(err => {
+                console.error("Node purchase validation failed:", err);
+                triggerToastDisplay("Could not verify your current node leases. Please try again.");
+            }).finally(() => {
+                pendingNodePurchases.delete(name);
             });
-
-            const newLeaseRef = db.collection("leases").doc();
-            operationalBatch.set(newLeaseRef, {
-                userId: currentUserId,
-                planName: name,
-                cost: price,
-                dailyYield: dailyProfitValue,
-                durationDays: durationDays,
-                currency: nodeCurrency,
-                countryCode: userCountryCode || null,
-                countryName: userCountryName || null,
-                nodeSnapshot: { nodeId: name, category: liveNode.category || "normal", currency: nodeCurrency, cost: price, dailyYield: dailyProfitValue, durationDays: durationDays, imageUrl: liveNode.imageUrl || "", description: liveNode.description || "" },
-                timestamp: firebase.firestore.FieldValue.serverTimestamp()
-            });
-
-            operationalBatch.commit().then(() => {
-                triggerToastDisplay(`Activated ${name} successfully! Daily profit goes to Withdrawable Cash.`);
-            }).catch(err => triggerToastDisplay(err.message || err));
         };
 
         /* =========================================================================
