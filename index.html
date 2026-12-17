@@ -4967,8 +4967,9 @@ let cachedBonusHistoryLogs = [];
                         document.getElementById('modalProfilePreviewImg').src = userProfilePicBase64;
                     }
 
-                    document.getElementById('lblTotalYieldGenerated').innerText = "Rs. " + (d.totalYieldEarned || 0.00).toLocaleString('en-US',{minimumFractionDigits:2});
-                    document.getElementById('lblMultiTierTotalEarning').innerText = (d.multiTierEarned || 0.00).toLocaleString('en-US',{minimumFractionDigits:2});
+                    const profileCurrencyPrefix = userWalletCurrency === "USDT" ? "USDT " : "Rs. ";
+                    document.getElementById('lblTotalYieldGenerated').innerText = profileCurrencyPrefix + (d.totalYieldEarned || 0.00).toLocaleString('en-US',{minimumFractionDigits:2});
+                    document.getElementById('lblMultiTierTotalEarning').innerText = profileCurrencyPrefix + (d.multiTierEarned || 0.00).toLocaleString('en-US',{minimumFractionDigits:2});
 
                     let calculatedLevel = "Level 1 Member";
                     if(totalActiveCoresCount >= 10 || getTotalPlayableBalance() >= 20000) calculatedLevel = "Diamond VIP Tier";
