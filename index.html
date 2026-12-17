@@ -3043,7 +3043,7 @@
         window.vpChatGetDb = () => db;
         let userWithdrawableBalance = 0.00;
         let userBonusBalance = 0.00;
-        let userWalletCurrency = "PKR";
+        window.userWalletCurrency = "PKR";
         let userCountryCode = "PK";
         let userCountryName = "Pakistan";
         let walletCurrencyConfig = { PKR: { minBet: 10, maxBet: 50000, minDeposit: 200 }, USDT: { minBet: 1, maxBet: 500, minDeposit: 10 } };
@@ -15749,12 +15749,12 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
       if (!isUsdt()) {
         const inputId = buttons[0]?.getAttribute("onclick")?.match(/selectStandardGameChip\('([^']+)'/)?.[1];
         const pkr = inputId === "minesBetInput" ? [10,50,100,500,1000,5000] : [10,50,100,500,1000,5000];
-        buttons.forEach((b,i) => { if (pkr[i] != null) { b.textContent = pkr[i] >= 1000 ? (pkr[i]/1000)+"K" : String(pkr[i]); } });
+        buttons.forEach((b,i) => { if (pkr[i] != null) { { const label=pkr[i] >= 1000 ? (pkr[i]/1000)+"K" : String(pkr[i]); if(b.textContent!==label)b.textContent=label; } } });
         return;
       }
       buttons.forEach((b,i) => {
         if (usdtChips[i] == null) return;
-        b.textContent = "$" + usdtChips[i];
+        { const label="$" + usdtChips[i]; if(b.textContent!==label)b.textContent=label; }
         b.dataset.vpUsdtAmount = String(usdtChips[i]);
       });
     });
@@ -15764,7 +15764,7 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
       buttons.forEach((b,i)=>{
         const amount=isUsdt()?usdtChips[i]:[10,50,100,500,1000,5000][i];
         if(amount==null)return;
-        b.textContent=isUsdt()?"$"+amount:(amount>=1000?(amount/1000)+"K":String(amount));
+        { const label=isUsdt()?"$"+amount:(amount>=1000?(amount/1000)+"K":String(amount)); if(b.textContent!==label)b.textContent=label; }
         b.dataset.vpChipAmount=String(amount);
       });
       if(state && isUsdt() && !state.__vpCurrencyAdjusted){state.selectedChip=1;state.__vpCurrencyAdjusted=true;}
@@ -15772,16 +15772,16 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
     });
     document.querySelectorAll("#pageAviator .aviator-panels-grid .aviator-quick-grid").forEach(grid=>{
       const buttons=Array.from(grid.querySelectorAll("button"));
-      buttons.slice(0,4).forEach((b,i)=>{ if(isUsdt()){b.textContent="$"+usdtAviatorChips[i];b.dataset.vpQuickAmount=String(usdtAviatorChips[i]);} });
+      buttons.slice(0,4).forEach((b,i)=>{ if(isUsdt()){const amount=usdtAviatorChips[i];const label="$"+amount;if(b.textContent!==label)b.textContent=label;const panel=b.closest("#aviatorPanelCard1")?1:2;b.setAttribute("onclick","setAviatorQuickBet("+panel+", "+amount+")");b.dataset.vpQuickAmount=String(amount);} });
     });
     const topup=document.querySelector("#aviatorTopUpPromptBox p");
     const deposit=document.querySelector("#aviatorTopUpPromptBox button");
-    if(topup)topup.textContent=isUsdt()?"Insufficient USDT balance for this bet amount.":"Insufficient PKR balance for this bet amount.";
-    if(deposit)deposit.textContent=isUsdt()?"Deposit USDT Funds":"Deposit PKR Funds";
+    if(topup){const label=isUsdt()?"Insufficient USDT balance for this bet amount.":"Insufficient PKR balance for this bet amount.";if(topup.textContent!==label)topup.textContent=label;}
+    if(deposit){const label=isUsdt()?"Deposit USDT Funds":"Deposit PKR Funds";if(deposit.textContent!==label)deposit.textContent=label;}
     const chipCaptions=document.querySelectorAll(".vp-chip-caption");
-    chipCaptions.forEach(el=>el.textContent=isUsdt()?"SELECT USDT BET":"SELECT BET");
+    chipCaptions.forEach(el=>{const label=isUsdt()?"SELECT USDT BET":"SELECT BET";if(el.textContent!==label)el.textContent=label;});
     const dtCaption=document.querySelector("#gamePaneDT [style*='SELECT CHIP']");
-    if(dtCaption)dtCaption.textContent=isUsdt()?"SELECT CHIP (MIN $1)":"SELECT CHIP (MIN RS. 10)";
+    if(dtCaption){const label=isUsdt()?"SELECT CHIP (MIN $1)":"SELECT CHIP (MIN RS. 10)";if(dtCaption.textContent!==label)dtCaption.textContent=label;}
     const zeroLabels=["htBetLblHead","htBetLblTail","dtBetLblDragon","dtBetLblTie","dtBetLblTiger","abBetLblAndar","abBetLblBahar"];
     zeroLabels.forEach(id=>{const el=document.getElementById(id);if(el && /^(Rs\.|\$)\s*0(?:\.0+)?$/.test(el.textContent.trim()))el.textContent=symbol()+"0";});
   }
@@ -15858,11 +15858,7 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
   });
   function start(){
     refreshCurrencyGameUI();
-    if(typeof MutationObserver!=="undefined"){
-      const observer=new MutationObserver(()=>{if(!window.__vpCurrencyUiRefresh){window.__vpCurrencyUiRefresh=true;requestAnimationFrame(()=>{window.__vpCurrencyUiRefresh=false;refreshCurrencyGameUI();});}});
-      observer.observe(document.getElementById("pageGamesHub")||document.body,{childList:true,subtree:true});
-    }
-    setInterval(()=>{if(isUsdt())refreshCurrencyGameUI();},1200);
+    setInterval(refreshCurrencyGameUI,1200);
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
   window.addEventListener("vp-wallet-currency-updated",refreshCurrencyGameUI);
