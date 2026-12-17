@@ -4732,7 +4732,10 @@ let cachedBonusHistoryLogs = [];
         let pendingCountryUser = null;
         window.requireOneTimeCountrySelection = function(user, profileData) {
             const data = profileData || {};
-            if (data.countryCode || data.walletCurrency) return false;
+            if (data.countryCode) {
+                if (!data.walletCurrency) db.collection('users').doc(user.uid).set({ walletCurrency: data.countryCode === 'PK' ? 'PKR' : 'USDT', countryName: data.countryName || data.countryCode }, { merge: true });
+                return false;
+            }
             pendingCountryUser = user;
             const screen = document.getElementById('authScreen');
             const label = document.getElementById('vpAuthCountryLabel');
@@ -4753,7 +4756,7 @@ let cachedBonusHistoryLogs = [];
             const select = document.getElementById('authCountrySelect');
             const code = select ? select.value : '';
             if (!pendingCountryUser || !code) { triggerToastDisplay('Please select your country.'); return; }
-            const name = select.selectedOptions[0]?.text.replace(/\\s+—\\s+PKR$/, '').replace(/\\s+\\(.*\\)$/, '') || code;
+            const name = select.selectedOptions[0]?.text.replace(/\s+—\s+PKR$/, '').replace(/\s+\(.*\)$/, '') || code;
             const currency = code === 'PK' ? 'PKR' : 'USDT';
             const user = pendingCountryUser;
             db.collection('users').doc(user.uid).set({ countryCode: code, countryName: name, walletCurrency: currency, currencySelectedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).then(() => {
