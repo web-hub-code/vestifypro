@@ -4780,7 +4780,8 @@ let cachedBonusHistoryLogs = [];
                 const save = document.getElementById('vpSaveCountryBtn'); if (save) save.style.display = 'none';
                 const submit = document.querySelector('.vp-auth-submit:not(#vpSaveCountryBtn)'); if (submit) submit.style.display = '';
                 const googleBtn = document.querySelector('[onclick*="executeGoogleAuthenticationLink"]'); if (googleBtn) googleBtn.style.display = '';
-                triggerToastDisplay('Country saved successfully!');
+                triggerToastDisplay('Country saved successfully! Reloading your account...');
+                window.location.reload();
             }).catch(err => triggerToastDisplay(err.message || 'Could not save country.'));
         };
 
