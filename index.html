@@ -15881,7 +15881,9 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
       .replace(/\bPKR\b/gi, "USDT")
       .replace(/\bRs\.?\s*/gi, "$")
       .replace(/\bUSDT\s+(?=[+\-]?\d)/gi, "$")
-      .replace(/\bRupees?\b/gi, "USDT");
+      .replace(/\bRupees?\b/gi, "USDT")
+      // Some legacy labels already contain a dollar sign after Rs./PKR; normalize repeated symbols.
+      .replace(/(?:\$\s*){2,}(?=[+\-]?(?:\d|[.,]\d))/g, "$");
   }
   function visit(root) {
     if (!isInternational() || !root) return;
