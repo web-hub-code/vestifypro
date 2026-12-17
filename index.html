@@ -15164,9 +15164,119 @@ html body .bottom-nav.vp-primary-bottom-nav .nav-item.active{
 }
 </style>
 
+
+<style id="vp-neon-fusion-secondary-screens-v1">
+/* Consistent premium surfaces for secondary screens; presentation only. */
+html body :is(#pageNodes,#pageMore,#pageGamesHub,#pageHistory,#pageAffiliate,#pageReferral,#pageLegalHub){
+  color:#edf4ff!important;
+}
+html body :is(#pageNodes,#pageMore,#pageGamesHub,#pageHistory,#pageAffiliate,#pageReferral,#pageLegalHub) .vp-more-page-head,
+html body :is(#pageNodes,#pageMore,#pageGamesHub,#pageHistory,#pageAffiliate,#pageReferral,#pageLegalHub) .section-title{
+  border-radius:18px!important;
+}
+html body .vp-more-page-head{
+  margin:14px 14px 12px!important;padding:18px 17px!important;
+  background:radial-gradient(ellipse at 100% 0%,rgba(48,143,255,.17),transparent 55%),linear-gradient(145deg,#172945,#101a2d)!important;
+  border:1px solid rgba(78,157,245,.28)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+html body .vp-more-page-head .vp-command-eyebrow{color:#7fd4ff!important;font-size:10px!important;letter-spacing:1.1px!important;font-weight:850!important}
+html body .vp-more-page-head h2{color:#f5f8ff!important;font-size:21px!important;font-weight:850!important;letter-spacing:-.35px!important}
+html body .vp-more-page-head p{color:#aebed5!important;font-size:12px!important;line-height:1.5!important}
+html body #pageNodes #vpNodesPageContent,
+html body #pageMore #vpMoreMovedFeatures{min-width:0!important}
+html body #pageMore .vp-more-page-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+  margin:12px 14px 18px!important;
+}
+html body #pageMore .vp-more-page-item{
+  min-height:88px!important;padding:14px 12px!important;border-radius:18px!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;
+  color:#e8f2ff!important;text-align:left!important;
+  background:linear-gradient(145deg,#182b48,#101b30)!important;
+  border:1px solid rgba(79,155,240,.27)!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.04)!important;
+}
+html body #pageMore .vp-more-page-item i{
+  width:38px!important;height:38px!important;display:grid!important;place-items:center!important;
+  border-radius:13px!important;color:#79ceff!important;font-size:17px!important;
+  background:rgba(51,139,225,.15)!important;border:1px solid rgba(91,174,255,.22)!important;
+}
+html body #pageGamesHub #vpGamesHubWalletCard{
+  border-radius:18px!important;border:1px solid rgba(77,157,244,.32)!important;
+  background:radial-gradient(ellipse at 100% 0%,rgba(41,148,255,.2),transparent 55%),linear-gradient(145deg,#172b48,#101b30)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.24)!important;padding:14px!important;margin:12px 0!important;
+}
+html body #pageGamesHub .games-hub-tabs{
+  display:flex!important;gap:7px!important;padding:5px!important;margin:8px 0 12px!important;
+  overflow-x:auto!important;border-radius:16px!important;background:#0d1729!important;
+  border:1px solid rgba(76,145,221,.2)!important;
+}
+html body #pageGamesHub .game-hub-tab-btn{
+  flex:0 0 auto!important;min-width:76px!important;border-radius:12px!important;
+  background:rgba(31,48,73,.72)!important;border:1px solid rgba(87,143,207,.18)!important;
+  color:#b8c8df!important;
+}
+html body #pageGamesHub .game-hub-tab-btn.active{
+  color:#eaf7ff!important;background:linear-gradient(145deg,rgba(34,139,220,.32),rgba(255,58,105,.13))!important;
+  border-color:rgba(92,177,255,.42)!important;box-shadow:0 0 18px rgba(45,143,231,.13)!important;
+}
+html body #pageGamesHub .game-module-pane{
+  border-radius:20px!important;border:1px solid rgba(77,148,226,.24)!important;
+  background:linear-gradient(150deg,#152640,#0f192b)!important;
+  box-shadow:0 14px 32px rgba(0,0,0,.24)!important;
+}
+html body #pageHistory #historySearchInput,
+html body #pageHistory .modal-input{
+  color:#edf4ff!important;background:#101d32!important;border:1px solid rgba(88,155,229,.3)!important;
+  border-radius:13px!important;min-height:44px!important;
+}
+html body #pageHistory .aviator-subtab-btn{
+  flex:0 0 auto!important;border-radius:999px!important;padding:9px 13px!important;
+  color:#b9c9df!important;background:#17263d!important;border:1px solid rgba(83,149,220,.24)!important;
+}
+html body #pageHistory .aviator-subtab-btn.active{
+  color:#fff!important;background:linear-gradient(100deg,#176fae,#573b82)!important;
+  border-color:rgba(100,185,255,.5)!important;
+}
+html body #pageHistory .history-card,
+html body #pageHistory .info-card,
+html body .plan-card,
+html body #pageNodes .info-card{
+  border-radius:18px!important;border:1px solid rgba(77,148,226,.25)!important;
+  background:linear-gradient(150deg,#172943,#101b2e)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+html body .plan-card{overflow:hidden!important}
+html body .plan-card.active{border-color:rgba(255,78,119,.52)!important;box-shadow:0 12px 30px rgba(0,0,0,.25),0 0 20px rgba(255,64,109,.1)!important}
+html body .plan-tabs-row{
+  gap:7px!important;padding:5px!important;border-radius:15px!important;
+  background:#0d1729!important;border:1px solid rgba(77,145,219,.2)!important;
+}
+html body .plan-tab-trigger{
+  border-radius:11px!important;color:#b9c9df!important;background:transparent!important;
+}
+html body .plan-tab-trigger.active{
+  color:#f5f9ff!important;background:linear-gradient(100deg,rgba(31,139,220,.35),rgba(255,62,109,.17))!important;
+  box-shadow:inset 0 0 0 1px rgba(91,169,244,.3)!important;
+}
+html body :is(#pageNodes,#pageMore,#pageGamesHub,#pageHistory,#pageAffiliate,#pageReferral,#pageLegalHub) :is(button,.buy-plan-btn){
+  border-radius:12px!important;
+}
+html body :is(#pageNodes,#pageMore,#pageGamesHub,#pageHistory,#pageAffiliate,#pageReferral,#pageLegalHub) :is(input,textarea,select):focus-visible{
+  outline:2px solid #63c5ff!important;outline-offset:2px!important;
+}
+@media(max-width:390px){
+  html body .vp-more-page-head{margin:12px 11px 10px!important;padding:15px!important}
+  html body #pageMore .vp-more-page-grid{margin-inline:11px!important;gap:8px!important}
+  html body #pageMore .vp-more-page-item{min-height:78px!important;padding:11px 9px!important}
+  html body #pageGamesHub .games-hub-tabs{gap:5px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #pageMore .vp-more-page-item,html body #pageGamesHub .game-hub-tab-btn{transition:none!important;animation:none!important}
+}
+</style>
+
 </body>
 
 </html>
-
-
-
