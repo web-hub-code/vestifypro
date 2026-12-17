@@ -15779,7 +15779,7 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
     const dtCaption=document.querySelector("#gamePaneDT [style*='SELECT CHIP']");
     if(dtCaption){const label=isUsdt()?"SELECT CHIP (MIN $1)":"SELECT CHIP (MIN RS. 10)";if(dtCaption.textContent!==label)dtCaption.textContent=label;}
     const zeroLabels=["htBetLblHead","htBetLblTail","dtBetLblDragon","dtBetLblTie","dtBetLblTiger","abBetLblAndar","abBetLblBahar"];
-    zeroLabels.forEach(id=>{const el=document.getElementById(id);if(!el)return;const match=el.textContent.trim().match(/^(?:Rs\\.|\\$)\\s*(.*)$/);if(match){const label=symbol()+match[1];if(el.textContent!==label)el.textContent=label;}});
+    zeroLabels.forEach(id=>{const el=document.getElementById(id);if(!el)return;const match=el.textContent.trim().match(/^(?:Rs\.|\$)\s*(.*)$/);if(match){const label=symbol()+match[1];if(el.textContent!==label)el.textContent=label;}});
     updateMoneyLabels();
   }
   const originalStandard=window.selectStandardGameChip;
@@ -15841,7 +15841,7 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
   };
   function updateMoneyLabels(){
     const prefix=symbol();
-    ["mcBetLblJACKPOT_10X","mcBetLblTURBO_3X","mcBetLblSAFE_1X","htBetLblHead","htBetLblTail","dtBetLblDragon","dtBetLblTie","dtBetLblTiger","abBetLblAndar","abBetLblBahar"].forEach(id=>{const el=document.getElementById(id);if(!el)return;const match=el.textContent.trim().match(/^(?:Rs\\.|\\$)\\s*(.*)$/);if(match){const label=prefix+match[1];if(el.textContent!==label)el.textContent=label;}});
+    ["mcBetLblJACKPOT_10X","mcBetLblTURBO_3X","mcBetLblSAFE_1X","htBetLblHead","htBetLblTail","dtBetLblDragon","dtBetLblTie","dtBetLblTiger","abBetLblAndar","abBetLblBahar"].forEach(id=>{const el=document.getElementById(id);if(!el)return;const match=el.textContent.trim().match(/^(?:Rs\.|\$)\s*(.*)$/);if(match){const label=prefix+match[1];if(el.textContent!==label)el.textContent=label;}});
   }
   ["selectMcLane","placeHeadTailsBet"].forEach(name=>{
     const original=window[name];if(typeof original!=="function")return;
