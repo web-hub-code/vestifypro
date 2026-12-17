@@ -1200,6 +1200,7 @@
                         <option value="RU">Russia</option><option value="UA">Ukraine</option><option value="OTHER">Other country</option>
                     </select>
                 </div>
+                <button id="vpSaveCountryBtn" type="button" class="vp-auth-submit" style="display:none; margin:8px 0 14px;" onclick="savePendingUserCountry()">Save Country & Continue</button>
 
                 <label class="vp-auth-field-label" for="authEmail">Email address</label>
                 <div class="vp-auth-input-wrap">
@@ -4637,20 +4638,33 @@ let cachedBonusHistoryLogs = [];
             if (user) {
                 currentUserId = user.uid;
                 window.dispatchEvent(new Event("vpChatUserChanged"));
-                if (authEl) authEl.style.display = 'none';
-                if (showcaseEl) showcaseEl.style.display = 'none';
-                syncProfileRealtimeMetrics();
-                syncUserActiveLeasesList();
-                syncUserLedgerTracks();
-                syncUserSupportTickets();
-                listenToUserNotifications(user.uid);
-                ensureIncomingTransferNotifications(user.uid);
-                listenToUserTransactionEvents(user.uid);
-                initializeCountdownClockTicker();
-                updateLivePresenceActivity("Home View");
-                renderSavedPayoutAccountCard();
+                // Always check the saved profile on every authenticated session, including returning Google users and restored sessions.
+                db.collection("users").doc(user.uid).get().then(profileDoc => {
+                    if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
+                    const profile = profileDoc.exists ? (profileDoc.data() || {}) : {};
+                    if (requireOneTimeCountrySelection(user, profile)) {
+                        if (showcaseEl) showcaseEl.style.display = 'none';
+                        return;
+                    }
+                    if (authEl) authEl.style.display = 'none';
+                    if (showcaseEl) showcaseEl.style.display = 'none';
+                    syncProfileRealtimeMetrics();
+                    syncUserActiveLeasesList();
+                    syncUserLedgerTracks();
+                    syncUserSupportTickets();
+                    listenToUserNotifications(user.uid);
+                    ensureIncomingTransferNotifications(user.uid);
+                    listenToUserTransactionEvents(user.uid);
+                    initializeCountdownClockTicker();
+                    updateLivePresenceActivity("Home View");
+                    renderSavedPayoutAccountCard();
+                }).catch(err => {
+                    console.error("Could not verify saved country profile:", err);
+                    triggerToastDisplay("Unable to load your account profile. Please refresh and try again.");
+                });
             } else {
                 currentUserId = null;
+                pendingCountryUser = null;
                 window.dispatchEvent(new Event("vpChatUserChanged"));
                 if (authEl) authEl.style.display = 'flex';
                 if (showcaseEl) showcaseEl.style.display = 'block';
@@ -4662,15 +4676,17 @@ let cachedBonusHistoryLogs = [];
             const total = Number(getTotalPlayableBalance());
             const cash = Number(userWithdrawableBalance);
             const bonus = Number(userBonusBalance);
-            const fmtTotal = safeMoney(total);
+            const currencyPrefix = userWalletCurrency === "USDT" ? "USDT " : "Rs. ";
+            const formatWalletMoney = value => currencyPrefix + safeMoney(value);
+            const fmtTotal = formatWalletMoney(total);
             const setWalletText = (id, value) => { const element = document.getElementById(id); if (element) element.textContent = value; };
             setWalletText('assetDisplay', fmtTotal);
-            setWalletText('withdrawableBalanceDisplay', safeMoney(cash));
-            setWalletText('bonusBalanceDisplay', safeMoney(bonus));
+            setWalletText('withdrawableBalanceDisplay', formatWalletMoney(cash));
+            setWalletText('bonusBalanceDisplay', formatWalletMoney(bonus));
             setWalletText('aviatorWalletBalanceLbl', fmtTotal);
             setWalletText('hubSharedBalanceLbl', fmtTotal);
-            setWalletText('avCashSubLbl', (Number.isFinite(cash) ? cash : 0).toFixed(0));
-            setWalletText('avBonusSubLbl', (Number.isFinite(bonus) ? bonus : 0).toFixed(0));
+            setWalletText('avCashSubLbl', formatWalletMoney(cash));
+            setWalletText('avBonusSubLbl', formatWalletMoney(bonus));
             if (typeof updateAviatorMilestoneUI === 'function') updateAviatorMilestoneUI();
         }
 
@@ -4726,6 +4742,47 @@ let cachedBonusHistoryLogs = [];
             if (referralWrap) referralWrap.style.display = isRegister ? '' : 'none';
             if (rememberOption) rememberOption.style.display = isRegister ? 'none' : '';
             if (forgotLink) forgotLink.style.display = isRegister ? 'none' : '';
+        };
+
+        let pendingCountryUser = null;
+        window.requireOneTimeCountrySelection = function(user, profileData) {
+            const data = profileData || {};
+            if (data.countryCode) {
+                if (!data.walletCurrency) db.collection('users').doc(user.uid).set({ walletCurrency: data.countryCode === 'PK' ? 'PKR' : 'USDT', countryName: data.countryName || data.countryCode }, { merge: true });
+                return false;
+            }
+            pendingCountryUser = user;
+            const screen = document.getElementById('authScreen');
+            const label = document.getElementById('vpAuthCountryLabel');
+            const wrap = document.getElementById('vpAuthCountryWrap');
+            const save = document.getElementById('vpSaveCountryBtn');
+            if (screen) screen.style.display = 'flex';
+            if (label) { label.style.display = 'block'; label.textContent = 'Select your country (one-time setup)'; }
+            if (wrap) wrap.style.display = 'flex';
+            if (save) save.style.display = 'block';
+            const username = document.getElementById('authUsername'); if (username) username.style.display = 'none';
+            const usernameLabel = document.getElementById('vpAuthUsernameLabel'); if (usernameLabel) usernameLabel.style.display = 'none';
+            const submit = document.querySelector('.vp-auth-submit:not(#vpSaveCountryBtn)'); if (submit) submit.style.display = 'none';
+            const googleBtn = document.querySelector('[onclick*="executeGoogleAuthenticationLink"]'); if (googleBtn) googleBtn.style.display = 'none';
+            triggerToastDisplay('Please select your country once to finish setting up your account.');
+            return true;
+        };
+        window.savePendingUserCountry = function() {
+            const select = document.getElementById('authCountrySelect');
+            const code = select ? select.value : '';
+            if (!pendingCountryUser || !code) { triggerToastDisplay('Please select your country.'); return; }
+            const name = select.selectedOptions[0]?.text.replace(/\s+—\s+PKR$/, '').replace(/\s+\(.*\)$/, '') || code;
+            const currency = code === 'PK' ? 'PKR' : 'USDT';
+            const user = pendingCountryUser;
+            db.collection('users').doc(user.uid).set({ countryCode: code, countryName: name, walletCurrency: currency, currencySelectedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).then(() => {
+                pendingCountryUser = null;
+                const screen = document.getElementById('authScreen'); if (screen) screen.style.display = 'none';
+                const save = document.getElementById('vpSaveCountryBtn'); if (save) save.style.display = 'none';
+                const submit = document.querySelector('.vp-auth-submit:not(#vpSaveCountryBtn)'); if (submit) submit.style.display = '';
+                const googleBtn = document.querySelector('[onclick*="executeGoogleAuthenticationLink"]'); if (googleBtn) googleBtn.style.display = '';
+                triggerToastDisplay('Country saved successfully! Reloading your account...');
+                window.location.reload();
+            }).catch(err => triggerToastDisplay(err.message || 'Could not save country.'));
         };
 
         window.handleAuthAction = function() {
@@ -4791,7 +4848,8 @@ let cachedBonusHistoryLogs = [];
                                 auth.signOut();
                                 triggerToastDisplay("Account Blocked: Contact Support.");
                             } else {
-                                triggerToastDisplay("Logged In Successfully!");
+                                const profile = doc.exists ? (doc.data() || {}) : {};
+                                if (!requireOneTimeCountrySelection(cred.user, profile)) triggerToastDisplay("Logged In Successfully!");
                             }
                         });
                     })
@@ -4854,12 +4912,13 @@ let cachedBonusHistoryLogs = [];
                             triggerToastDisplay("Google Sign In Successful!");
                         });
                     } else {
-                        if(doc.data().isBlocked) {
+                        const existingProfile = doc.data() || {};
+                        if(existingProfile.isBlocked) {
                             auth.signOut();
                             triggerToastDisplay("Account Blocked.");
                             return;
                         }
-                        triggerToastDisplay("Welcome Back!");
+                        if (!requireOneTimeCountrySelection(user, existingProfile)) triggerToastDisplay("Welcome Back!");
                     }
                 });
             }).catch(err => triggerToastDisplay(err.message));
@@ -4876,7 +4935,10 @@ let cachedBonusHistoryLogs = [];
                         triggerToastDisplay("Account is blocked by admin.");
                         return;
                     }
-                    userWalletCurrency = d.walletCurrency === "USDT" ? "USDT" : "PKR";
+                    userWalletCurrency = d.walletCurrency === "USDT" || (d.walletCurrency !== "PKR" && !!d.countryCode && d.countryCode !== "PK") ? "USDT" : "PKR";
+                    if (!d.walletCurrency && d.countryCode) {
+                        db.collection("users").doc(currentUserId).set({ walletCurrency: userWalletCurrency }, { merge: true }).catch(err => console.error("Could not save derived wallet currency:", err));
+                    }
                     userCountryCode = d.countryCode || (userWalletCurrency === "PKR" ? "PK" : "");
                     userCountryName = d.countryName || (userWalletCurrency === "PKR" ? "Pakistan" : "International");
                     applyWalletCurrencyToGameInputs();
@@ -4905,8 +4967,9 @@ let cachedBonusHistoryLogs = [];
                         document.getElementById('modalProfilePreviewImg').src = userProfilePicBase64;
                     }
 
-                    document.getElementById('lblTotalYieldGenerated').innerText = "Rs. " + (d.totalYieldEarned || 0.00).toLocaleString('en-US',{minimumFractionDigits:2});
-                    document.getElementById('lblMultiTierTotalEarning').innerText = (d.multiTierEarned || 0.00).toLocaleString('en-US',{minimumFractionDigits:2});
+                    const profileCurrencyPrefix = userWalletCurrency === "USDT" ? "USDT " : "Rs. ";
+                    document.getElementById('lblTotalYieldGenerated').innerText = profileCurrencyPrefix + (d.totalYieldEarned || 0.00).toLocaleString('en-US',{minimumFractionDigits:2});
+                    document.getElementById('lblMultiTierTotalEarning').innerText = profileCurrencyPrefix + (d.multiTierEarned || 0.00).toLocaleString('en-US',{minimumFractionDigits:2});
 
                     let calculatedLevel = "Level 1 Member";
                     if(totalActiveCoresCount >= 10 || getTotalPlayableBalance() >= 20000) calculatedLevel = "Diamond VIP Tier";
