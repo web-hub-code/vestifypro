@@ -7655,7 +7655,7 @@ window.authenticateAdminSystemKey = function() {
                     </span>
                 </div>
                 ${m.text ? `<div class="vp-chat-body">${String(m.text || '').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}</div>` : ''}
-                ${m.imageUrl && /^https:\/\//i.test(String(m.imageUrl)) ? `<a href="${String(m.imageUrl).replace(/["'<>]/g,'')}" target="_blank" rel="noopener noreferrer"><img src="${String(m.imageUrl).replace(/["'<>]/g,'')}" alt="Community image" loading="lazy" style="display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin:8px 0;"></a>` : ''}
+                ${m.imageDataUrl && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(String(m.imageDataUrl)) ? `<img src="${m.imageDataUrl}" alt="Community image" loading="lazy" style="display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin:8px 0;">` : (m.imageUrl && /^https:\/\//i.test(String(m.imageUrl)) ? `<a href="${String(m.imageUrl).replace(/["<>]/g,"")}" target="_blank" rel="noopener noreferrer"><img src="${String(m.imageUrl).replace(/["<>]/g,"")}" alt="Community image" loading="lazy" style="display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin:8px 0;"></a>` : '')}
                 <div class="vp-chat-reactions">
                     ${["🔥", "❤️", "🚀", "👍", "😂"].map(em => {
                         const activeCls = (currentUserId && reacted[`${currentUserId}_${em}`]) ? "reacted-by-me" : "";
