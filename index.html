@@ -2941,7 +2941,7 @@
         <div class="modal-content" style="text-align:left;">
             <div class="close-modal-btn" onclick="closeModal('withdrawModal')">&times;</div>
             <h4 style="color:var(--text-main); text-align:center; margin-bottom:4px;">Request Withdrawal</h4>
-            <p style="font-size:11px; color:#10b981; text-align:center; margin-bottom:10px;">Withdrawable Balance: <b>Rs. <span id="modalWithdrawableBal">0.00</span></b></p>
+            <p style="font-size:11px; color:#10b981; text-align:center; margin-bottom:10px;">Withdrawable Balance: <b><span id="modalWithdrawCurrency">Rs.</span> <span id="modalWithdrawableBal">0.00</span></b></p>
 
             <label style="font-size:11px; color:var(--text-muted); font-weight:700;">Select Payment Method:</label>
             <select id="withdrawMethodSelect" class="modal-input" style="margin-top:4px;" onchange="toggleBankNameField()">
@@ -2953,7 +2953,7 @@
             <input type="text" id="withdrawBankName" class="modal-input" placeholder="Enter Bank Name (e.g. Meezan, HBL, SadaPay)" style="display:none;">
             <input type="text" id="withdrawTitle" class="modal-input" placeholder="Account Holder Name">
             <input type="text" id="withdrawNumber" class="modal-input" placeholder="Account Number / IBAN">
-            <input type="number" id="withdrawAmount" class="modal-input" placeholder="Withdraw Amount (Min: 100 PKR)" oninput="calculateWithdrawTaxPreview()">
+            <input type="number" id="withdrawAmount" class="modal-input" min="100" step="0.01" placeholder="Withdraw Amount (Min: 100 PKR)" oninput="calculateWithdrawTaxPreview()">
 
             <div style="background:var(--bg-sub); border:1px solid var(--border-color); border-radius:12px; padding:10px; margin-top:10px; font-size:11px;">
                 <div style="display:flex; justify-content:space-between; color:var(--text-muted);">
@@ -5474,14 +5474,21 @@ let cachedBonusHistoryLogs = [];
             const taxAmt = (amt * taxPct) / 100;
             const netAmt = Math.max(0, amt - taxAmt);
 
+            const currencyLabel = userWalletCurrency === "USDT" ? "USDT" : "Rs.";
             document.getElementById("withdrawDayLabel").innerText = isWeekend ? "Weekend (Sat/Sun)" : "Mon–Fri";
-            document.getElementById("withdrawTaxRateLbl").innerText = isWeekend ? "0% FREE!" : `${taxPct}% (Rs. ${taxAmt.toFixed(2)})`;
+            document.getElementById("withdrawTaxRateLbl").innerText = isWeekend ? "0% FREE!" : `${taxPct}% (${currencyLabel} ${taxAmt.toFixed(2)})`;
             document.getElementById("withdrawTaxRateLbl").style.color = isWeekend ? "#10b981" : "#eab308";
-            document.getElementById("withdrawNetPayoutLbl").innerText = `Rs. ${netAmt.toFixed(2)}`;
+            document.getElementById("withdrawNetPayoutLbl").innerText = `${currencyLabel} ${netAmt.toFixed(2)}`;
         };
 
         window.openWithdrawModal = function() {
+            const currencyLabel = userWalletCurrency === "USDT" ? "USDT" : "Rs.";
+            const minWithdrawal = userWalletCurrency === "USDT" ? 5 : 100;
+            document.getElementById("modalWithdrawCurrency").innerText = currencyLabel;
             document.getElementById("modalWithdrawableBal").innerText = userWithdrawableBalance.toLocaleString("en-US", { minimumFractionDigits: 2 });
+            const amountInput = document.getElementById("withdrawAmount");
+            amountInput.min = String(minWithdrawal);
+            amountInput.placeholder = `Withdraw Amount (Min: ${minWithdrawal} ${userWalletCurrency === "USDT" ? "USDT" : "PKR"})`;
             calculateWithdrawTaxPreview();
             openModal('withdrawModal');
         };
@@ -5495,7 +5502,10 @@ let cachedBonusHistoryLogs = [];
 
             if (method === "Bank Transfer" && !bankName) { triggerToastDisplay("Please enter your Bank Name."); return; }
             if (!title || !targetNo || isNaN(amt)) { triggerToastDisplay("Please fill all withdrawal fields."); return; }
-            if (amt < 100) { triggerToastDisplay("Minimum withdrawal limit is 100 PKR."); return; }
+            const isUsdtWithdrawal = userWalletCurrency === "USDT";
+            const minWithdrawal = isUsdtWithdrawal ? 5 : 100;
+            const currencyLabel = isUsdtWithdrawal ? "USDT" : "PKR";
+            if (amt < minWithdrawal) { triggerToastDisplay(`Minimum withdrawal limit is ${minWithdrawal} ${currencyLabel}.`); return; }
             if (amt > userWithdrawableBalance) { triggerToastDisplay("Insufficient Withdrawable Cash!"); return; }
 
             const isWeekend = isWeekendFreeWithdrawal();
@@ -5518,14 +5528,18 @@ let cachedBonusHistoryLogs = [];
                     title: title,
                     targetNo: targetNo,
                     amount: amt,
+                    currency: userWalletCurrency || "PKR",
+                    countryCode: userCountryCode || "PK",
                     taxPercent: taxPct,
+                    taxAmount: taxAmt,
                     netPayout: netPayout,
                     status: "pending",
                     timestamp: firebase.firestore.FieldValue.serverTimestamp()
                 });
             }).then(() => { 
                 closeModal('withdrawModal'); 
-                triggerToastDisplay(`Withdrawal of Rs. ${amt} submitted! Net payout: Rs. ${netPayout.toFixed(2)}`); 
+                const currencyLabel = userWalletCurrency === "USDT" ? "USDT" : "Rs.";
+                triggerToastDisplay(`Withdrawal of ${currencyLabel} ${amt} submitted! Net payout: ${currencyLabel} ${netPayout.toFixed(2)}`); 
             });
         };
 
