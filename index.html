@@ -5508,13 +5508,27 @@ let cachedBonusHistoryLogs = [];
            BONUSES
            ========================================================================= */
         window.claimDailyCheckinBonus = function() {
-            db.collection("users").doc(currentUserId).update({
-                bonusBalance: firebase.firestore.FieldValue.increment(5),
-                balance: firebase.firestore.FieldValue.increment(5),
-                hasCheckedInToday: true
+            if (!currentUserId) { triggerToastDisplay("Please sign in first."); return; }
+            const reward = userWalletCurrency === "USDT" ? 0.01 : 5;
+            const prefix = userWalletCurrency === "USDT" ? "USDT " : "Rs. ";
+            const userRef = db.collection("users").doc(currentUserId);
+            db.runTransaction(async (tx) => {
+                const snap = await tx.get(userRef);
+                if (!snap.exists) throw new Error("USER_NOT_FOUND");
+                if (snap.data().hasCheckedInToday) throw new Error("ALREADY_CHECKED_IN");
+                tx.update(userRef, {
+                    bonusBalance: firebase.firestore.FieldValue.increment(reward),
+                    balance: firebase.firestore.FieldValue.increment(reward),
+                    hasCheckedInToday: true
+                });
             }).then(() => {
-                triggerToastDisplay("Claimed Rs. 5 Daily Play Bonus!");
-                pushInAppNotification("Daily Bonus Credited", "Rs. 5 daily play bonus has been added to your bonus balance.", "bonus", {amount:5,transactionType:"daily_bonus"});
+                triggerToastDisplay("Claimed " + prefix + reward + " Daily Play Bonus!");
+                pushInAppNotification("Daily Bonus Credited", prefix + reward + " daily play bonus has been added to your bonus balance.", "bonus", {amount:reward,currency:userWalletCurrency,transactionType:"daily_bonus"});
+                const btn = document.getElementById("btnDailyCheckin");
+                if (btn) { btn.innerText = "Claimed"; btn.disabled = true; }
+            }).catch(err => {
+                if (err.message === "ALREADY_CHECKED_IN") triggerToastDisplay("Today's check-in has already been claimed.");
+                else triggerToastDisplay(err.message || "Could not claim daily bonus.");
             });
         };
 
@@ -5762,7 +5776,12 @@ let cachedBonusHistoryLogs = [];
                 return;
             }
 
-            const matrixPrizes = [5, 10, 4, 0, 10, 15, 20, 0, 12, 18];
+            // Keep international promotional rewards deliberately tiny; PKR rewards remain unchanged.
+            const isUsdtReward = userWalletCurrency === "USDT";
+            const matrixPrizes = isUsdtReward ? [0, 0.01, 0.01, 0, 0.02, 0.01, 0.03, 0, 0.02, 0.01] : [5, 10, 4, 0, 10, 15, 20, 0, 12, 18];
+            const rewardPrefix = isUsdtReward ? "USDT " : "Rs. ";
+            const wheelLabels = document.querySelectorAll("#vpLuckyWheelDisc .vp-lucky-wheel-label");
+            wheelLabels.forEach((label, index) => { if (matrixPrizes[index] !== undefined) label.textContent = rewardPrefix + matrixPrizes[index]; });
             const prizeIndex = Math.floor(Math.random() * matrixPrizes.length);
             const winToken = matrixPrizes[prizeIndex];
             const segmentCenter = prizeIndex * 36 + 18;
@@ -5794,11 +5813,11 @@ let cachedBonusHistoryLogs = [];
                 wheelDisc.style.transform = "rotate(" + finalRotation + "deg)";
 
                 window.setTimeout(() => {
-                    triggerToastDisplay(`Won +Rs. ${winToken} Play Bonus! Use on Nodes or Games.`);
+                    triggerToastDisplay(`Won +${rewardPrefix}${winToken} Play Bonus! Use on Nodes or Games.`);
                     if (winToken > 0) {
-                        pushInAppNotification("Lucky Spin Bonus Credited", `You won Rs. ${winToken} play bonus from Lucky Spin.`, "bonus", {amount:winToken,transactionType:"lucky_spin_bonus"});
+                        pushInAppNotification("Lucky Spin Bonus Credited", `You won ${rewardPrefix}${winToken} play bonus from Lucky Spin.`, "bonus", {amount:winToken,currency:userWalletCurrency,transactionType:"lucky_spin_bonus"});
                     }
-                    if (wheelHint) wheelHint.textContent = `You won Rs. ${winToken}. Come back tomorrow for your next spin.`;
+                    if (wheelHint) wheelHint.textContent = `You won ${rewardPrefix}${winToken}. Come back tomorrow for your next spin.`;
                     if (spinButton) {
                         spinButton.disabled = true;
                         spinButton.textContent = "COME BACK TOMORROW";
