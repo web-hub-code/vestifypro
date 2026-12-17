@@ -15731,10 +15731,6 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
   const isUsdt = () => String(window.userWalletCurrency || "PKR").toUpperCase() === "USDT";
   const limits = () => typeof window.getGameBetLimits === "function" ? window.getGameBetLimits() : (isUsdt() ? {min:1,max:500} : {min:10,max:50000});
   const symbol = () => isUsdt() ? "$" : "Rs. ";
-  const chipsFor = (count) => {
-    if (!isUsdt()) return null;
-    return count === 4 ? usdtAviatorChips : usdtChips;
-  };
   function refreshCurrencyGameUI() {
     const l = limits();
     ["aviatorBetAmountInput","aviatorBetAmountInput2","minesBetInput","mcBetInput","htBetInput","dtBetAmount","abBetAmount"].forEach(id => {
@@ -15783,7 +15779,7 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
     const dtCaption=document.querySelector("#gamePaneDT [style*='SELECT CHIP']");
     if(dtCaption){const label=isUsdt()?"SELECT CHIP (MIN $1)":"SELECT CHIP (MIN RS. 10)";if(dtCaption.textContent!==label)dtCaption.textContent=label;}
     const zeroLabels=["htBetLblHead","htBetLblTail","dtBetLblDragon","dtBetLblTie","dtBetLblTiger","abBetLblAndar","abBetLblBahar"];
-    zeroLabels.forEach(id=>{const el=document.getElementById(id);if(el && /^(Rs\.|\$)\s*0(?:\.0+)?$/.test(el.textContent.trim()))el.textContent=symbol()+"0";});
+    zeroLabels.forEach(id=>{const el=document.getElementById(id);if(!el)return;const match=el.textContent.trim().match(/^(?:Rs\\.|\\$)\\s*(.*)$/);if(match){const label=symbol()+match[1];if(el.textContent!==label)el.textContent=label;}});
   }
   const originalStandard=window.selectStandardGameChip;
   window.selectStandardGameChip=function(inputId,amount,button){
@@ -15825,7 +15821,7 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
     if(typeof window.toast==="function")window.toast("Chip set to $"+value);
   };
   window.adjustMinesBet=function(action){
-    if(window.minesState?.active)return;
+    if(document.getElementById("btnMinesMainAction")?.textContent.includes("PICK A TILE"))return;
     const input=document.getElementById("minesBetInput");if(!input)return;
     const l=limits();let value=Number(input.value)||l.min;
     if(action==="min")value=l.min;
@@ -15844,9 +15840,7 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
   };
   function updateMoneyLabels(){
     const prefix=symbol();
-    ["mcBetLblJACKPOT_10X","mcBetLblTURBO_3X","mcBetLblSAFE_1X"].forEach(id=>{const el=document.getElementById(id);if(el&&/^Rs\.|^\$/.test(el.textContent.trim()))el.textContent=prefix+(Number(el.dataset.amount)||0);});
-    const ht=window.htBets;
-    if(ht){["head","tail"].forEach(side=>{const el=document.getElementById(side==="head"?"htBetLblHead":"htBetLblTail");if(el)el.textContent=prefix+(Number(ht[side])||0);});}
+    ["mcBetLblJACKPOT_10X","mcBetLblTURBO_3X","mcBetLblSAFE_1X","htBetLblHead","htBetLblTail","dtBetLblDragon","dtBetLblTie","dtBetLblTiger","abBetLblAndar","abBetLblBahar"].forEach(id=>{const el=document.getElementById(id);if(!el)return;const match=el.textContent.trim().match(/^(?:Rs\\.|\\$)\\s*(.*)$/);if(match){const label=prefix+match[1];if(el.textContent!==label)el.textContent=label;}});
   }
   ["selectMcLane","placeHeadTailsBet"].forEach(name=>{
     const original=window[name];if(typeof original!=="function")return;
