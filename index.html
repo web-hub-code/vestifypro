@@ -13075,99 +13075,7 @@ html:not([data-theme="dark"]) body .app-view-page:not(#pageGamesHub):not(#pageAv
 }
 </style>
 
-<style id="vp-sky-blue-readable-light-v11">
-/* Sky-blue light mode: visible dark text, white content surfaces, clear controls. */
-:root{
- color-scheme:light;
- --vp-page:#e5f3fb;
- --vp-surface:#ffffff;
- --vp-surface-soft:#f2f9fd;
- --vp-text:#173247;
- --vp-muted:#496579;
- --vp-border:#c8deec;
- --vp-primary:#267eae;
- --vp-primary-hover:#1d6d9a;
- --vp-success:#176b49;
- --vp-danger:#b42332;
- --vp-warning:#80520b;
- --vp-shadow:0 2px 9px rgba(28,75,105,.09);
- --vp-control-bg:#ffffff;
- --vp-control-text:#173247;
- --vp-control-border:#9dbdd0;
-}
-html[data-theme="dark"]{
- color-scheme:dark;
- --vp-page:#101923;--vp-surface:#192633;--vp-surface-soft:#202f3d;
- --vp-text:#f0f5f9;--vp-muted:#bdcbd6;--vp-border:#3a4b59;
- --vp-primary:#68b5e5;--vp-primary-hover:#83c6ef;
- --vp-success:#69d6a0;--vp-danger:#ff858b;--vp-warning:#f2c36d;
- --vp-shadow:0 3px 12px rgba(0,0,0,.22);
- --vp-control-bg:#14212d;--vp-control-text:#f0f5f9;--vp-control-border:#536878;
-}
-html body,html body #app,html body main{
- background:var(--vp-page)!important;background-image:none!important;color:var(--vp-text)!important;
-}
-html body .app-view-page,html body .app-view-page :is(div,p,li,label,small,time){
- color:var(--vp-text);
-}
-html body .app-view-page :is(h1,h2,h3,h4,h5,h6,.section-title,.page-title,.faq-q){
- color:var(--vp-text)!important;
-}
-html body .app-view-page :is(.text-muted,.muted,.subtitle,.helper-text,.stat-label,.hint,.caption,.field-hint,.description){
- color:var(--vp-muted)!important;
-}
-html body .app-view-page :is(a,.link,.text-link){color:var(--vp-primary)}
-html body .app-view-page :is(.text-success,.success-text,.status-success,.badge-success,.positive,.profit,.credited){color:var(--vp-success)!important}
-html body .app-view-page :is(.text-danger,.danger-text,.status-danger,.badge-danger,.negative,.loss,.debited){color:var(--vp-danger)!important}
-html body .app-view-page :is(.text-warning,.warning-text,.status-warning){color:var(--vp-warning)!important}
-html body .app-view-page :is(.info-card,.history-card,.stats-dashboard,.vp-pro-box,.wallet-card,.settings-card,.support-card,.profile-card,.faq-item,.referral-card,.stat-card,.balance-card,.deposit-card,.withdraw-card,.transaction-card,.ticket-card,.modal-content,.modal-box,.plan-card,.wallet-sub-box,.task-card,.user-info-card,.quick-action-card,.feature-card,.empty-state,.table-wrap,.table-container,.spin-box-card,.vp-auth-card,.auth-container){
- background:var(--vp-surface)!important;background-image:none!important;color:var(--vp-text)!important;
- border-color:var(--vp-border)!important;box-shadow:var(--vp-shadow)!important;
-}
-html body .app-view-page :is(.info-card,.history-card,.stats-dashboard,.vp-pro-box,.wallet-card,.settings-card,.support-card,.profile-card,.faq-item,.referral-card,.stat-card,.balance-card,.deposit-card,.withdraw-card,.transaction-card,.ticket-card,.modal-content,.modal-box,.plan-card,.wallet-sub-box,.task-card,.user-info-card,.quick-action-card,.feature-card,.empty-state,.table-wrap,.table-container,.spin-box-card,.vp-auth-card,.auth-container)
- :is(h1,h2,h3,h4,h5,h6,p,b,strong,small,label,time,li,span:not([style*="color"])){
- color:var(--vp-text)!important;
-}
-html body .app-view-page :is(.info-card,.history-card,.stats-dashboard,.vp-pro-box,.wallet-card,.settings-card,.support-card,.profile-card,.faq-item,.referral-card,.stat-card,.balance-card,.deposit-card,.withdraw-card,.transaction-card,.ticket-card,.modal-content,.modal-box,.plan-card,.wallet-sub-box,.task-card,.user-info-card,.quick-action-card,.feature-card,.empty-state,.table-wrap,.table-container,.spin-box-card,.vp-auth-card,.auth-container)
- :is(.text-muted,.muted,.subtitle,.helper-text,.stat-label,.hint,.caption,.field-hint,.description){color:var(--vp-muted)!important}
-html body .app-view-page :is(input,select,textarea,.modal-input){
- background:var(--vp-control-bg)!important;color:var(--vp-control-text)!important;
- border:1px solid var(--vp-control-border)!important;
-}
-html body .app-view-page :is(input,select,textarea,.modal-input)::placeholder{
- color:var(--vp-muted)!important;opacity:1!important;
-}
-html body .app-view-page :is(button,.btn,.action-btn,.nav-item){
- text-shadow:none!important;
-}
-html body .app-view-page :is(.primary-btn,.btn-primary,.buy-plan-btn,.vp-auth-submit,.vp-auth-primary,.auth-submit-btn,#aviatorActionBtn){
- background:var(--vp-primary)!important;background-image:none!important;color:#fff!important;
- border-color:var(--vp-primary)!important;
-}
-html body .app-view-page :is(.primary-btn,.btn-primary,.buy-plan-btn,.vp-auth-submit,.vp-auth-primary,.auth-submit-btn,#aviatorActionBtn) *{color:#fff!important}
-html body :is(header,.vestify-header,.app-header,.top-header,.main-header,.header-bar,.bottom-nav){
- background:var(--vp-surface)!important;background-image:none!important;color:var(--vp-text)!important;
- border-color:var(--vp-border)!important;
-}
-html body .bottom-nav .nav-item{color:var(--vp-muted)!important}
-html body .bottom-nav .nav-item.active{background:var(--vp-surface-soft)!important;color:var(--vp-primary)!important}
-html body .bottom-nav .nav-item.active *{color:var(--vp-primary)!important}
-html body #authScreen{background:var(--vp-page)!important;background-image:none!important;color:var(--vp-text)!important}
-html body #authScreen :is(.vp-auth-card,.vp-auth-ticker,.auth-container){
- background:var(--vp-surface)!important;color:var(--vp-text)!important;border-color:var(--vp-border)!important;
-}
-html body #authScreen :is(.vp-auth-card,.vp-auth-ticker,.auth-container) *{color:var(--vp-text)!important}
-html body #authScreen :is(button,.vp-auth-submit,.vp-auth-primary,.auth-submit-btn){background:var(--vp-primary)!important;color:#fff!important}
-html body #authScreen :is(button,.vp-auth-submit,.vp-auth-primary,.auth-submit-btn) *{color:#fff!important}
-html body #authScreen .vp-auth-visual-copy,html body #authScreen .vp-auth-visual-copy *{color:#fff!important}
-/* Keep game tables, game stages, and their game-specific palettes untouched. */
-html body #pageGamesHub :is(.casino-table-felt,.dt-table-felt,.mc-jili-stage,.mines-grid-5x5,.vp-standard-chip-tray),
-html body #pageAviator .aviator-stage{background-color:initial}
-@media(max-width:700px){
- html body .app-view-page :is(p,li){line-height:1.55!important}
- html body .app-view-page :is(input,select,textarea,.modal-input){font-size:16px!important}
-}
-</style>
+<!-- Removed obsolete sky-blue light-theme override v11; Neon Fusion is dark-only. -->
 
 
 
@@ -15401,6 +15309,96 @@ html body :is(button,a,[role="button"]):focus-visible{
 @media(prefers-reduced-motion:reduce){
  html body *,html body *::before,html body *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+</style>
+
+
+<style id="vp-neon-fusion-premium-unification-v2">
+/* Final theme authority: premium midnight navy, electric blue structure, neon-red accents. */
+:root,html[data-theme="dark"],html[data-theme="light"]{
+ color-scheme:dark!important;
+ --sky-primary:#ff456d!important;--sky-light:#ff7892!important;--sky-dark:#d92f55!important;
+ --sky-glow:rgba(255,69,109,.28)!important;
+ --bg-main:#080d19!important;--bg-header:rgba(8,13,27,.96)!important;
+ --bg-card:rgba(17,28,49,.94)!important;--bg-card-solid:#111c31!important;
+ --bg-sub:rgba(36,93,153,.16)!important;--border-color:rgba(66,157,255,.26)!important;
+ --text-main:#f3f7ff!important;--text-muted:#a8bad2!important;--input-bg:#0b172a!important;
+ --vp-page:#080d19!important;--vp-surface:#111c31!important;--vp-surface-soft:#172744!important;
+ --vp-text:#f3f7ff!important;--vp-muted:#a8bad2!important;--vp-border:rgba(66,157,255,.26)!important;
+ --vp-primary:#ff456d!important;--vp-icon:#70caff!important;--vp-icon-soft:rgba(53,145,225,.16)!important;
+}
+html,html body,html body #app,html body main,html body .app-view-page{
+ background-color:#080d19!important;color:#f3f7ff!important;color-scheme:dark!important;
+}
+html body .app-view-page :is(h1,h2,h3,h4,h5,h6,.section-title,.page-title,.card-title){color:#f3f7ff!important}
+html body .app-view-page :is(p,li,label,small,time,.text-muted,.subtitle,.helper-text,.description,.hint,.caption){color:#a8bad2!important}
+html body .app-view-page :is(.info-card,.history-card,.stats-dashboard,.wallet-card,.settings-card,.support-card,.profile-card,.faq-item,.referral-card,.stat-card,.balance-card,.deposit-card,.withdraw-card,.transaction-card,.plan-card,.wallet-sub-box,.task-card,.feature-card,.spin-box-card,.game-module-pane,.modal-content,.modal-box,.vp-more-page-item){
+ background:linear-gradient(150deg,#172944 0%,#101b30 100%)!important;
+ color:#f3f7ff!important;border:1px solid rgba(75,157,245,.27)!important;
+ box-shadow:0 13px 30px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+html body .app-view-page :is(.info-card,.history-card,.stats-dashboard,.wallet-card,.settings-card,.support-card,.profile-card,.plan-card,.wallet-sub-box,.feature-card) :is(h1,h2,h3,h4,h5,b,strong){color:#f5f8ff!important}
+html body .app-view-page :is(.info-card,.history-card,.stats-dashboard,.wallet-card,.settings-card,.support-card,.profile-card,.plan-card,.wallet-sub-box,.feature-card) :is(p,small,.description,.subtitle){color:#b5c6dd!important}
+html body .app-view-page :is(.section-title>i,.info-card h4>i,.settings-card h4>i,.action-btn>i,.quick-action-card>i,.feature-card>i,.vp-more-page-item i,.nav-item i){color:#70caff!important}
+html body .app-view-page :is(.action-btn,.quick-action-card,.vp-more-page-item,.aviator-icon-btn,.aviator-chip-btn,.game-hub-tab-btn,.plan-tab-trigger,.aviator-subtab-btn,.tab-btn){
+ background:linear-gradient(145deg,#172b48,#101c31)!important;color:#dceaff!important;
+ border:1px solid rgba(83,157,235,.3)!important;
+}
+html body .app-view-page :is(.game-hub-tab-btn.active,.plan-tab-trigger.active-tab,.plan-tab-trigger.active,.aviator-subtab-btn.active,.tab-btn.active,.nav-item.active){
+ background:linear-gradient(110deg,#d92f55 0%,#9d315f 55%,#1d65ad 100%)!important;color:#fff!important;
+ border-color:rgba(255,111,143,.5)!important;
+}
+html body :is(.btn-primary,.primary-btn,.submit-btn,.buy-plan-btn,.auth-submit-btn,.vp-primary-btn,#aviatorActionBtn){
+ background:linear-gradient(110deg,#f04468 0%,#b72e59 52%,#216fbd 100%)!important;
+ color:#fff!important;border:1px solid rgba(255,125,151,.48)!important;
+ box-shadow:0 8px 22px rgba(255,55,100,.16),0 5px 20px rgba(33,111,189,.18)!important;
+}
+html body :is(.btn-secondary,.secondary-btn,.btn-outline,.utility-btn,.btn-withdraw,.btn-transfer){
+ background:linear-gradient(145deg,#192d4b,#101c31)!important;color:#e2edff!important;
+ border:1px solid rgba(82,157,237,.34)!important;
+}
+html body :is(.btn-danger,.btn-delete,.btn-cancel,.danger-btn){background:linear-gradient(110deg,#a92348,#e43b62)!important;color:#fff!important}
+html body :is(input,textarea,select,.modal-input){
+ color:#eff6ff!important;background:#0b172a!important;border:1px solid rgba(85,157,231,.34)!important;
+}
+html body :is(input,textarea,select,.modal-input)::placeholder{color:#8298b5!important}
+html body :is(input,textarea,select,.modal-input):focus{border-color:#58bdff!important;box-shadow:0 0 0 3px rgba(66,185,255,.14)!important}
+html body .vestify-header,html body .bottom-nav{
+ background:rgba(8,14,29,.97)!important;border-color:rgba(72,150,235,.27)!important;
+}
+html body .bottom-nav .nav-item{color:#a8bad2!important}
+html body .bottom-nav .nav-item.active{color:#fff!important;background:linear-gradient(135deg,rgba(255,69,109,.16),rgba(44,137,224,.18))!important}
+html body .bottom-nav .nav-item.active i,html body .bottom-nav .nav-item.active span{color:#ff7892!important}
+/* Re-skin the legacy auth markup, including hard-coded light backgrounds. */
+html body #authScreen{
+ background:radial-gradient(ellipse at 12% 8%,rgba(40,132,230,.2),transparent 38%),radial-gradient(ellipse at 88% 18%,rgba(255,55,99,.17),transparent 34%),linear-gradient(145deg,#080d19,#101a2d)!important;
+ color:#f3f7ff!important;
+}
+html body #authScreen .auth-bg-overlay{background:linear-gradient(180deg,rgba(8,13,25,.55),rgba(8,13,25,.92))!important}
+html body #authScreen .auth-container{
+ background:linear-gradient(155deg,#172944,#101b30)!important;color:#f3f7ff!important;
+ border:1px solid rgba(78,157,245,.34)!important;box-shadow:0 24px 65px rgba(0,0,0,.48)!important;
+}
+html body #authScreen :is(h1,h2,h3,h4,p,label,small,.auth-pill-box b,.auth-pill-box span,.auth-tab-btn){color:#eaf2ff!important}
+html body #authScreen .auth-stats-bar,html body #authScreen .auth-tab-btn.active{
+ background:linear-gradient(110deg,#e83b62,#a83265 56%,#216fbd)!important;color:#fff!important;
+}
+html body #authScreen :is(.auth-live-payout-strip,.auth-feature-pills .auth-pill-box,.auth-tabs){
+ background:#12233c!important;color:#dceaff!important;border-color:rgba(83,157,235,.3)!important;
+}
+html body #authScreen .auth-promo-banner{background:rgba(255,69,109,.1)!important;color:#ff9caf!important;border-color:rgba(255,105,137,.5)!important}
+html body #authScreen .google-auth-btn{background:#172944!important;color:#f3f7ff!important;border:1px solid rgba(83,157,235,.35)!important}
+html body #authScreen :is(input,select,.modal-input){background:#091629!important;color:#f3f7ff!important;border-color:rgba(83,157,235,.38)!important}
+/* Catch legacy inline sky-blue declarations in admin widgets and dynamically rendered rows. */
+html body [style*="#0ea5e9"],html body [style*="#0284c7"],html body [style*="#38bdf8"],html body [style*="#7dd3fc"],html body [style*="#bae6fd"],html body [style*="#e0f2fe"]{
+ color:#70caff!important;border-color:rgba(76,163,245,.42)!important;
+}
+html body [style*="background:#0ea5e9"],html body [style*="background: #0ea5e9"],
+html body [style*="background:#0284c7"],html body [style*="background: #0284c7"],
+html body [style*="background: linear-gradient(135deg, #0ea5e9"]{
+ background:linear-gradient(110deg,#e83b62,#a83265 56%,#216fbd)!important;color:#fff!important;
+}
+html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!important;outline-offset:3px!important}
+@media(prefers-reduced-motion:reduce){html body *,html body *::before,html body *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
 </body>
