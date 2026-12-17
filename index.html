@@ -5249,8 +5249,8 @@ let cachedBonusHistoryLogs = [];
             const symbol = getWalletCurrencySymbol();
             db.collection("users").doc(currentUserId).get().then(doc => {
                 const hasDepositedBefore = doc.exists ? (doc.data().hasDepositedBefore || false) : false;
-                const bonusRate = hasDepositedBefore ? 0.04 : 0.08;
-                const bonusLabelText = hasDepositedBefore ? "4% Play Bonus" : "8% First Deposit Bonus";
+                const bonusRate = userWalletCurrency === "USDT" ? 0 : (hasDepositedBefore ? 0.04 : 0.08);
+                const bonusLabelText = userWalletCurrency === "USDT" ? "Bonus configured by admin" : (hasDepositedBefore ? "4% Play Bonus" : "8% First Deposit Bonus");
                 const bonus = amt * bonusRate;
                 const total = amt + bonus;
                 document.getElementById('lblBonusPKR').innerText = symbol + bonus.toLocaleString() + " (" + bonusLabelText + ")";
