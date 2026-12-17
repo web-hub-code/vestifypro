@@ -7613,7 +7613,7 @@ window.authenticateAdminSystemKey = function() {
         section.innerHTML=snap.docs.map(doc=>{
           const d=doc.data()||{}, options=Array.isArray(d.options)?d.options:[], votes=d.votes||{}, counts=d.voteCounts||{}, mine=currentUserId?votes[currentUserId]:undefined;
           const total=Object.values(counts).reduce((n,v)=>n+(Number(v)||0),0), closed=d.active===false;
-          const pollTitle=d.pollTitle||(d.pollNumber?"Poll "+d.pollNumber:"Community Poll");
+          const pollNumber=Number(d.pollNumber)||0, pollTitle=pollNumber?("Poll "+pollNumber+(d.pollTitle && d.pollTitle!=="Poll "+pollNumber?" · "+d.pollTitle:"")):(d.pollTitle||"Community Poll");
           return '<article style="padding:12px;border:1px solid rgba(56,189,248,.28);border-radius:14px;background:linear-gradient(145deg,rgba(14,165,233,.10),rgba(15,23,42,.18));">' +
             '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><div><div style="font-size:9px;font-weight:800;color:#38bdf8;letter-spacing:.06em;">'+escapePollText(pollTitle)+'</div><b style="font-size:12px;color:var(--text-main);display:block;margin-top:3px;">📊 '+escapePollText(d.question||"Community Poll")+'</b></div><span style="font-size:9px;font-weight:800;color:'+(closed?'#f87171':'#34d399')+';">'+(closed?'CLOSED':'POLL')+'</span></div>' +
             '<div style="display:grid;gap:7px;margin-top:10px;">'+options.map((o,i)=>{
