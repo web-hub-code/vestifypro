@@ -3043,7 +3043,7 @@
         window.vpChatGetDb = () => db;
         let userWithdrawableBalance = 0.00;
         let userBonusBalance = 0.00;
-        let userWalletCurrency = "PKR";
+        window.userWalletCurrency = "PKR";
         let userCountryCode = "PK";
         let userCountryName = "Pakistan";
         let walletCurrencyConfig = { PKR: { minBet: 10, maxBet: 50000, minDeposit: 200 }, USDT: { minBet: 1, maxBet: 500, minDeposit: 10 } };
@@ -15722,6 +15722,143 @@ html body [style*="background: linear-gradient(135deg, #0ea5e9"]{
 html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!important;outline-offset:3px!important}
 @media(prefers-reduced-motion:reduce){html body *,html body *::before,html body *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+
+
+<script id="vp-international-usdt-game-chips-v1">
+(function () {
+  const usdtChips = [1, 2, 5, 10, 25, 50];
+  const usdtAviatorChips = [1, 2, 5, 10];
+  const isUsdt = () => String(window.userWalletCurrency || "PKR").toUpperCase() === "USDT";
+  const limits = () => typeof window.getGameBetLimits === "function" ? window.getGameBetLimits() : (isUsdt() ? {min:1,max:500} : {min:10,max:50000});
+  const symbol = () => isUsdt() ? "$" : "Rs. ";
+  function refreshCurrencyGameUI() {
+    const l = limits();
+    ["aviatorBetAmountInput","aviatorBetAmountInput2","minesBetInput","mcBetInput","htBetInput","dtBetAmount","abBetAmount"].forEach(id => {
+      const input = document.getElementById(id);
+      if (!input) return;
+      input.min = String(l.min); input.max = String(l.max);
+      const v = Number(input.value);
+      if (!Number.isFinite(v) || v < l.min || v > l.max) input.value = String(l.min);
+    });
+    document.querySelectorAll(".vp-standard-chip-tray .poker-chips-row").forEach(row => {
+      const buttons = Array.from(row.querySelectorAll(".poker-chip"));
+      if (!isUsdt()) {
+        const inputId = buttons[0]?.getAttribute("onclick")?.match(/selectStandardGameChip\('([^']+)'/)?.[1];
+        const pkr = inputId === "minesBetInput" ? [10,50,100,500,1000,5000] : [10,50,100,500,1000,5000];
+        buttons.forEach((b,i) => { if (pkr[i] != null) { { const label=pkr[i] >= 1000 ? (pkr[i]/1000)+"K" : String(pkr[i]); if(b.textContent!==label)b.textContent=label; } } });
+        return;
+      }
+      buttons.forEach((b,i) => {
+        if (usdtChips[i] == null) return;
+        { const label="$" + usdtChips[i]; if(b.textContent!==label)b.textContent=label; }
+        b.dataset.vpUsdtAmount = String(usdtChips[i]);
+      });
+    });
+    [["dtChipsContainer",dtState],["abChipsContainer",abState]].forEach(([id,state]) => {
+      const row=document.getElementById(id); if(!row) return;
+      const buttons=Array.from(row.querySelectorAll(".poker-chip"));
+      buttons.forEach((b,i)=>{
+        const amount=isUsdt()?usdtChips[i]:[10,50,100,500,1000,5000][i];
+        if(amount==null)return;
+        { const label=isUsdt()?"$"+amount:(amount>=1000?(amount/1000)+"K":String(amount)); if(b.textContent!==label)b.textContent=label; }
+        b.dataset.vpChipAmount=String(amount);
+      });
+      if(state && isUsdt() && !state.__vpCurrencyAdjusted){state.selectedChip=1;state.__vpCurrencyAdjusted=true;}
+      if(state && !isUsdt() && state.__vpCurrencyAdjusted) { state.selectedChip=10; state.__vpCurrencyAdjusted=false; }
+    });
+    document.querySelectorAll("#pageAviator .aviator-panels-grid .aviator-quick-grid").forEach(grid=>{
+      const buttons=Array.from(grid.querySelectorAll("button"));
+      buttons.slice(0,4).forEach((b,i)=>{const panel=b.closest("#aviatorPanelCard1")?1:2;if(isUsdt()){const amount=usdtAviatorChips[i];const label="$"+amount;if(b.textContent!==label)b.textContent=label;b.setAttribute("onclick","setAviatorQuickBet("+panel+", "+amount+")");b.dataset.vpQuickAmount=String(amount);}else{const amount=[50,100,500,1000][i];const label=amount.toLocaleString("en-US");if(b.textContent!==label)b.textContent=label;b.setAttribute("onclick","setAviatorQuickBet("+panel+", "+amount+")");}});
+    });
+    const topup=document.querySelector("#aviatorTopUpPromptBox p");
+    const deposit=document.querySelector("#aviatorTopUpPromptBox button");
+    if(topup){const label=isUsdt()?"Insufficient USDT balance for this bet amount.":"Insufficient PKR balance for this bet amount.";if(topup.textContent!==label)topup.textContent=label;}
+    if(deposit){const label=isUsdt()?"Deposit USDT Funds":"Deposit PKR Funds";if(deposit.textContent!==label)deposit.textContent=label;}
+    const chipCaptions=document.querySelectorAll(".vp-chip-caption");
+    chipCaptions.forEach(el=>{const label=isUsdt()?"SELECT USDT BET":"SELECT BET";if(el.textContent!==label)el.textContent=label;});
+    const dtCaption=document.querySelector("#gamePaneDT [style*='SELECT CHIP']");
+    if(dtCaption){const label=isUsdt()?"SELECT CHIP (MIN $1)":"SELECT CHIP (MIN RS. 10)";if(dtCaption.textContent!==label)dtCaption.textContent=label;}
+    const zeroLabels=["htBetLblHead","htBetLblTail","dtBetLblDragon","dtBetLblTie","dtBetLblTiger","abBetLblAndar","abBetLblBahar"];
+    zeroLabels.forEach(id=>{const el=document.getElementById(id);if(!el)return;const match=el.textContent.trim().match(/^(?:Rs\.|\$)\s*(.*)$/);if(match){const label=symbol()+match[1];if(el.textContent!==label)el.textContent=label;}});
+    updateMoneyLabels();
+  }
+  const originalStandard=window.selectStandardGameChip;
+  window.selectStandardGameChip=function(inputId,amount,button){
+    let selected=amount;
+    if(isUsdt() && button){
+      const row=button.closest(".poker-chips-row");
+      const index=row?Array.from(row.querySelectorAll(".poker-chip")).indexOf(button):0;
+      selected=usdtChips[Math.max(0,index)] || 1;
+    }
+    if(typeof originalStandard==="function") originalStandard(inputId,selected,button);
+    else {const input=document.getElementById(inputId);if(input)input.value=String(selected);}
+  };
+  ["selectDtChip","selectAbChip"].forEach(name=>{
+    const original=window[name];
+    if(typeof original!=="function")return;
+    window[name]=function(amount,button){
+      let selected=amount;
+      if(isUsdt() && button){
+        const row=button.parentElement;
+        const index=row?Array.from(row.querySelectorAll(".poker-chip")).indexOf(button):0;
+        selected=usdtChips[Math.max(0,index)] || 1;
+      }
+      return original.call(this,selected,button);
+    };
+  });
+  const originalQuick=window.vpQuickAdjustChip;
+  window.vpQuickAdjustChip=function(game,mode){
+    if(!isUsdt())return originalQuick&&originalQuick(game,mode);
+    const state=game==="dt"?dtState:abState;
+    if(!state)return;
+    const min=1,max=50;let value=Number(state.selectedChip)||min;
+    if(mode==="min")value=min;
+    else if(mode==="half")value=Math.max(min,Math.floor(value/2));
+    else if(mode==="2x")value=Math.min(max,value*2);
+    else if(mode==="max")value=max;
+    state.selectedChip=value;
+    const row=document.getElementById(game==="dt"?"dtChipsContainer":"abChipsContainer");
+    if(row)row.querySelectorAll(".poker-chip").forEach(b=>b.classList.toggle("selected",Number(b.dataset.vpChipAmount)===value));
+    if(typeof window.toast==="function")window.toast("Chip set to $"+value);
+  };
+  window.adjustMinesBet=function(action){
+    if(document.getElementById("btnMinesMainAction")?.textContent.includes("PICK A TILE"))return;
+    const input=document.getElementById("minesBetInput");if(!input)return;
+    const l=limits();let value=Number(input.value)||l.min;
+    if(action==="min")value=l.min;
+    else if(action==="half")value=Math.max(l.min,Math.floor(value/2));
+    else if(action==="double")value=Math.min(l.max,value*2);
+    else if(action==="max")value=Math.max(l.min,Math.floor(Math.min(l.max,Number(window.getTotalPlayableBalance?.()||0))));
+    input.value=String(value);
+  };
+  window.setAviatorQuickBet=function(panel,amount){
+    const input=document.getElementById(panel===1?"aviatorBetAmountInput":"aviatorBetAmountInput2");
+    if(input){const l=limits();input.value=String(Math.min(l.max,Math.max(l.min,isUsdt()?([1,2,5,10].includes(Number(amount))?Number(amount):usdtAviatorChips[0]):Number(amount))));window.updateAviatorActionButtons?.();}
+  };
+  window.setAviatorMaxBet=function(panel){
+    const input=document.getElementById(panel===1?"aviatorBetAmountInput":"aviatorBetAmountInput2");
+    if(input){const l=limits();input.value=String(Math.max(l.min,Math.floor(Math.min(l.max,Number(window.getTotalPlayableBalance?.()||0)))));window.updateAviatorActionButtons?.();}
+  };
+  function updateMoneyLabels(){
+    const prefix=symbol();
+    ["mcBetLblJACKPOT_10X","mcBetLblTURBO_3X","mcBetLblSAFE_1X","htBetLblHead","htBetLblTail","dtBetLblDragon","dtBetLblTie","dtBetLblTiger","abBetLblAndar","abBetLblBahar"].forEach(id=>{const el=document.getElementById(id);if(!el)return;const match=el.textContent.trim().match(/^(?:Rs\.|\$)\s*(.*)$/);if(match){const label=prefix+match[1];if(el.textContent!==label)el.textContent=label;}});
+  }
+  ["selectMcLane","placeHeadTailsBet"].forEach(name=>{
+    const original=window[name];if(typeof original!=="function")return;
+    window[name]=function(){const result=original.apply(this,arguments);updateMoneyLabels();return result;};
+  });
+  ["placeDtChipBet","placeAbChipBet","repeatDtLastBets","repeatAbLastBets","clearDtCurrentBets","clearAbCurrentBets"].forEach(name=>{
+    const original=window[name];if(typeof original!=="function")return;
+    window[name]=function(){const result=original.apply(this,arguments);setTimeout(refreshCurrencyGameUI,0);return result;};
+  });
+  function start(){
+    refreshCurrencyGameUI();
+    setInterval(refreshCurrencyGameUI,1200);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+  window.addEventListener("vp-wallet-currency-updated",refreshCurrencyGameUI);
+})();
+</script>
 
 </body>
 
