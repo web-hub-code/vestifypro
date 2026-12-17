@@ -2911,7 +2911,7 @@
         <div class="modal-content" style="text-align:left;">
             <div class="close-modal-btn" onclick="closeModal('depositModal')">&times;</div>
             <h4 style="margin-bottom:12px; color:var(--text-main); text-align:center;">Deposit Funds</h4>
-            <input type="number" id="pkrDepositInput" class="modal-input" placeholder="Enter Amount in PKR (Min: 200)" oninput="updateDepositCalculations()">
+            <input type="number" id="pkrDepositInput" class="modal-input" min="200" placeholder="Enter Amount in PKR (Min: 200)" oninput="updateDepositCalculations()">
             <div style="background: rgba(14, 165, 233, 0.08); padding: 10px; border-radius: 12px; margin-top: 10px; font-size:12px;">
                 <div style="display:flex; justify-content:space-between; color:var(--text-muted);"><span>Play Bonus Credited:</span> <b id="lblBonusPKR" style="color:#eab308;">Rs. 0 (8% / 4%)</b></div>
                 <div style="display:flex; justify-content:space-between; color:var(--text-main); font-weight:800; margin-top:4px;"><span>Total Added Balance:</span> <b id="lblTotalCreditedPKR" style="color:var(--sky-primary);">Rs. 0</b></div>
@@ -5243,17 +5243,17 @@ let cachedBonusHistoryLogs = [];
            DEPOSIT, WITHDRAWAL & P2P
            ========================================================================= */
         window.updateDepositCalculations = function() {
-            let amt = parseFloat(document.getElementById('pkrDepositInput').value) || 0;
+            const amt = parseFloat(document.getElementById('pkrDepositInput').value) || 0;
+            const symbol = getWalletCurrencySymbol();
             db.collection("users").doc(currentUserId).get().then(doc => {
-                let hasDepositedBefore = doc.exists ? (doc.data().hasDepositedBefore || false) : false;
-                let bonusRate = hasDepositedBefore ? 0.04 : 0.08;
-                let bonusLabelText = hasDepositedBefore ? "4% Play Bonus" : "8% First Deposit Bonus";
-                let bonus = amt * bonusRate;
-                let total = amt + bonus;
-
-                document.getElementById('lblBonusPKR').innerText = `Rs. ${bonus.toLocaleString()} (${bonusLabelText})`;
-                document.getElementById('lblTotalCreditedPKR').innerText = "Rs. " + total.toLocaleString();
-                document.getElementById('txtPayableExactAmount').innerText = "Rs. " + amt.toLocaleString();
+                const hasDepositedBefore = doc.exists ? (doc.data().hasDepositedBefore || false) : false;
+                const bonusRate = hasDepositedBefore ? 0.04 : 0.08;
+                const bonusLabelText = hasDepositedBefore ? "4% Play Bonus" : "8% First Deposit Bonus";
+                const bonus = amt * bonusRate;
+                const total = amt + bonus;
+                document.getElementById('lblBonusPKR').innerText = symbol + bonus.toLocaleString() + " (" + bonusLabelText + ")";
+                document.getElementById('lblTotalCreditedPKR').innerText = symbol + total.toLocaleString();
+                document.getElementById('txtPayableExactAmount').innerText = symbol + amt.toLocaleString();
             });
         };
 
@@ -5278,11 +5278,14 @@ let cachedBonusHistoryLogs = [];
             const inputVal = parseFloat(document.getElementById('pkrDepositInput').value);
             const tid = document.getElementById('depositTxIDInput').value.trim();
 
-            if(isNaN(inputVal) || inputVal < 200) { triggerToastDisplay("Minimum deposit amount is Rs. 200."); return; }
+            const depositCurrency = userWalletCurrency;
+            const depositMinimum = Number((walletCurrencyConfig[depositCurrency] || walletCurrencyConfig.PKR).minDeposit);
+            if(!Number.isFinite(inputVal) || inputVal < depositMinimum) { triggerToastDisplay("Minimum deposit amount is " + (depositCurrency === "USDT" ? "$" : "Rs. ") + depositMinimum + "."); return; }
             if(!tid || tid.length < 11 || tid.length > 12) { triggerToastDisplay("Enter valid 11-12 digit Transaction ID."); return; }
 
             db.collection("deposits").add({
-                userId: currentUserId, amount: inputVal, gatewayChannel: activeGatewayChannel,
+                userId: currentUserId, amount: inputVal, currency: depositCurrency, countryCode: userCountryCode, countryName: userCountryName,
+                gatewayChannel: depositCurrency === "USDT" ? "USDT" : activeGatewayChannel,
                 transactionId: tid, status: "pending", timestamp: firebase.firestore.FieldValue.serverTimestamp()
             }).then(() => {
                 closeModal('depositModal'); triggerToastDisplay("Deposit request submitted!");
@@ -7443,7 +7446,9 @@ window.authenticateAdminSystemKey = function() {
   window.submitPkrDepositToFirebase = function() {
     const inputVal = parseFloat(document.getElementById('pkrDepositInput').value);
     const tid = document.getElementById('depositTxIDInput').value.trim();
-    if (isNaN(inputVal) || inputVal < 200) { triggerToastDisplay("Minimum deposit amount is Rs. 200."); return; }
+    const depositCurrency = userWalletCurrency;
+    const depositMinimum = Number((walletCurrencyConfig[depositCurrency] || walletCurrencyConfig.PKR).minDeposit);
+    if (!Number.isFinite(inputVal) || inputVal < depositMinimum) { triggerToastDisplay("Minimum deposit amount is " + (depositCurrency === "USDT" ? "$" : "Rs. ") + depositMinimum + "."); return; }
     if (!tid || tid.length < 11 || tid.length > 12) { triggerToastDisplay("Enter valid 11-12 digit Transaction ID."); return; }
 
     const u = auth.currentUser;
@@ -7453,7 +7458,10 @@ window.authenticateAdminSystemKey = function() {
       username: userCustomUsernameToken || profile.username || (u && u.email ? u.email.split("@")[0] : "Member"),
       email: (u && u.email) || profile.email || "",
       amount: inputVal,
-      gatewayChannel: activeGatewayChannel,
+      currency: depositCurrency,
+      countryCode: userCountryCode,
+      countryName: userCountryName,
+      gatewayChannel: depositCurrency === "USDT" ? "USDT" : activeGatewayChannel,
       transactionId: tid,
       status: "pending",
       timestamp: firebase.firestore.FieldValue.serverTimestamp()
