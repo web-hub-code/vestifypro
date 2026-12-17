@@ -3112,6 +3112,52 @@ let cachedBonusHistoryLogs = [];
         ];
         let activeNodesMap = {};
 
+        // Per-user lease state drives the Activated label and each node's expiry countdown.
+        let userNodeLeasesByName = {};
+        let nodeLeaseCountdownInterval = null;
+
+        function getNodeLeaseStartMs(lease) {
+            const stamp = lease && lease.timestamp;
+            if (stamp && typeof stamp.toDate === "function") {
+                const value = stamp.toDate().getTime();
+                return Number.isFinite(value) ? value : null;
+            }
+            if (stamp && Number.isFinite(Number(stamp.seconds))) return Number(stamp.seconds) * 1000;
+            if (stamp instanceof Date) return stamp.getTime();
+            return null;
+        }
+        function getNodeLeaseEndMs(lease) {
+            const startMs = getNodeLeaseStartMs(lease);
+            if (!Number.isFinite(startMs)) return null;
+            return startMs + Math.max(1, Number(lease.durationDays) || 30) * 86400000;
+        }
+        function formatNodeCountdown(milliseconds) {
+            const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            return days > 0
+                ? days + "d " + String(hours).padStart(2, "0") + "h " + String(minutes).padStart(2, "0") + "m " + String(seconds).padStart(2, "0") + "s"
+                : String(hours).padStart(2, "0") + "h " + String(minutes).padStart(2, "0") + "m " + String(seconds).padStart(2, "0") + "s";
+        }
+        function startNodeLeaseCountdownTicker() {
+            if (nodeLeaseCountdownInterval) return;
+            nodeLeaseCountdownInterval = setInterval(() => {
+                const now = Date.now();
+                let needsCardRefresh = false;
+                document.querySelectorAll("#pageNodes [data-node-countdown-end]").forEach(timer => {
+                    const endMs = Number(timer.getAttribute("data-node-countdown-end"));
+                    if (!Number.isFinite(endMs)) return;
+                    const remaining = endMs - now;
+                    if (remaining <= 0) needsCardRefresh = true;
+                    else timer.textContent = formatNodeCountdown(remaining);
+                });
+                if (needsCardRefresh) renderAllNodeCards();
+            }, 1000);
+        }
+
+
         let paymentGatewayMerchantConfig = {
             "EasyPaisa": { number: "03379827882", title: "EasyPaisa Account" },
             "JazzCash": { number: "03705519562", title: "JazzCash Account" },
@@ -5023,7 +5069,21 @@ let cachedBonusHistoryLogs = [];
         }
 
         function syncUserActiveLeasesList() {
+            startNodeLeaseCountdownTicker();
             db.collection("leases").where("userId", "==", currentUserId).onSnapshot(snap => {
+                userNodeLeasesByName = {};
+                const nowMs = Date.now();
+                snap.forEach(doc => {
+                    const lease = doc.data() || {};
+                    const nodeName = String(lease.planName || lease.nodeSnapshot?.nodeId || "");
+                    if (!nodeName || !isExistingNodeLeaseStillActive(lease, nowMs)) return;
+                    const previous = userNodeLeasesByName[nodeName];
+                    const previousEnd = previous ? (getNodeLeaseEndMs(previous) || 0) : 0;
+                    const currentEnd = getNodeLeaseEndMs(lease) || 0;
+                    if (!previous || currentEnd > previousEnd) userNodeLeasesByName[nodeName] = lease;
+                });
+                renderAllNodeCards();
+
                 const box = document.getElementById("myActiveNodesOverview");
                 const chips = document.getElementById("myActiveNodesChips");
                 const summary = document.getElementById("myDailyReturnSummary");
@@ -5147,7 +5207,6 @@ let cachedBonusHistoryLogs = [];
             const gSpec = document.getElementById("gridSpecial");
             const gOffr = document.getElementById("gridOffers");
             if (!gNorm || !gSpec || !gOffr) return;
-
             gNorm.innerHTML = "";
             gSpec.innerHTML = "";
             gOffr.innerHTML = "";
@@ -5163,22 +5222,32 @@ let cachedBonusHistoryLogs = [];
                     ? "background: linear-gradient(135deg, #eab308, #ca8a04);"
                     : (isOffr ? "background: linear-gradient(135deg, #a855f7, #7c3aed);" : "");
                 const iconHtml = isSpec
-                    ? `<i class="fa-solid fa-crown" style="color:#eab308; font-size:10px;"></i>`
-                    : (isOffr ? `<i class="fa-solid fa-bolt-lightning" style="color:#a855f7; font-size:10px;"></i>` : `<i class="fa-solid fa-circle-check" style="color:#0ea5e9; font-size:10px;"></i>`);
-
+                    ? \`<i class="fa-solid fa-crown" style="color:#eab308; font-size:10px;"></i>\`
+                    : (isOffr ? \`<i class="fa-solid fa-bolt-lightning" style="color:#a855f7; font-size:10px;"></i>\` : \`<i class="fa-solid fa-circle-check" style="color:#0ea5e9; font-size:10px;"></i>\`);
                 const currencyLabel = node.currency === "USDT" ? "USDT" : "Rs.";
                 const safeNodeName = String(node.nodeId).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/</g, "&lt;");
-                const cardHtml = `<div class="plan-card ${borderClass}">
-                    <img src="${node.imageUrl}" class="plan-node-img" alt="Node">
+                const lease = userNodeLeasesByName[String(node.nodeId)] || null;
+                const leaseEndMs = lease ? getNodeLeaseEndMs(lease) : null;
+                const leaseIsActive = Boolean(lease && isExistingNodeLeaseStillActive(lease, Date.now()));
+                const activationMarkup = leaseIsActive
+                    ? (Number.isFinite(leaseEndMs)
+                        ? \`<p class="vp-node-lease-countdown"><span class="vp-node-activated-label">● ACTIVATED</span><span>Time left: <b data-node-countdown-end="\${leaseEndMs}">\${formatNodeCountdown(leaseEndMs - Date.now())}</b></span></p>\`
+                        : \`<p class="vp-node-lease-countdown"><span class="vp-node-activated-label">● ACTIVATED</span><span>Countdown unavailable</span></p>\`)
+                    : "";
+                const actionMarkup = leaseIsActive
+                    ? \`<button class="buy-plan-btn vp-node-activated-btn" type="button" disabled aria-label="\${node.nodeId} already activated">Activated</button>\`
+                    : \`<button class="buy-plan-btn" style="\${btnStyle}" onclick="leaseHardwareNode('\${safeNodeName}', \${node.cost}, \${node.dailyYield}, \${node.duration}, '\${node.currency}')">Activate</button>\`;
+                const cardHtml = \`<div class="plan-card \${borderClass} \${leaseIsActive ? "vp-node-is-activated" : ""}">
+                    <img src="\${node.imageUrl}" class="plan-node-img" alt="Node">
                     <div class="plan-details">
-                        <h4>${node.nodeId} ${iconHtml}</h4>
-                        <p>Price: <b>${currencyLabel} ${node.cost.toLocaleString()}</b> | Daily: <span>${currencyLabel} ${node.dailyYield}/Day</span></p>
-                        ${node.description ? `<p>${node.description}</p>` : ""}
-                        <p style="color:var(--text-muted); font-size:10px;">Duration: ${node.duration} Days</p>
+                        <h4>\${node.nodeId} \${iconHtml}</h4>
+                        <p>Price: <b>\${currencyLabel} \${node.cost.toLocaleString()}</b> | Daily: <span>\${currencyLabel} \${node.dailyYield}/Day</span></p>
+                        \${node.description ? \`<p>\${node.description}</p>\` : ""}
+                        <p style="color:var(--text-muted); font-size:10px;">Duration: \${node.duration} Days</p>
+                        \${activationMarkup}
                     </div>
-                    <button class="buy-plan-btn" style="${btnStyle}" onclick="leaseHardwareNode('${safeNodeName}', ${node.cost}, ${node.dailyYield}, ${node.duration}, '${node.currency}')">Activate</button>
-                </div>`;
-
+                    \${actionMarkup}
+                </div>\`;
                 if (isSpec) gSpec.innerHTML += cardHtml;
                 else if (isOffr) gOffr.innerHTML += cardHtml;
                 else gNorm.innerHTML += cardHtml;
@@ -15984,6 +16053,28 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
   window.addEventListener("vp-wallet-currency-updated", refresh);
 })();
 </script>
+
+<style id="vp-node-activation-countdown-v1">
+  html body #pageNodes .vp-node-lease-countdown {
+    display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 10px!important;
+    margin-top:6px!important;padding:6px 8px!important;border:1px solid rgba(16,185,129,.25)!important;
+    border-radius:9px!important;background:rgba(16,185,129,.08)!important;
+    color:var(--text-muted)!important;font-size:10px!important;line-height:1.35!important;
+  }
+  html body #pageNodes .vp-node-activated-label {color:#34d399!important;font-weight:900!important;letter-spacing:.35px!important}
+  html body #pageNodes .vp-node-lease-countdown b {color:#7dd3fc!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
+  html body #pageNodes .vp-node-activated-btn,
+  html body #pageNodes .vp-node-activated-btn:disabled {
+    background:linear-gradient(135deg,#166534,#15803d)!important;color:#dcfce7!important;
+    opacity:1!important;cursor:default!important;box-shadow:none!important;white-space:nowrap!important;
+  }
+  html body #pageNodes .plan-card.vp-node-is-activated {border-color:rgba(16,185,129,.38)!important}
+  @media(max-width:600px) {
+    html body #pageNodes .plan-card > .vp-node-activated-btn {min-width:88px!important;min-height:32px!important;padding:6px 10px!important;font-size:10px!important}
+    html body #pageNodes .vp-node-lease-countdown {font-size:9px!important;gap:4px 8px!important}
+  }
+</style>
+
 </body>
 
 <style id="vp-mobile-node-card-compact-v1">
