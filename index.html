@@ -15754,7 +15754,7 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
         b.dataset.vpUsdtAmount = String(usdtChips[i]);
       });
     });
-    [["dtChipsContainer",window.dtState],["abChipsContainer",window.abState]].forEach(([id,state]) => {
+    [["dtChipsContainer",dtState],["abChipsContainer",abState]].forEach(([id,state]) => {
       const row=document.getElementById(id); if(!row) return;
       const buttons=Array.from(row.querySelectorAll(".poker-chip"));
       buttons.forEach((b,i)=>{
@@ -15809,7 +15809,7 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
   const originalQuick=window.vpQuickAdjustChip;
   window.vpQuickAdjustChip=function(game,mode){
     if(!isUsdt())return originalQuick&&originalQuick(game,mode);
-    const state=game==="dt"?window.dtState:window.abState;
+    const state=game==="dt"?dtState:abState;
     if(!state)return;
     const min=1,max=50;let value=Number(state.selectedChip)||min;
     if(mode==="min")value=min;
