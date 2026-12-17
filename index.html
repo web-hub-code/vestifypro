@@ -4695,6 +4695,17 @@ let cachedBonusHistoryLogs = [];
             setWalletText('hubSharedBalanceLbl', fmtTotal);
             setWalletText('avCashSubLbl', formatWalletMoney(cash));
             setWalletText('avBonusSubLbl', formatWalletMoney(bonus));
+            const checkinText = document.querySelector("#btnDailyCheckin")?.parentElement?.querySelector("p");
+            if (checkinText) checkinText.textContent = userWalletCurrency === "USDT"
+                ? "Claim free USDT 0.01 play bonus daily"
+                : "Claim free Rs. 5 PKR play bonus daily";
+            const wheelPrizes = userWalletCurrency === "USDT"
+                ? [0, 0.01, 0.01, 0, 0.02, 0.01, 0.03, 0, 0.02, 0.01]
+                : [5, 10, 4, 0, 10, 15, 20, 0, 12, 18];
+            const wheelPrefix = userWalletCurrency === "USDT" ? "USDT " : "Rs. ";
+            document.querySelectorAll("#vpLuckyWheelDisc .vp-lucky-wheel-label").forEach((label, index) => {
+                if (wheelPrizes[index] !== undefined) label.textContent = wheelPrefix + wheelPrizes[index];
+            });
             const socialTaskText = document.querySelector("#btnFbTask")?.parentElement?.querySelector("p");
             if (socialTaskText && !document.getElementById("btnFbTask")?.disabled) {
                 socialTaskText.textContent = userWalletCurrency === "USDT"
