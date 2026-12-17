@@ -15764,11 +15764,11 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
         b.dataset.vpChipAmount=String(amount);
       });
       if(state && isUsdt() && !state.__vpCurrencyAdjusted){state.selectedChip=1;state.__vpCurrencyAdjusted=true;}
-      if(state && !isUsdt()) { state.selectedChip=10; state.__vpCurrencyAdjusted=false; }
+      if(state && !isUsdt() && state.__vpCurrencyAdjusted) { state.selectedChip=10; state.__vpCurrencyAdjusted=false; }
     });
     document.querySelectorAll("#pageAviator .aviator-panels-grid .aviator-quick-grid").forEach(grid=>{
       const buttons=Array.from(grid.querySelectorAll("button"));
-      buttons.slice(0,4).forEach((b,i)=>{ if(isUsdt()){const amount=usdtAviatorChips[i];const label="$"+amount;if(b.textContent!==label)b.textContent=label;const panel=b.closest("#aviatorPanelCard1")?1:2;b.setAttribute("onclick","setAviatorQuickBet("+panel+", "+amount+")");b.dataset.vpQuickAmount=String(amount);} });
+      buttons.slice(0,4).forEach((b,i)=>{const panel=b.closest("#aviatorPanelCard1")?1:2;if(isUsdt()){const amount=usdtAviatorChips[i];const label="$"+amount;if(b.textContent!==label)b.textContent=label;b.setAttribute("onclick","setAviatorQuickBet("+panel+", "+amount+")");b.dataset.vpQuickAmount=String(amount);}else{const amount=[50,100,500,1000][i];const label=amount.toLocaleString("en-US");if(b.textContent!==label)b.textContent=label;b.setAttribute("onclick","setAviatorQuickBet("+panel+", "+amount+")");}});
     });
     const topup=document.querySelector("#aviatorTopUpPromptBox p");
     const deposit=document.querySelector("#aviatorTopUpPromptBox button");
@@ -15779,7 +15779,7 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
     const dtCaption=document.querySelector("#gamePaneDT [style*='SELECT CHIP']");
     if(dtCaption){const label=isUsdt()?"SELECT CHIP (MIN $1)":"SELECT CHIP (MIN RS. 10)";if(dtCaption.textContent!==label)dtCaption.textContent=label;}
     const zeroLabels=["htBetLblHead","htBetLblTail","dtBetLblDragon","dtBetLblTie","dtBetLblTiger","abBetLblAndar","abBetLblBahar"];
-    zeroLabels.forEach(id=>{const el=document.getElementById(id);if(!el)return;const match=el.textContent.trim().match(/^(?:Rs\\.|\\$)\\s*(.*)$/);if(match){const label=symbol()+match[1];if(el.textContent!==label)el.textContent=label;}});
+    zeroLabels.forEach(id=>{const el=document.getElementById(id);if(!el)return;const match=el.textContent.trim().match(/^(?:Rs\\.|\\$)\\s*(.*)$/);if(match){const label=symbol()+match[1];if(el.textContent!==label)el.textContent=label;}});\n    updateMoneyLabels();
   }
   const originalStandard=window.selectStandardGameChip;
   window.selectStandardGameChip=function(inputId,amount,button){
