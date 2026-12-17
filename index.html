@@ -1200,6 +1200,7 @@
                         <option value="RU">Russia</option><option value="UA">Ukraine</option><option value="OTHER">Other country</option>
                     </select>
                 </div>
+                <button id="vpSaveCountryBtn" type="button" class="vp-auth-submit" style="display:none; margin:8px 0 14px;" onclick="savePendingUserCountry()">Save Country & Continue</button>
 
                 <label class="vp-auth-field-label" for="authEmail">Email address</label>
                 <div class="vp-auth-input-wrap">
@@ -4728,6 +4729,43 @@ let cachedBonusHistoryLogs = [];
             if (forgotLink) forgotLink.style.display = isRegister ? 'none' : '';
         };
 
+        let pendingCountryUser = null;
+        window.requireOneTimeCountrySelection = function(user, profileData) {
+            const data = profileData || {};
+            if (data.countryCode || data.walletCurrency) return false;
+            pendingCountryUser = user;
+            const screen = document.getElementById('authScreen');
+            const label = document.getElementById('vpAuthCountryLabel');
+            const wrap = document.getElementById('vpAuthCountryWrap');
+            const save = document.getElementById('vpSaveCountryBtn');
+            if (screen) screen.style.display = 'flex';
+            if (label) { label.style.display = 'block'; label.textContent = 'Select your country (one-time setup)'; }
+            if (wrap) wrap.style.display = 'flex';
+            if (save) save.style.display = 'block';
+            const username = document.getElementById('authUsername'); if (username) username.style.display = 'none';
+            const usernameLabel = document.getElementById('vpAuthUsernameLabel'); if (usernameLabel) usernameLabel.style.display = 'none';
+            const submit = document.querySelector('.vp-auth-submit:not(#vpSaveCountryBtn)'); if (submit) submit.style.display = 'none';
+            const googleBtn = document.querySelector('[onclick*="executeGoogleAuthenticationLink"]'); if (googleBtn) googleBtn.style.display = 'none';
+            triggerToastDisplay('Please select your country once to finish setting up your account.');
+            return true;
+        };
+        window.savePendingUserCountry = function() {
+            const select = document.getElementById('authCountrySelect');
+            const code = select ? select.value : '';
+            if (!pendingCountryUser || !code) { triggerToastDisplay('Please select your country.'); return; }
+            const name = select.selectedOptions[0]?.text.replace(/\\s+—\\s+PKR$/, '').replace(/\\s+\\(.*\\)$/, '') || code;
+            const currency = code === 'PK' ? 'PKR' : 'USDT';
+            const user = pendingCountryUser;
+            db.collection('users').doc(user.uid).set({ countryCode: code, countryName: name, walletCurrency: currency, currencySelectedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).then(() => {
+                pendingCountryUser = null;
+                const screen = document.getElementById('authScreen'); if (screen) screen.style.display = 'none';
+                const save = document.getElementById('vpSaveCountryBtn'); if (save) save.style.display = 'none';
+                const submit = document.querySelector('.vp-auth-submit:not(#vpSaveCountryBtn)'); if (submit) submit.style.display = '';
+                const googleBtn = document.querySelector('[onclick*="executeGoogleAuthenticationLink"]'); if (googleBtn) googleBtn.style.display = '';
+                triggerToastDisplay('Country saved successfully!');
+            }).catch(err => triggerToastDisplay(err.message || 'Could not save country.'));
+        };
+
         window.handleAuthAction = function() {
             const email = document.getElementById('authEmail').value.trim();
             const pass = document.getElementById('authPassword').value;
@@ -4791,7 +4829,8 @@ let cachedBonusHistoryLogs = [];
                                 auth.signOut();
                                 triggerToastDisplay("Account Blocked: Contact Support.");
                             } else {
-                                triggerToastDisplay("Logged In Successfully!");
+                                const profile = doc.exists ? (doc.data() || {}) : {};
+                                if (!requireOneTimeCountrySelection(cred.user, profile)) triggerToastDisplay("Logged In Successfully!");
                             }
                         });
                     })
@@ -4854,12 +4893,13 @@ let cachedBonusHistoryLogs = [];
                             triggerToastDisplay("Google Sign In Successful!");
                         });
                     } else {
-                        if(doc.data().isBlocked) {
+                        const existingProfile = doc.data() || {};
+                        if(existingProfile.isBlocked) {
                             auth.signOut();
                             triggerToastDisplay("Account Blocked.");
                             return;
                         }
-                        triggerToastDisplay("Welcome Back!");
+                        if (!requireOneTimeCountrySelection(user, existingProfile)) triggerToastDisplay("Welcome Back!");
                     }
                 });
             }).catch(err => triggerToastDisplay(err.message));
