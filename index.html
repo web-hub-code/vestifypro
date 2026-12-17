@@ -5222,8 +5222,8 @@ let cachedBonusHistoryLogs = [];
                     ? "background: linear-gradient(135deg, #eab308, #ca8a04);"
                     : (isOffr ? "background: linear-gradient(135deg, #a855f7, #7c3aed);" : "");
                 const iconHtml = isSpec
-                    ? \`<i class="fa-solid fa-crown" style="color:#eab308; font-size:10px;"></i>\`
-                    : (isOffr ? \`<i class="fa-solid fa-bolt-lightning" style="color:#a855f7; font-size:10px;"></i>\` : \`<i class="fa-solid fa-circle-check" style="color:#0ea5e9; font-size:10px;"></i>\`);
+                    ? `<i class="fa-solid fa-crown" style="color:#eab308; font-size:10px;"></i>`
+                    : (isOffr ? `<i class="fa-solid fa-bolt-lightning" style="color:#a855f7; font-size:10px;"></i>` : `<i class="fa-solid fa-circle-check" style="color:#0ea5e9; font-size:10px;"></i>`);
                 const currencyLabel = node.currency === "USDT" ? "USDT" : "Rs.";
                 const safeNodeName = String(node.nodeId).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/</g, "&lt;");
                 const lease = userNodeLeasesByName[String(node.nodeId)] || null;
@@ -5231,23 +5231,23 @@ let cachedBonusHistoryLogs = [];
                 const leaseIsActive = Boolean(lease && isExistingNodeLeaseStillActive(lease, Date.now()));
                 const activationMarkup = leaseIsActive
                     ? (Number.isFinite(leaseEndMs)
-                        ? \`<p class="vp-node-lease-countdown"><span class="vp-node-activated-label">● ACTIVATED</span><span>Time left: <b data-node-countdown-end="\${leaseEndMs}">\${formatNodeCountdown(leaseEndMs - Date.now())}</b></span></p>\`
-                        : \`<p class="vp-node-lease-countdown"><span class="vp-node-activated-label">● ACTIVATED</span><span>Countdown unavailable</span></p>\`)
+                        ? `<p class="vp-node-lease-countdown"><span class="vp-node-activated-label">● ACTIVATED</span><span>Time left: <b data-node-countdown-end="${leaseEndMs}">${formatNodeCountdown(leaseEndMs - Date.now())}</b></span></p>`
+                        : `<p class="vp-node-lease-countdown"><span class="vp-node-activated-label">● ACTIVATED</span><span>Countdown unavailable</span></p>`)
                     : "";
                 const actionMarkup = leaseIsActive
-                    ? \`<button class="buy-plan-btn vp-node-activated-btn" type="button" disabled aria-label="\${node.nodeId} already activated">Activated</button>\`
-                    : \`<button class="buy-plan-btn" style="\${btnStyle}" onclick="leaseHardwareNode('\${safeNodeName}', \${node.cost}, \${node.dailyYield}, \${node.duration}, '\${node.currency}')">Activate</button>\`;
-                const cardHtml = \`<div class="plan-card \${borderClass} \${leaseIsActive ? "vp-node-is-activated" : ""}">
-                    <img src="\${node.imageUrl}" class="plan-node-img" alt="Node">
+                    ? `<button class="buy-plan-btn vp-node-activated-btn" type="button" disabled aria-label="${node.nodeId} already activated">Activated</button>`
+                    : `<button class="buy-plan-btn" style="${btnStyle}" onclick="leaseHardwareNode('${safeNodeName}', ${node.cost}, ${node.dailyYield}, ${node.duration}, '${node.currency}')">Activate</button>`;
+                const cardHtml = `<div class="plan-card ${borderClass} ${leaseIsActive ? "vp-node-is-activated" : ""}">
+                    <img src="${node.imageUrl}" class="plan-node-img" alt="Node">
                     <div class="plan-details">
-                        <h4>\${node.nodeId} \${iconHtml}</h4>
-                        <p>Price: <b>\${currencyLabel} \${node.cost.toLocaleString()}</b> | Daily: <span>\${currencyLabel} \${node.dailyYield}/Day</span></p>
-                        \${node.description ? \`<p>\${node.description}</p>\` : ""}
-                        <p style="color:var(--text-muted); font-size:10px;">Duration: \${node.duration} Days</p>
-                        \${activationMarkup}
+                        <h4>${node.nodeId} ${iconHtml}</h4>
+                        <p>Price: <b>${currencyLabel} ${node.cost.toLocaleString()}</b> | Daily: <span>${currencyLabel} ${node.dailyYield}/Day</span></p>
+                        ${node.description ? `<p>${node.description}</p>` : ""}
+                        <p style="color:var(--text-muted); font-size:10px;">Duration: ${node.duration} Days</p>
+                        ${activationMarkup}
                     </div>
-                    \${actionMarkup}
-                </div>\`;
+                    ${actionMarkup}
+                </div>`;
                 if (isSpec) gSpec.innerHTML += cardHtml;
                 else if (isOffr) gOffr.innerHTML += cardHtml;
                 else gNorm.innerHTML += cardHtml;
