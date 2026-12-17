@@ -3054,6 +3054,8 @@
             ["aviatorBetAmountInput","aviatorBetAmountInput2","minesBetInput","mcBetInput","htBetInput","dtBetAmount","abBetAmount"].forEach(id => { const el = document.getElementById(id); if (!el) return; el.min = String(l.min); el.max = String(l.max); if (Number(el.value) < l.min || Number(el.value) > l.max) el.value = String(l.min); });
             const input = document.getElementById("pkrDepositInput");
             if (input) { input.min = String(walletCurrencyConfig[userWalletCurrency].minDeposit); input.placeholder = userWalletCurrency === "USDT" ? "Enter USDT amount (Min: $10)" : "Enter Amount in PKR (Min: 200)"; }
+            const txInput = document.getElementById("depositTxIDInput");
+            if (txInput) txInput.placeholder = userWalletCurrency === "USDT" ? "USDT transaction hash / reference" : "Transaction ID / TID (11-12 Digits)";
         }
         function loadWalletCurrencyConfig() {
             db.collection("system_settings").doc("wallet_currency_config").onSnapshot(doc => {
@@ -5281,7 +5283,7 @@ let cachedBonusHistoryLogs = [];
             const depositCurrency = userWalletCurrency;
             const depositMinimum = Number((walletCurrencyConfig[depositCurrency] || walletCurrencyConfig.PKR).minDeposit);
             if(!Number.isFinite(inputVal) || inputVal < depositMinimum) { triggerToastDisplay("Minimum deposit amount is " + (depositCurrency === "USDT" ? "$" : "Rs. ") + depositMinimum + "."); return; }
-            if(!tid || tid.length < 11 || tid.length > 12) { triggerToastDisplay("Enter valid 11-12 digit Transaction ID."); return; }
+            if (depositCurrency === "USDT" ? !/^[A-Za-z0-9]{20,100}$/.test(tid) : (!tid || tid.length < 11 || tid.length > 12)) { triggerToastDisplay(depositCurrency === "USDT" ? "Enter a valid USDT transaction hash / reference." : "Enter valid 11-12 digit Transaction ID."); return; }
 
             db.collection("deposits").add({
                 userId: currentUserId, amount: inputVal, currency: depositCurrency, countryCode: userCountryCode, countryName: userCountryName,
@@ -6469,7 +6471,15 @@ window.authenticateAdminSystemKey = function() {
         };
 
         window.openDepositModal = function() {
-            selectDepositGatewayChannel(activeGatewayChannel);
+            if (userWalletCurrency === "USDT") {
+                selectDepositGatewayChannel("USDT");
+                ["chkEasyPaisa","chkJazzCash"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
+                const usdtBtn = document.getElementById("chkUSDT"); if (usdtBtn) usdtBtn.style.display = "block";
+            } else {
+                ["chkEasyPaisa","chkJazzCash","chkUSDT"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "block"; });
+                selectDepositGatewayChannel(activeGatewayChannel === "USDT" ? "EasyPaisa" : activeGatewayChannel);
+            }
+            applyWalletCurrencyToGameInputs();
             openModal('depositModal');
         };
         window.openTransferModal = () => openModal('transferModal');
@@ -7449,7 +7459,7 @@ window.authenticateAdminSystemKey = function() {
     const depositCurrency = userWalletCurrency;
     const depositMinimum = Number((walletCurrencyConfig[depositCurrency] || walletCurrencyConfig.PKR).minDeposit);
     if (!Number.isFinite(inputVal) || inputVal < depositMinimum) { triggerToastDisplay("Minimum deposit amount is " + (depositCurrency === "USDT" ? "$" : "Rs. ") + depositMinimum + "."); return; }
-    if (!tid || tid.length < 11 || tid.length > 12) { triggerToastDisplay("Enter valid 11-12 digit Transaction ID."); return; }
+    if (depositCurrency === "USDT" ? !/^[A-Za-z0-9]{20,100}$/.test(tid) : (!tid || tid.length < 11 || tid.length > 12)) { triggerToastDisplay(depositCurrency === "USDT" ? "Enter a valid USDT transaction hash / reference." : "Enter valid 11-12 digit Transaction ID."); return; }
 
     const u = auth.currentUser;
     const profile = userCache[currentUserId] || {};
