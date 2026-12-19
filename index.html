@@ -4808,9 +4808,17 @@ let cachedBonusHistoryLogs = [];
                 currentUserId = user.uid;
                 window.dispatchEvent(new Event("vpChatUserChanged"));
                 // Always check the saved profile on every authenticated session, including returning Google users and restored sessions.
-                db.collection("users").doc(user.uid).get().then(profileDoc => {
+                const readProfileWithRetry = (attempt = 0) => db.collection("users").doc(user.uid).get().then(profileDoc => {
+                    if (profileDoc.exists || attempt >= 8) return profileDoc;
+                    return new Promise(resolve => window.setTimeout(resolve, 250)).then(() => readProfileWithRetry(attempt + 1));
+                });
+                readProfileWithRetry().then(profileDoc => {
                     if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
                     const profile = profileDoc.exists ? (profileDoc.data() || {}) : {};
+                    if (profile.isBlocked === true) {
+                        auth.signOut().then(() => triggerToastDisplay("Account Blocked: Contact Support."));
+                        return;
+                    }
                     if (authEl) authEl.classList.remove('vp-auth-session-pending');
                     if (requireOneTimeCountrySelection(user, profile)) {
                         if (showcaseEl) showcaseEl.style.display = 'none';
@@ -4819,7 +4827,18 @@ let cachedBonusHistoryLogs = [];
                         return;
                     }
                     if (requireTermsAcceptance(user, profile)) { vpHideAppLoader(); return; }
-                    if (authEl) authEl.style.display = 'none';
+                    if (authEl) {
+                        authEl.classList.remove('vp-auth-session-pending', 'vp-auth-welcome-mode', 'vp-auth-form-mode');
+                        authEl.style.display = 'none';
+                    }
+                    const homePage = document.getElementById('pageHome');
+                    if (homePage) {
+                        document.querySelectorAll('.app-view-page').forEach(page => {
+                            page.classList.toggle('active-page', page === homePage);
+                            page.setAttribute('aria-hidden', page === homePage ? 'false' : 'true');
+                            page.style.setProperty('display', page === homePage ? 'flex' : 'none', 'important');
+                        });
+                    }
                     document.body.classList.remove('vp-public-auth-open');
                     if (showcaseEl) showcaseEl.style.display = 'none';
                     syncProfileRealtimeMetrics();
@@ -5138,18 +5157,11 @@ let cachedBonusHistoryLogs = [];
                 }).catch(e => triggerToastDisplay(e.message || e));
             } else {
                 auth.signInWithEmailAndPassword(email, pass)
-                    .then(cred => {
-                        db.collection("users").doc(cred.user.uid).get().then(doc => {
-                            if(doc.exists && doc.data().isBlocked) {
-                                auth.signOut();
-                                triggerToastDisplay("Account Blocked: Contact Support.");
-                            } else {
-                                const profile = doc.exists ? (doc.data() || {}) : {};
-                                if (!requireOneTimeCountrySelection(cred.user, profile)) triggerToastDisplay("Logged In Successfully!");
-                            }
-                        });
+                    .then(() => {
+                        // The auth-state listener is the single source of truth for profile checks and dashboard routing.
+                        triggerToastDisplay("Logged In Successfully!");
                     })
-                    .catch(e => triggerToastDisplay(e.message));
+                    .catch(e => triggerToastDisplay(e.message || "Could not sign in. Please try again."));
             }
         };
 
