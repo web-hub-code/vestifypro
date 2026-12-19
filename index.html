@@ -4808,9 +4808,12 @@ let cachedBonusHistoryLogs = [];
                 currentUserId = user.uid;
                 window.dispatchEvent(new Event("vpChatUserChanged"));
                 // Always check the saved profile on every authenticated session, including returning Google users and restored sessions.
+                // New email/Google accounts can authenticate before their profile write finishes.
+                // Keep waiting for the profile rather than prematurely treating a brief write race
+                // as a profile with no countryCode (which reopens the login form).
                 const readProfileWithRetry = (attempt = 0) => db.collection("users").doc(user.uid).get().then(profileDoc => {
-                    if (profileDoc.exists || attempt >= 8) return profileDoc;
-                    return new Promise(resolve => window.setTimeout(resolve, 250)).then(() => readProfileWithRetry(attempt + 1));
+                    if (profileDoc.exists || attempt >= 40) return profileDoc;
+                    return new Promise(resolve => window.setTimeout(resolve, 500)).then(() => readProfileWithRetry(attempt + 1));
                 });
                 readProfileWithRetry().then(profileDoc => {
                     if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
