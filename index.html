@@ -17082,6 +17082,42 @@ html,body,#app,main{max-width:100%;overflow-x:hidden}
 }
 @media(prefers-reduced-motion:reduce){#pageHome .plan-card.vp-node-premium-card,#pageHome .plan-tab-trigger{transition:none!important}}
 </style>
+
+<style id="vp-mining-node-visual-balance-v2">
+/* Rebalance node cards: larger artwork, calmer type scale, generous visual hierarchy. */
+#pageHome .plans-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px!important}
+#pageHome .plan-card.vp-node-premium-card{border-radius:20px!important;background:linear-gradient(155deg,#182942 0%,#101b2d 58%,#171d32 100%)!important}
+#pageHome .vp-node-art{height:176px!important;min-height:176px!important}
+#pageHome .vp-node-art .plan-node-img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;opacity:.96!important;filter:saturate(1.08) contrast(1.03)}
+#pageHome .vp-node-art:after{inset:48% 0 0!important;background:linear-gradient(180deg,transparent,rgba(5,12,24,.78))!important}
+#pageHome .vp-node-category{font-size:8px!important;padding:5px 8px!important;background:rgba(8,16,29,.76)!important}
+#pageHome .vp-node-premium-details{padding:13px 14px 14px!important;gap:9px!important}
+#pageHome .vp-node-title-row h4{font-size:13px!important;letter-spacing:.05px!important}
+#pageHome .vp-node-status{font-size:7px!important;padding:4px 6px!important}
+#pageHome .vp-node-description{font-size:9px!important;line-height:1.4!important}
+#pageHome .vp-node-metrics{gap:6px!important}
+#pageHome .vp-node-metric{padding:8px 9px!important;gap:3px!important;border-radius:10px!important}
+#pageHome .vp-node-metric span{font-size:7px!important;letter-spacing:.55px!important}
+#pageHome .vp-node-metric b{font-size:10px!important;line-height:1.25!important}
+#pageHome .vp-node-action-row .buy-plan-btn{min-height:37px!important;font-size:10px!important;padding:8px 11px!important}
+@media(max-width:650px){
+ #pageHome .plans-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:0 13px!important}
+ #pageHome .plan-card.vp-node-premium-card{display:flex!important;flex-direction:column!important}
+ #pageHome .vp-node-art{height:190px!important;min-height:190px!important}
+ #pageHome .vp-node-art .plan-node-img{height:190px!important;min-height:190px!important;width:100%!important;object-fit:cover!important}
+ #pageHome .vp-node-category{top:11px!important;left:11px!important;font-size:8px!important;padding:6px 9px!important}
+ #pageHome .vp-node-premium-details{padding:12px 13px 13px!important;gap:8px!important}
+ #pageHome .vp-node-title-row h4{font-size:13px!important}
+ #pageHome .vp-node-metric{padding:8px 9px!important}
+ #pageHome .vp-node-metric span{font-size:7px!important}
+ #pageHome .vp-node-metric b{font-size:10px!important}
+ #pageHome .vp-node-action-row .buy-plan-btn{min-height:39px!important}
+}
+@media(max-width:380px){
+ #pageHome .vp-node-art,#pageHome .vp-node-art .plan-node-img{height:165px!important;min-height:165px!important}
+ #pageHome .vp-node-premium-details{padding:11px!important}
+}
+</style>
 </body>
 </html>
 
