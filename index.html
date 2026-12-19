@@ -4745,10 +4745,10 @@ let cachedBonusHistoryLogs = [];
             setWalletText('avBonusSubLbl', formatWalletMoney(bonus));
             const checkinText = document.querySelector("#btnDailyCheckin")?.parentElement?.querySelector("p");
             if (checkinText) checkinText.textContent = userWalletCurrency === "USDT"
-                ? "Claim free USDT 0.01 play bonus daily"
+                ? "Claim free USDT 0.50 play bonus daily"
                 : "Claim free Rs. 5 PKR play bonus daily";
             const wheelPrizes = userWalletCurrency === "USDT"
-                ? [0, 0.01, 0.01, 0, 0.02, 0.01, 0.03, 0, 0.02, 0.01]
+                ? [0, 0.25, 0.5, 0, 0.75, 1, 1.5, 0, 1, 0.5]
                 : [5, 10, 4, 0, 10, 15, 20, 0, 12, 18];
             const wheelPrefix = userWalletCurrency === "USDT" ? "USDT " : "Rs. ";
             document.querySelectorAll("#vpLuckyWheelDisc .vp-lucky-wheel-label").forEach((label, index) => {
@@ -4757,7 +4757,7 @@ let cachedBonusHistoryLogs = [];
             const socialTaskText = document.querySelector("#btnFbTask")?.parentElement?.querySelector("p");
             if (socialTaskText && !document.getElementById("btnFbTask")?.disabled) {
                 socialTaskText.textContent = userWalletCurrency === "USDT"
-                    ? "Follow page & earn USDT 0.01 play bonus"
+                    ? "Follow page & earn USDT 0.60 play bonus"
                     : "Follow page & earn Rs. 20 play bonus";
             }
             if (typeof updateAviatorMilestoneUI === 'function') updateAviatorMilestoneUI();
@@ -5686,7 +5686,7 @@ let cachedBonusHistoryLogs = [];
            ========================================================================= */
         window.claimDailyCheckinBonus = function() {
             if (!currentUserId) { triggerToastDisplay("Please sign in first."); return; }
-            const reward = userWalletCurrency === "USDT" ? 0.01 : 5;
+            const reward = userWalletCurrency === "USDT" ? 0.50 : 5;
             const prefix = userWalletCurrency === "USDT" ? "USDT " : "Rs. ";
             const userRef = db.collection("users").doc(currentUserId);
             db.runTransaction(async (tx) => {
@@ -5718,7 +5718,7 @@ let cachedBonusHistoryLogs = [];
                 const profile = userDoc.data() || {};
                 const currency = String(profile.walletCurrency || (profile.countryCode && profile.countryCode !== "PK" ? "USDT" : "PKR")).toUpperCase();
                 if (profile.completedFbTask) throw new Error("TASK_ALREADY_CLAIMED");
-                const amount = currency === "USDT" ? 0.01 : 20;
+                const amount = currency === "USDT" ? 0.60 : 20;
                 tx.update(userRef, {
                     bonusBalance: firebase.firestore.FieldValue.increment(amount),
                     balance: firebase.firestore.FieldValue.increment(amount),
