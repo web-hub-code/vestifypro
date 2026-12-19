@@ -17801,8 +17801,10 @@ html body #authScreen.vp-auth-modern .vp-auth-footer{margin-top:0!important;padd
 
 <style id="vp-public-long-landing-v3">
 /* Public welcome page is the only visible unauthenticated view. */
-html,body.vp-public-auth-open{overflow:hidden!important;height:100%!important}
-body.vp-public-auth-open{position:fixed!important;width:100%!important;inset:0!important;background:#071326!important}
+/* Keep the public welcome screen scrollable on touch and desktop.
+   The auth panel owns its own vertical scrolling; do not lock the document/body. */
+html,body.vp-public-auth-open{overflow-x:hidden!important;min-height:100%!important;height:auto!important}
+body.vp-public-auth-open{position:relative!important;width:100%!important;inset:auto!important;background:#071326!important}
 #authScreen.vp-auth-session-pending{display:none!important;visibility:hidden!important;pointer-events:none!important}
 #authScreen.vp-auth-welcome-mode{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;display:block!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;background:#071326!important}
 #authScreen.vp-auth-welcome-mode:before,#authScreen.vp-auth-welcome-mode:after{display:none!important;content:none!important}
