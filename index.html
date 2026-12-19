@@ -1772,24 +1772,15 @@
         </div>
 
         
-        <!-- MODERN USER FEATURE: ACCOUNT SECURITY, DEVICE & PASSWORD RESET -->
+        <!-- Keep the unique P&L shortcut here; password reset and account activity live in Account & Security. -->
         <div id="accountSecurityQuickActionsCard" class="stats-dashboard" style="margin: 0 16px 14px 16px; padding: 14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span style="font-size:12px; font-weight:800; color:var(--sky-primary);"><i class="fa-solid fa-shield-halved"></i> Account Security & Quick Actions</span>
-                <span id="user2faStatusBadge" style="font-size:10px; font-weight:800; color:#10b981; background:rgba(16,185,129,0.14); padding:2px 8px; border-radius:99px;">Protected</span>
-            </div>
-            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; font-size:10px;">
-                <button type="button" class="aviator-chip-btn" onclick="openForgotPasswordModal()" style="padding:8px 6px; display:flex; flex-direction:column; align-items:center; gap:4px;">
-                    <i class="fa-solid fa-key" style="color:#eab308; font-size:13px;"></i>
-                    <span>Reset Password</span>
-                </button>
-                <button type="button" class="aviator-chip-btn" onclick="openUserActivityModal()" style="padding:8px 6px; display:flex; flex-direction:column; align-items:center; gap:4px;">
-                    <i class="fa-solid fa-clock-rotate-left" style="color:#38bdf8; font-size:13px;"></i>
-                    <span>Login & Audit</span>
-                </button>
-                <button type="button" class="aviator-chip-btn" onclick="openPnlSummaryModal()" style="padding:8px 6px; display:flex; flex-direction:column; align-items:center; gap:4px;">
-                    <i class="fa-solid fa-chart-line" style="color:#10b981; font-size:13px;"></i>
-                    <span>Profit & P&L</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                <div style="min-width:0;">
+                    <span style="font-size:12px; font-weight:800; color:var(--sky-primary);"><i class="fa-solid fa-chart-line"></i> Performance Summary</span>
+                    <p style="font-size:10px; color:var(--text-muted); margin:4px 0 0;">Review your profit and loss summary.</p>
+                </div>
+                <button type="button" class="aviator-chip-btn" onclick="openPnlSummaryModal()" style="padding:9px 12px; white-space:nowrap;">
+                    <i class="fa-solid fa-chart-line" aria-hidden="true"></i> Profit &amp; P&amp;L
                 </button>
             </div>
         </div>
@@ -1949,10 +1940,8 @@
         <p>All your account tools and platform features in one place.</p>
       </section>
       <div class="vp-more-page-grid" id="vpMoreFeatureGrid">
-        <button type="button" class="vp-more-page-item" onclick="routeToView('pageAviator','nvMore')"><i class="fa-solid fa-plane-departure"></i><span>Aviator</span></button>
         <button type="button" class="vp-more-page-item" onclick="routeToView('pageReferral','nvMore')"><i class="fa-solid fa-share-nodes"></i><span>Referral</span></button>
         <button type="button" class="vp-more-page-item" onclick="routeToView('pageLegalHub','nvMore')"><i class="fa-solid fa-shield-halved"></i><span>Info Hub</span></button>
-        <button type="button" class="vp-more-page-item" onclick="vpOpenAccountCenter()"><i class="fa-solid fa-sliders"></i><span>Account Tools</span></button>
       </div>
       <div id="vpMoreMovedFeatures"></div>
 
@@ -2032,10 +2021,7 @@
         var broadcast=document.getElementById('liveBroadcastTickerContainer');
         if(broadcast && broadcast.parentNode!==home) home.insertBefore(broadcast,social ? social.nextSibling : home.firstChild);
         else if(broadcast) home.insertBefore(broadcast,social ? social.nextSibling : home.firstChild);
-        ['vpCommandDashboard','vpGamingVisualLobby'].forEach(function(id){
-          var el=document.getElementById(id);
-          if(el&&home.contains(el)) host.appendChild(el);
-        });
+        /* Keep the primary dashboard and featured game lobby on Home. */
         var quick=home.querySelector('.quick-actions');
         if(quick){
           var node=quick.nextElementSibling;
@@ -16603,6 +16589,12 @@ html[data-theme="dark"]{color-scheme:dark!important}
 html body #themeToggleBtn,
 html body .theme-toggle-btn,
 html body .vp-theme-toggle{display:none!important;visibility:hidden!important;pointer-events:none!important}
+
+<style id="vp-duplicate-entrypoints-cleanup-v1">
+/* The More grid now contains only destinations not already represented by primary navigation or the visible account center. */
+#pageMore .vp-more-page-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#pageMore .vp-more-page-item{min-width:0}
+</style>
 </style>
 </body>
 </html>
