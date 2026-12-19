@@ -1604,9 +1604,6 @@
                 </div>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-                <button type="button" class="vp-theme-toggle" id="themeToggleBtn" onclick="toggleAppColorTheme()" aria-label="Switch theme" aria-pressed="false">
-                    <i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark</span>
-                </button>
                 <button class="notif-bell-btn" id="notifBellBtn" onclick="openNotificationsInboxModal()" title="Notifications">
                     <i class="fa-solid fa-bell" aria-hidden="true"></i>
                     <span id="notifUnreadBadge" class="notif-badge-dot">0</span>
@@ -4645,8 +4642,8 @@ let cachedBonusHistoryLogs = [];
             }
             const milestoneHint = document.querySelector("#aviatorMilestoneSpinModal p");
             if (milestoneHint) milestoneHint.innerHTML = userWalletCurrency === "USDT"
-                ? 'Available Spins: <b id="milestoneModalSpinsCount" style="color:#10b981;">' + aviatorFreeSpinsAvailable + '</b> | Win up to <b>0.35 USDT</b> per spin!'
-                : 'Available Spins: <b id="milestoneModalSpinsCount" style="color:#10b981;">' + aviatorFreeSpinsAvailable + '</b> | Win up to <b>Rs. 100</b> per spin!';
+                ? 'Available Spins: <b  style="color:#10b981;">' + aviatorFreeSpinsAvailable + '</b> | Win up to <b>0.35 USDT</b> per spin!'
+                : 'Available Spins: <b  style="color:#10b981;">' + aviatorFreeSpinsAvailable + '</b> | Win up to <b>Rs. 100</b> per spin!';
             const center = document.getElementById("milestoneWheelCenterText");
             if (center) center.innerHTML = userWalletCurrency === "USDT" ? "0 - 0.35<br>USDT" : "0 - 100<br>PKR";
             refreshMilestoneModalButtons();
@@ -11816,16 +11813,16 @@ window.authenticateAdminSystemKey = function() {
     if (!modal) return;
     const p = prefs();
     modal.classList.toggle("vp-chat-compact", !!p.compact);
-    modal.classList.toggle("vp-chat-light", !!p.light);
+
     const compactBtn = byId("vpChatCompactToggle");
-    const lightBtn = byId("vpChatLightToggle");
+
     const soundBtn = byId("vpChatSoundToggle");
     const browserBtn = byId("vpChatBrowserToggle");
-    [[compactBtn,p.compact],[lightBtn,p.light],[soundBtn,p.sound],[browserBtn,p.browser]].forEach(([el,on])=>el?.classList.toggle("is-active",!!on));
+    [[compactBtn,p.compact],[soundBtn,p.sound],[browserBtn,p.browser]].forEach(([el,on])=>el?.classList.toggle("is-active",!!on));
     if (soundBtn) soundBtn.textContent = "Sound: " + (p.sound ? "On" : "Off");
     if (browserBtn) browserBtn.textContent = "Browser alerts: " + (p.browser ? "On" : "Off");
     if (compactBtn) compactBtn.textContent = p.compact ? "Comfortable view" : "Compact view";
-    if (lightBtn) lightBtn.textContent = p.light ? "Dark appearance" : "Light appearance";
+
     const languageBtn = byId("vpChatLanguageToggle");
     if (languageBtn) languageBtn.textContent = "Translate: " + ((localStorage.getItem(userKey("language")) || "ur") === "ur" ? "Urdu" : "English");
   }
@@ -11882,7 +11879,7 @@ window.authenticateAdminSystemKey = function() {
       modal.insertBefore(toolbar, feed);
       const panel = document.createElement("div");
       panel.id = "vpChatSettingsPanel";
-      panel.innerHTML = '<button id="vpChatSoundToggle" type="button">Sound: On</button><button id="vpChatBrowserToggle" type="button">Browser alerts: Off</button><button id="vpChatCompactToggle" type="button">Compact view</button><button id="vpChatLightToggle" type="button">Light appearance</button><button id="vpChatLanguageToggle" type="button">Translate: Urdu</button>';
+      panel.innerHTML = '<button id="vpChatSoundToggle" type="button">Sound: On</button><button id="vpChatBrowserToggle" type="button">Browser alerts: Off</button><button id="vpChatCompactToggle" type="button">Compact view</button><button id="vpChatLanguageToggle" type="button">Translate: Urdu</button>';
       modal.insertBefore(panel, feed);
       const jump = document.createElement("button");
       jump.id = "vpChatJumpLatest";
@@ -11912,7 +11909,7 @@ window.authenticateAdminSystemKey = function() {
         byId("vpChatBrowserToggle").textContent = "Browser alerts: " + (p.browser ? "On" : "Off");
       });
       byId("vpChatCompactToggle").addEventListener("click", () => { const p=prefs(); p.compact=!p.compact; storePrefs(p); applyPrefs(); });
-      byId("vpChatLightToggle").addEventListener("click", () => { const p=prefs(); p.light=!p.light; storePrefs(p); applyPrefs(); });
+
       byId("vpChatLanguageToggle").addEventListener("click", () => {
         const current = localStorage.getItem(userKey("language")) || "ur";
         const next = current === "ur" ? "en" : "ur";
