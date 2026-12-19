@@ -1264,11 +1264,7 @@
     <footer class="vp-auth-footer">© Vestify Pro · Secure account access</footer>
 </div>
 
-<!-- 1. LIVE TRACKER -->
-                <div id="adminTrackerSection">
-                    <h5 style="font-size: 13px; color: #38bdf8; margin-bottom: 10px;"><i class="fa-solid fa-satellite-dish"></i> Active Online Users</h5>
-                    <div id="adminLiveTrackerFeed" style="font-size: 12px; display: flex; flex-direction: column; gap: 8px;">Scanning active users...</div>
-                </div>
+<!-- Live online-user tracker removed from the visible dashboard/admin layout. -->
 
                 <!-- 2. TRANSACTIONS -->
                 <div id="adminDepositsSection" style="display: none;">
@@ -16822,5 +16818,77 @@ html body #pageGamesHub .game-hub-tab-btn:focus-visible{
 }
 
 </style>
+
+<style id="vp-centered-native-dashboard-v2">
+/* Final layout pass: keep app content centered in the space beside desktop nav. */
+html,body,#app,main{max-width:100%;overflow-x:hidden}
+.app-view-page{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:1180px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+#pageHome{width:100%!important;max-width:1180px!important;margin-inline:auto!important;align-items:stretch!important}
+#pageHome>#vpCommandDashboard,
+#pageHome>.stats-dashboard,
+#pageHome>.quick-actions,
+#pageHome>#vpGamingVisualLobby,
+#pageHome>#liveBroadcastTickerContainer,
+#pageHome>.live-social-ticker{
+  box-sizing:border-box!important;width:calc(100% - 28px)!important;
+  max-width:1120px!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important;
+}
+#pageHome>#vpCommandDashboard{padding-left:0!important;padding-right:0!important}
+#pageHome>.stats-dashboard{align-self:center!important}
+#pageHome .stats-dashboard,
+#pageHome .vp-command-welcome,
+#pageHome .vp-command-shortcuts,
+#pageHome .quick-actions{min-width:0!important;max-width:100%!important}
+#pageHome .vp-command-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#pageHome .quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#pageHome .quick-actions>*{min-width:0!important;width:100%!important}
+.app-view-page :is(.info-card,.history-card,.stats-dashboard,.vp-pro-box,.wallet-card,.settings-card,.support-card,.profile-card,.referral-card,.stat-card,.balance-card,.deposit-card,.withdraw-card,.transaction-card,.ticket-card,.plan-card,.task-card,.feature-card){
+  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;height:auto!important;
+}
+.app-view-page :is(.plans-grid,.vp-more-page-grid,.wallet-split-grid,.aviator-panels-grid,.aviator-quick-grid){
+  width:100%!important;min-width:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;
+}
+@media(min-width:1000px){
+ .app-view-page{
+   width:min(1180px,calc(100% - 94px))!important;
+   max-width:1180px!important;
+   margin-left:max(94px,calc(94px + (100vw - 94px - 1180px)/2))!important;
+   margin-right:auto!important;
+ }
+ #pageHome>#vpCommandDashboard,
+ #pageHome>.stats-dashboard,
+ #pageHome>.quick-actions,
+ #pageHome>#vpGamingVisualLobby,
+ #pageHome>#liveBroadcastTickerContainer,
+ #pageHome>.live-social-ticker{width:calc(100% - 36px)!important}
+}
+@media(max-width:999px){
+ .app-view-page{width:100%!important;margin-inline:auto!important}
+ #pageHome>#vpCommandDashboard,
+ #pageHome>.stats-dashboard,
+ #pageHome>.quick-actions,
+ #pageHome>#vpGamingVisualLobby,
+ #pageHome>#liveBroadcastTickerContainer,
+ #pageHome>.live-social-ticker{width:100%!important;margin-inline:auto!important}
+ #pageHome>#vpCommandDashboard{padding-left:0!important;padding-right:0!important}
+}
+@media(max-width:600px){
+ #pageHome .vp-command-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #pageHome .quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ .app-view-page :is(.plans-grid,.vp-more-page-grid,.wallet-split-grid,.aviator-panels-grid,.aviator-quick-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:360px){
+ #pageHome .quick-actions{grid-template-columns:minmax(0,1fr)!important}
+ .app-view-page :is(.plans-grid,.vp-more-page-grid,.wallet-split-grid,.aviator-panels-grid,.aviator-quick-grid){grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
+
 </body>
 </html>
