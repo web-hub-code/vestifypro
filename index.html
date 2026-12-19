@@ -4834,16 +4834,24 @@ let cachedBonusHistoryLogs = [];
                     renderSavedPayoutAccountCard();
                     vpHideAppLoader();
                 }).catch(err => {
+                    // Authentication has succeeded. A profile-read failure must never send a signed-in user back to Login.
                     if (authEl) {
-                        authEl.classList.remove('vp-auth-session-pending');
-                        authEl.style.display = 'flex';
-                        authEl.classList.remove('vp-auth-welcome-mode');
-                        authEl.classList.add('vp-auth-form-mode');
-                        if (typeof window.switchAuthTab === 'function') window.switchAuthTab('login');
+                        authEl.classList.remove('vp-auth-session-pending', 'vp-auth-welcome-mode', 'vp-auth-form-mode');
+                        authEl.style.display = 'none';
+                    }
+                    document.body.classList.remove('vp-public-auth-open');
+                    if (showcaseEl) showcaseEl.style.display = 'none';
+                    const homePage = document.getElementById('pageHome');
+                    if (homePage) {
+                        document.querySelectorAll('.app-view-page').forEach(page => {
+                            page.classList.toggle('active-page', page === homePage);
+                            page.setAttribute('aria-hidden', page === homePage ? 'false' : 'true');
+                            page.style.setProperty('display', page === homePage ? 'flex' : 'none', 'important');
+                        });
                     }
                     vpHideAppLoader();
-                    console.error("Could not verify saved country profile:", err);
-                    triggerToastDisplay("Unable to load your account profile. Please refresh and try again.");
+                    console.error("Could not verify saved country profile; keeping authenticated app available:", err);
+                    triggerToastDisplay("You're signed in, but account details could not sync. Please check your connection and retry.");
                 });
             } else {
                 currentUserId = null;
