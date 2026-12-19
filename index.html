@@ -4889,10 +4889,27 @@ let cachedBonusHistoryLogs = [];
                     triggerToastDisplay("You're signed in, but account details could not sync. Please check your connection and retry.");
                 });
             } else {
+                // A signed-out user must always return to the public welcome screen.
+                // Clear the signed-in auth-screen hiding styles/classes applied during login.
                 currentUserId = null;
                 pendingCountryUser = null;
                 window.dispatchEvent(new Event("vpChatUserChanged"));
-                if (authEl) { authEl.style.display = 'flex'; authEl.classList.add('vp-auth-welcome-mode'); authEl.classList.remove('vp-auth-form-mode'); }
+                document.querySelectorAll('.app-view-page').forEach(page => {
+                    page.classList.remove('active-page');
+                    page.setAttribute('aria-hidden', 'true');
+                    page.style.setProperty('display', 'none', 'important');
+                });
+                if (authEl) {
+                    authEl.classList.remove('vp-auth-hidden', 'vp-auth-session-pending', 'vp-auth-form-mode');
+                    authEl.classList.add('vp-auth-welcome-mode');
+                    authEl.style.removeProperty('display');
+                    authEl.style.removeProperty('pointer-events');
+                    authEl.style.removeProperty('z-index');
+                    authEl.style.setProperty('display', 'block', 'important');
+                    authEl.style.setProperty('pointer-events', 'auto', 'important');
+                    authEl.style.setProperty('z-index', '99999', 'important');
+                    authEl.scrollTop = 0;
+                }
                 document.body.classList.add('vp-public-auth-open');
                 if (showcaseEl) showcaseEl.style.display = 'none';
                 vpHideAppLoader();
