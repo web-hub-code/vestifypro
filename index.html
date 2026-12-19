@@ -16695,6 +16695,122 @@ html body .vp-theme-toggle{display:none!important;visibility:hidden!important;po
 #authScreen.vp-auth-modern .vp-auth-terms,
 #authScreen.vp-auth-modern .vp-auth-footer{color:#91a5bf!important}
 
+
+/* Canonical navigation and Games Hub tab styling.
+   The primary navigation currently contains five destinations, not six. */
+@media(max-width:999px){
+  html body .bottom-nav{
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:stretch!important;
+  }
+}
+html body .bottom-nav .nav-item{
+  min-width:0!important;
+  flex:1 1 0!important;
+  color:#a8bad2!important;
+  border-radius:12px!important;
+  gap:4px!important;
+}
+html body .bottom-nav .nav-item>i{
+  display:flex!important;
+  width:24px!important;
+  height:22px!important;
+  flex:0 0 24px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  color:inherit!important;
+  font-size:17px!important;
+  line-height:1!important;
+}
+html body .bottom-nav .nav-item>span{
+  display:block!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  color:inherit!important;
+  font-size:9px!important;
+  line-height:1.15!important;
+}
+html body .bottom-nav .nav-item.active{
+  color:#ff7892!important;
+  background:linear-gradient(135deg,rgba(255,69,109,.16),rgba(44,137,224,.18))!important;
+  box-shadow:inset 0 0 0 1px rgba(255,111,143,.18)!important;
+}
+html body .bottom-nav .nav-item.active>i,
+html body .bottom-nav .nav-item.active>span{color:#ff7892!important}
+html body .bottom-nav .nav-item:focus-visible{
+  outline:2px solid #ff7892!important;
+  outline-offset:-2px!important;
+}
+@media(max-width:380px){
+  html body .bottom-nav .nav-item>i{font-size:16px!important}
+  html body .bottom-nav .nav-item>span{font-size:8px!important;letter-spacing:-.1px!important}
+}
+
+/* Override legacy light-blue/white Games Hub tab fragments with the
+   current dark navy surface and neon-red active state. */
+html body #pageGamesHub .games-hub-tabs{
+  display:flex!important;
+  align-items:stretch!important;
+  gap:7px!important;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  overscroll-behavior-x:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  scrollbar-width:thin!important;
+  background:rgba(8,17,34,.92)!important;
+  border:1px solid rgba(72,150,235,.24)!important;
+  border-radius:15px!important;
+}
+html body #pageGamesHub .game-hub-tab-btn{
+  flex:0 0 auto!important;
+  min-width:82px!important;
+  min-height:54px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  padding:7px 10px!important;
+  border:1px solid rgba(83,157,235,.25)!important;
+  border-radius:12px!important;
+  background:linear-gradient(145deg,#172b48,#101c31)!important;
+  color:#dceaff!important;
+  box-shadow:none!important;
+}
+html body #pageGamesHub .game-hub-tab-btn>i{
+  color:#ff7892!important;
+  font-size:16px!important;
+  line-height:1!important;
+}
+html body #pageGamesHub .game-hub-tab-btn>span{
+  color:#dceaff!important;
+  font-size:10px!important;
+  line-height:1.15!important;
+  font-weight:750!important;
+  white-space:nowrap!important;
+}
+html body #pageGamesHub .game-hub-tab-btn.active{
+  background:linear-gradient(110deg,#d92f55 0%,#9d315f 55%,#1d65ad 100%)!important;
+  color:#fff!important;
+  border-color:rgba(255,111,143,.55)!important;
+  box-shadow:0 5px 16px rgba(217,47,85,.18)!important;
+}
+html body #pageGamesHub .game-hub-tab-btn.active>i,
+html body #pageGamesHub .game-hub-tab-btn.active>span{color:#fff!important}
+html body #pageGamesHub .game-hub-tab-btn:focus-visible{
+  outline:2px solid #ff7892!important;
+  outline-offset:2px!important;
+}
+@media(max-width:390px){
+  html body #pageGamesHub .games-hub-tabs{gap:5px!important}
+  html body #pageGamesHub .game-hub-tab-btn{min-width:76px!important;min-height:50px!important;padding:6px 7px!important}
+  html body #pageGamesHub .game-hub-tab-btn>span{font-size:9px!important}
+}
+
 </style>
 </body>
 </html>
