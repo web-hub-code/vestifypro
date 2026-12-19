@@ -7835,6 +7835,18 @@ window.authenticateAdminSystemKey = function() {
         }).then(() => window.cancelCommunityChatReply()).catch(err => { console.error("Community chat send:",err); triggerToastDisplay("Message could not be sent."); });
     };
 
+    window.toggleCommunityReactionPicker = function(button) {
+        const picker = button && button.parentElement && button.parentElement.querySelector(".vp-chat-react-picker");
+        if (!picker) return;
+        document.querySelectorAll(".vp-chat-react-picker").forEach(item => { if (item !== picker) item.hidden = true; });
+        picker.hidden = !picker.hidden;
+    };
+    document.addEventListener("click", event => {
+        if (!event.target.closest(".vp-chat-react-menu-wrap")) {
+            document.querySelectorAll(".vp-chat-react-picker").forEach(item => { item.hidden = true; });
+        }
+    });
+
     window.toggleChatEmojiReaction = function(msgId, emoji) {
         if (!currentUserId) { triggerToastDisplay("Sign in to react."); return; }
         const msgRef = db.collection("community_chat").doc(msgId);
@@ -7948,11 +7960,19 @@ window.authenticateAdminSystemKey = function() {
                 </div>
                 ${m.text ? `<div class="vp-chat-body">${String(m.text || '').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}</div>` : ''}
                 ${m.imageDataUrl && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(String(m.imageDataUrl)) ? `<img src="${m.imageDataUrl}" alt="Community image" loading="lazy" style="display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin:8px 0;">` : (m.imageUrl && /^https:\/\//i.test(String(m.imageUrl)) ? `<a href="${String(m.imageUrl).replace(/["<>]/g,"")}" target="_blank" rel="noopener noreferrer"><img src="${String(m.imageUrl).replace(/["<>]/g,"")}" alt="Community image" loading="lazy" style="display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin:8px 0;"></a>` : '')}
-                <div class="vp-chat-reactions">
-                    ${chatEmojis.map(em => {
-                        const activeCls = (currentUserId && reacted[`${currentUserId}_${em}`]) ? "reacted-by-me" : "";
-                        return `<button type="button" class="chat-react-pill ${activeCls}" onclick="toggleChatEmojiReaction('${doc.id}', '${em}')">${em} ${formatChatReactionCount(combinedR[em])}</button>`;
-                    }).join("")}
+                <div class="vp-chat-reaction-area">
+                    <div class="vp-chat-reactions">
+                        ${chatEmojis.filter(em => combinedR[em] > 0).map(em => {
+                            const activeCls = (currentUserId && reacted[`${currentUserId}_${em}`]) ? "reacted-by-me" : "";
+                            return `<button type="button" class="chat-react-pill ${activeCls}" onclick="toggleChatEmojiReaction('${doc.id}', '${em}')" aria-label="React with ${em}">${em} <span>${formatChatReactionCount(combinedR[em])}</span></button>`;
+                        }).join("")}
+                    </div>
+                    <div class="vp-chat-react-menu-wrap">
+                        <button type="button" class="vp-chat-react-trigger" onclick="toggleCommunityReactionPicker(this)" aria-label="Add reaction" title="Add reaction"><i class="fa-regular fa-face-smile"></i><span>React</span></button>
+                        <div class="vp-chat-react-picker" hidden>
+                            ${chatEmojis.map(em => `<button type="button" onclick="toggleChatEmojiReaction('${doc.id}', '${em}'); this.closest('.vp-chat-react-picker').hidden=true" aria-label="React with ${em}">${em}</button>`).join("")}
+                        </div>
+                    </div>
                 </div>
                 <div class="vp-chat-message-actions"><button type="button" onclick="startCommunityChatReply('${doc.id}')"><i class="fa-solid fa-reply"></i> Reply</button></div>
                 ${m.replyTo ? `<div class="vp-chat-reply-quote"><b>↪ ${String(m.replyTo.senderName || "Member").replace(/[&<>]/g,"")}</b><span>${String(m.replyTo.text || "Message").replace(/[&<>]/g,"")}</span></div>` : ""}
@@ -17974,3 +17994,21 @@ body.vp-public-auth-open{position:relative!important;width:100%!important;inset:
 
 
 
+
+<style id="vpModernChatReactionPicker">
+.vp-chat-reaction-area{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px;min-height:30px}
+.vp-chat-reactions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.vp-chat-reactions:empty{display:none}
+.vp-chat-reaction-area .chat-react-pill{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(148,163,184,.22);border-radius:999px;padding:4px 8px;background:rgba(148,163,184,.09);font-size:11px;line-height:1.2;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.vp-chat-reaction-area .chat-react-pill:hover{transform:translateY(-1px);border-color:rgba(56,189,248,.55)}
+.vp-chat-reaction-area .chat-react-pill.reacted-by-me{background:rgba(14,165,233,.16);border-color:#38bdf8}
+.vp-chat-react-menu-wrap{position:relative;display:inline-flex}
+.vp-chat-react-trigger{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(148,163,184,.24);border-radius:999px;padding:5px 9px;background:transparent;color:var(--text-muted);font-size:10px;font-weight:700;cursor:pointer}
+.vp-chat-react-trigger:hover,.vp-chat-react-trigger:focus-visible{color:var(--text-main);border-color:#38bdf8;background:rgba(56,189,248,.09);outline:none}
+.vp-chat-react-picker{position:absolute;z-index:30;left:0;bottom:calc(100% + 7px);display:flex;gap:3px;padding:6px;border:1px solid var(--border-color,rgba(148,163,184,.3));border-radius:14px;background:var(--bg-card,#111827);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.vp-chat-react-picker[hidden]{display:none}
+.vp-chat-react-picker button{width:32px;height:32px;border:0;border-radius:9px;background:transparent;font-size:19px;cursor:pointer}
+.vp-chat-react-picker button:hover{background:rgba(56,189,248,.15);transform:scale(1.12)}
+@media(hover:hover){.vp-chat-msg .vp-chat-react-trigger{opacity:.72}.vp-chat-msg:hover .vp-chat-react-trigger,.vp-chat-msg:focus-within .vp-chat-react-trigger{opacity:1}}
+@media(max-width:600px){.vp-chat-react-trigger{min-height:32px;opacity:1}.vp-chat-react-picker{max-width:min(290px,85vw);flex-wrap:wrap}}
+</style>
