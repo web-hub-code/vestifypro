@@ -8920,6 +8920,7 @@ window.authenticateAdminSystemKey = function() {
     const modalContent = document.querySelector("#communityChatModal .modal-content");
     const composer = document.getElementById("chatComposerBar");
     const feed = document.getElementById("communityChatMessagesFeed");
+    if (modalContent && composer && !document.getElementById("vpChatToolbar")) {
       const bar = document.createElement("div");
       bar.id = "vpChatToolbar";
       bar.className = "vp-chat-toolbar";
@@ -9491,8 +9492,7 @@ window.authenticateAdminSystemKey = function() {
     else if (force === "BUST_0X") won = false;
     else won = (Math.random() * 100) < Math.max(5, Math.min(90, winRate));
 
-    if (window.systemSettings) // persistent per-game mode
-
+    // Use the selected game mode and configured win rate for this round.
     const leftDigit = won ? String(Math.floor(1 + Math.random() * 9)) : "0";
     const midDigit = won ? String(Math.floor(Math.random() * 10)) : "0";
     const baseMult = won ? cfg.mults[Math.floor(Math.random() * cfg.mults.length)] : 0;
@@ -9699,8 +9699,11 @@ window.authenticateAdminSystemKey = function() {
 
   function injectHeadTailsProUi() {
     const pane = document.getElementById("gamePaneHT");
-
+    if (!pane) return;
     const felt = pane.querySelector(".casino-table-felt");
+    if (!felt) return;
+
+    if (!document.getElementById("htModeSelectorRow")) {
       const modeRow = document.createElement("div");
       modeRow.id = "htModeSelectorRow";
       modeRow.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:10px; flex-wrap:wrap;";
@@ -9716,6 +9719,7 @@ window.authenticateAdminSystemKey = function() {
 
       // Add Golden Edge 3rd zone if user picks Edge mode
       const grid = felt.querySelector(".bet-zone-grid-2");
+      if (grid && !document.getElementById("htZoneEdge")) {
         const edgeZone = document.createElement("div");
         edgeZone.className = "table-bet-zone";
         edgeZone.id = "htZoneEdge";
@@ -9730,6 +9734,7 @@ window.authenticateAdminSystemKey = function() {
       }
     }
 
+    if (!document.getElementById("htProControlsWrap")) {
     const wrap = document.createElement("div");
     wrap.id = "htProControlsWrap";
     wrap.style.cssText = "background:var(--bg-card); border:1px solid var(--border-color); border-radius:18px; padding:12px; margin-top:10px;";
@@ -9766,6 +9771,7 @@ window.authenticateAdminSystemKey = function() {
     const liveBox = pane.querySelector(".live-table-bets-box");
     if (liveBox) pane.insertBefore(wrap, liveBox);
     else pane.appendChild(wrap);
+    }
   }
 
   window.setHtGameMode = function (mode) {
