@@ -16712,6 +16712,90 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
 }
 </style>
 
+
+<style id="vp-native-mobile-app-layout-v5">
+/* Native-app inspired layout tokens: 4/8pt rhythm, 16dp gutters, 16dp card radius, 48dp controls. */
+:root{
+ --vp-app-gutter:16px;
+ --vp-app-card-pad:16px;
+ --vp-app-card-radius:16px;
+ --vp-app-card-gap:12px;
+ --vp-app-section-gap:24px;
+ --vp-app-control-height:48px;
+}
+.app-view-page{
+ padding-inline:var(--vp-app-gutter)!important;
+}
+.app-view-page > .section-title{
+ margin:var(--vp-app-section-gap) 0 12px!important;
+ font-size:15px!important;line-height:1.35!important;
+}
+.app-view-page :is(.stats-dashboard,.info-card,.history-card,.task-card,.spin-box-card,.vp-pro-box,.wallet-sub-box,.vp-more-page-head,.vp-command-welcome,.aviator-topbar,.aviator-bet-card,.auto-controls-box,.live-table-bets-box){
+ border-radius:var(--vp-app-card-radius)!important;
+}
+.app-view-page :is(.info-card,.history-card,.task-card,.spin-box-card,.vp-pro-box,.wallet-sub-box,.vp-more-page-head,.vp-command-welcome,.aviator-topbar,.aviator-bet-card,.auto-controls-box,.live-table-bets-box){
+ padding:var(--vp-app-card-pad)!important;
+}
+.app-view-page :is(.stats-dashboard,.info-card,.history-card,.task-card,.spin-box-card,.vp-pro-box,.wallet-sub-box,.vp-more-page-head,.vp-command-welcome,.aviator-topbar,.aviator-bet-card,.auto-controls-box,.live-table-bets-box){
+ min-width:0;max-width:100%;height:auto;
+}
+.app-view-page :is(.info-card,.history-card,.task-card,.spin-box-card,.vp-pro-box,.wallet-sub-box,.vp-more-page-head,.vp-command-welcome,.aviator-topbar,.aviator-bet-card,.auto-controls-box,.live-table-bets-box) > *{min-width:0}
+.app-view-page :is(.quick-actions,.wallet-split-grid,.vp-more-page-grid,.vp-command-shortcuts,.plans-grid,.aviator-panels-grid,.aviator-quick-grid){
+ gap:var(--vp-app-card-gap)!important;
+}
+.app-view-page :is(.wallet-split-grid,.vp-more-page-grid,.vp-command-shortcuts,.aviator-panels-grid,.aviator-quick-grid)>*{
+ min-width:0;align-self:stretch;
+}
+.app-view-page :is(button,.buy-plan-btn,.action-btn,.plan-tab-trigger,.nav-item, input:not([type="checkbox"]):not([type="radio"]),select){
+ min-height:var(--vp-app-control-height);
+}
+.app-view-page :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){
+ border-radius:12px!important;padding:12px 14px!important;
+}
+.app-view-page :is(.plan-card,.vp-more-page-item,.vp-command-action){
+ border-radius:var(--vp-app-card-radius)!important;
+}
+.app-view-page :is(.plan-card,.history-card,.task-card){
+ align-items:center;
+}
+.app-view-page :is(.plan-details,.task-info,.profile-header-box){min-width:0}
+.app-view-page :is(.plan-details h4,.plan-details p,.task-card p,.history-card p){overflow-wrap:anywhere}
+.app-view-page :is(.vp-more-page-item,.vp-command-action){
+ min-height:88px;padding:14px 10px!important;
+}
+.app-view-page :is(.modal-content){
+ border-radius:20px!important;padding:22px!important;
+}
+@media(min-width:761px){
+ .app-view-page{padding-inline:clamp(24px,3vw,40px)!important}
+ .app-view-page :is(.info-card,.history-card,.task-card,.spin-box-card,.vp-pro-box,.wallet-sub-box,.vp-more-page-head,.vp-command-welcome,.aviator-topbar,.aviator-bet-card,.auto-controls-box,.live-table-bets-box){padding:20px!important}
+ .app-view-page :is(.quick-actions,.wallet-split-grid,.vp-more-page-grid,.vp-command-shortcuts,.plans-grid,.aviator-panels-grid,.aviator-quick-grid){gap:16px!important}
+}
+@media(max-width:760px){
+ :root{--vp-app-gutter:16px;--vp-app-card-pad:16px;--vp-app-card-gap:12px;--vp-app-section-gap:22px}
+ .app-view-page{padding:16px var(--vp-app-gutter) calc(104px + env(safe-area-inset-bottom))!important}
+ .app-view-page :is(.stats-dashboard,.info-card,.history-card,.task-card,.spin-box-card,.vp-pro-box,.wallet-sub-box,.vp-more-page-head,.vp-command-welcome,.aviator-topbar,.aviator-bet-card,.auto-controls-box,.live-table-bets-box){
+  width:100%;max-width:100%;margin-inline:0!important;
+ }
+ .app-view-page :is(.wallet-split-grid,.vp-more-page-grid,.vp-command-shortcuts,.aviator-panels-grid,.aviator-quick-grid){
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+ .app-view-page :is(.task-card,.history-card){gap:12px}
+ .app-view-page :is(.task-info,.profile-header-box){gap:12px}
+ .app-view-page :is(.quick-actions)>*{min-height:64px}
+ .app-view-page :is(.vp-more-page-item,.vp-command-action){min-height:80px}
+}
+@media(max-width:390px){
+ :root{--vp-app-gutter:14px;--vp-app-card-pad:14px;--vp-app-card-gap:10px}
+ .app-view-page{padding-inline:var(--vp-app-gutter)!important}
+ .app-view-page :is(.info-card,.history-card,.task-card,.spin-box-card,.vp-pro-box,.wallet-sub-box,.vp-more-page-head,.vp-command-welcome,.aviator-topbar,.aviator-bet-card,.auto-controls-box,.live-table-bets-box){padding:14px!important}
+ .app-view-page :is(.wallet-split-grid,.vp-more-page-grid,.vp-command-shortcuts,.aviator-panels-grid,.aviator-quick-grid){gap:10px!important}
+}
+@media(max-width:340px){
+ .app-view-page :is(.wallet-split-grid,.vp-more-page-grid,.vp-command-shortcuts,.aviator-panels-grid,.aviator-quick-grid){grid-template-columns:minmax(0,1fr)}
+}
+</style>
+
 <!-- Mandatory Terms & Conditions gate: shown after sign-in until the current version is accepted. -->
 <div id="vpTermsGate" style="display:none;position:fixed;inset:0;z-index:1000000;overflow-y:auto;align-items:flex-start;justify-content:center;padding:18px 12px;background:linear-gradient(145deg,rgba(5,10,22,.98),rgba(12,24,43,.98));color:#f8fafc;font-family:Arial,sans-serif;">
   <div style="width:min(760px,100%);margin:auto;background:#101b2d;border:1px solid rgba(56,189,248,.28);border-radius:22px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.5);">
