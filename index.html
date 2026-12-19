@@ -5345,17 +5345,25 @@ let cachedBonusHistoryLogs = [];
                 const actionMarkup = leaseIsActive
                     ? `<button class="buy-plan-btn vp-node-activated-btn" type="button" disabled aria-label="${node.nodeId} already activated">Activated</button>`
                     : `<button class="buy-plan-btn" style="${btnStyle}" onclick="leaseHardwareNode('${safeNodeName}', ${node.cost}, ${node.dailyYield}, ${node.duration}, '${node.currency}')">Activate</button>`;
-                const cardHtml = `<div class="plan-card ${borderClass} ${leaseIsActive ? "vp-node-is-activated" : ""}">
-                    <img src="${node.imageUrl}" class="plan-node-img" alt="Node">
-                    <div class="plan-details">
-                        <h4>${node.nodeId} ${iconHtml}</h4>
-                        <p>Price: <b>${currencyLabel} ${node.cost.toLocaleString()}</b> | Daily: <span>${currencyLabel} ${node.dailyYield}/Day</span></p>
-                        ${node.description ? `<p>${node.description}</p>` : ""}
-                        <p style="color:var(--text-muted); font-size:10px;">Duration: ${node.duration} Days</p>
-                        ${activationMarkup}
+                const categoryLabel = isSpec ? "SPECIAL RIG" : (isOffr ? "EXCLUSIVE OFFER" : "MINING POD");
+                const cardHtml = `<article class="plan-card vp-node-premium-card ${borderClass} ${leaseIsActive ? "vp-node-is-activated" : ""}">
+                    <div class="vp-node-art">
+                        <img src="${node.imageUrl}" class="plan-node-img" alt="${node.nodeId} mining node" loading="lazy">
+                        <span class="vp-node-category">${iconHtml} ${categoryLabel}</span>
+                        <span class="vp-node-art-glow" aria-hidden="true"></span>
                     </div>
-                    ${actionMarkup}
-                </div>`;
+                    <div class="plan-details vp-node-premium-details">
+                        <div class="vp-node-title-row"><h4>${node.nodeId}</h4><span class="vp-node-status">${leaseIsActive ? "ACTIVE LEASE" : "AVAILABLE"}</span></div>
+                        ${node.description ? `<p class="vp-node-description">${node.description}</p>` : ""}
+                        <div class="vp-node-metrics">
+                            <div class="vp-node-metric"><span>PRICE</span><b>${currencyLabel} ${node.cost.toLocaleString()}</b></div>
+                            <div class="vp-node-metric vp-node-daily"><span>DAILY REWARD</span><b>${currencyLabel} ${node.dailyYield.toLocaleString()}/day</b></div>
+                            <div class="vp-node-metric"><span>DURATION</span><b>${node.duration} days</b></div>
+                        </div>
+                        ${activationMarkup}
+                        <div class="vp-node-action-row">${actionMarkup}</div>
+                    </div>
+                </article>`;
                 if (isSpec) gSpec.innerHTML += cardHtml;
                 else if (isOffr) gOffr.innerHTML += cardHtml;
                 else gNorm.innerHTML += cardHtml;
@@ -17019,6 +17027,61 @@ html,body,#app,main{max-width:100%;overflow-x:hidden}
 }
 </style>
 
+
+<style id="vp-mining-hub-premium-cards-v1">
+/* Premium node marketplace cards; dynamic plan data and purchase handlers remain untouched. */
+#pageHome .section-title:has(+ .plan-tabs-row){display:flex;align-items:center;gap:9px;margin:22px 16px 12px;padding:0;color:#f4f7ff;font-size:17px;font-weight:900;letter-spacing:.1px}
+#pageHome .section-title:has(+ .plan-tabs-row)>i{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,rgba(244,63,94,.2),rgba(59,130,246,.2));color:#ff7892}
+#pageHome .plan-tabs-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;padding:0 16px!important;margin:0 0 13px!important;overflow:visible!important}
+#pageHome .plan-tab-trigger{display:flex;align-items:center;justify-content:center;min-width:0;min-height:42px;padding:8px 6px!important;border-radius:12px!important;border:1px solid rgba(100,155,210,.2)!important;background:linear-gradient(145deg,#17263d,#101a2b)!important;color:#b8c8dc!important;font-size:10px!important;font-weight:800!important;text-align:center;white-space:normal!important}
+#pageHome .plan-tab-trigger.active-tab{background:linear-gradient(110deg,#d92f55,#9d315f 58%,#1d65ad)!important;border-color:rgba(255,120,146,.55)!important;color:#fff!important;box-shadow:0 6px 16px rgba(217,47,85,.2)!important}
+#pageHome .plans-grid{display:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;padding:0 16px!important;align-items:stretch!important}
+#pageHome .plans-grid.active-grid{display:grid!important}
+#pageHome .plan-card.vp-node-premium-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;min-width:0!important;padding:0!important;overflow:hidden!important;border:1px solid rgba(91,145,202,.25)!important;border-radius:19px!important;background:linear-gradient(155deg,#17263b 0%,#101a2b 65%,#171b30 100%)!important;box-shadow:0 10px 25px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045)!important;backdrop-filter:blur(12px)!important}
+#pageHome .plan-card.vp-node-premium-card:after{display:none!important}
+#pageHome .vp-node-art{position:relative;height:142px;min-height:142px;overflow:hidden;background:#0b1423}
+#pageHome .vp-node-art .plan-node-img{display:block!important;width:100%!important;height:100%!important;min-width:0!important;border:0!important;border-radius:0!important;object-fit:cover!important;opacity:.86}
+#pageHome .vp-node-art:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,rgba(9,17,30,.86));pointer-events:none}
+#pageHome .vp-node-category{position:absolute;z-index:2;top:10px;left:10px;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 20px);padding:6px 9px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(9,17,30,.78);color:#f1f6ff;font-size:9px;font-weight:900;letter-spacing:.55px;backdrop-filter:blur(8px)}
+#pageHome .vp-node-art-glow{position:absolute;z-index:1;right:-28px;bottom:-48px;width:130px;height:90px;border-radius:50%;background:rgba(59,130,246,.24);filter:blur(28px);pointer-events:none}
+#pageHome .vp-node-premium-details{display:flex!important;flex-direction:column;gap:10px!important;width:100%;min-width:0!important;padding:13px!important}
+#pageHome .vp-node-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;min-width:0}
+#pageHome .vp-node-title-row h4{min-width:0;margin:0!important;color:#f8fbff!important;font-size:14px!important;font-weight:900!important;line-height:1.3!important;overflow-wrap:anywhere}
+#pageHome .vp-node-status{flex:0 0 auto;padding:4px 6px;border-radius:7px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);color:#86efac;font-size:8px;font-weight:900;letter-spacing:.3px}
+#pageHome .vp-node-description{margin:0!important;color:#9fb2ca!important;font-size:10px!important;line-height:1.45!important}
+#pageHome .vp-node-metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#pageHome .vp-node-metric{display:flex;flex-direction:column;gap:4px;min-width:0;padding:9px;border:1px solid rgba(115,153,194,.13);border-radius:11px;background:rgba(7,16,29,.48)}
+#pageHome .vp-node-metric span{color:#8298b4;font-size:8px;font-weight:850;letter-spacing:.7px}
+#pageHome .vp-node-metric b{color:#f1f6ff;font-size:11px;font-weight:900;overflow-wrap:anywhere}
+#pageHome .vp-node-metric.vp-node-daily{border-color:rgba(52,211,153,.2);background:rgba(16,185,129,.07)}
+#pageHome .vp-node-metric.vp-node-daily b{color:#6ee7b7}
+#pageHome .vp-node-lease-countdown{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0!important;padding:8px 9px;border:1px solid rgba(52,211,153,.22);border-radius:10px;background:rgba(16,185,129,.08);color:#c5f8df!important;font-size:10px!important}
+#pageHome .vp-node-activated-label{color:#6ee7b7!important;font-weight:900}
+#pageHome .vp-node-action-row{margin-top:auto}
+#pageHome .vp-node-action-row .buy-plan-btn{width:100%!important;min-height:40px!important;padding:10px 12px!important;border:1px solid rgba(255,255,255,.15)!important;border-radius:11px!important;background:linear-gradient(105deg,#e11d48,#be345e 58%,#2563eb)!important;color:#fff!important;font-size:11px!important;font-weight:900!important;letter-spacing:.35px!important;box-shadow:0 6px 15px rgba(225,29,72,.2)!important}
+#pageHome .vp-node-action-row .buy-plan-btn:disabled{background:linear-gradient(110deg,#245b49,#173d37)!important;color:#a7f3d0!important;box-shadow:none!important;opacity:1!important}
+#pageHome .plan-card.vp-node-is-activated{border-color:rgba(52,211,153,.38)!important}
+@media(max-width:650px){
+ #pageHome .plans-grid{grid-template-columns:minmax(0,1fr)!important;gap:11px!important;padding:0 12px!important}
+ #pageHome .plan-card.vp-node-premium-card{display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;align-items:stretch!important}
+ #pageHome .vp-node-art{height:100%!important;min-height:100%!important}
+ #pageHome .vp-node-art .plan-node-img{height:100%!important;min-height:190px!important}
+ #pageHome .vp-node-category{top:8px;left:7px;padding:5px 6px;font-size:7px;letter-spacing:.2px}
+ #pageHome .vp-node-premium-details{padding:11px!important;gap:8px!important}
+ #pageHome .vp-node-title-row h4{font-size:13px!important}
+ #pageHome .vp-node-metric{padding:7px!important}
+ #pageHome .vp-node-metric b{font-size:10px!important}
+ #pageHome .plan-tabs-row{padding:0 12px!important;gap:5px!important}
+ #pageHome .plan-tab-trigger{font-size:9px!important;min-height:40px!important}
+}
+@media(max-width:370px){
+ #pageHome .plan-card.vp-node-premium-card{grid-template-columns:92px minmax(0,1fr)!important}
+ #pageHome .vp-node-premium-details{padding:9px!important}
+ #pageHome .vp-node-metric{padding:6px!important}
+ #pageHome .vp-node-metric b{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){#pageHome .plan-card.vp-node-premium-card,#pageHome .plan-tab-trigger{transition:none!important}}
+</style>
 </body>
 </html>
 
