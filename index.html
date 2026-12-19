@@ -1140,15 +1140,6 @@
 
     <!-- ULTRA-MODERN HIGH-CONVERTING AUTHENTICATION SCREEN -->
     <div id="authScreen" class="vp-auth-modern vp-auth-welcome-mode">
-    <div class="vp-auth-orb vp-auth-orb-one"></div>
-    <div class="vp-auth-orb vp-auth-orb-two"></div>
-    <div class="vp-auth-bg-slides" aria-hidden="true">
-        <div class="vp-auth-bg-slide vp-auth-bg-slide-one"></div>
-        <div class="vp-auth-bg-slide vp-auth-bg-slide-two"></div>
-        <div class="vp-auth-bg-slide vp-auth-bg-slide-three"></div>
-        <div class="vp-auth-bg-slide vp-auth-bg-slide-four"></div>
-    </div>
-
     <section id="vpAuthWelcomeGate" class="vp-auth-welcome-gate" aria-label="Welcome to Vestify Pro">
   <header class="vp-public-nav">
     <a class="vp-public-brand" href="#vpWelcomeTop"><span><i class="fa-solid fa-cloud-bolt"></i></span> VESTIFY <b>PRO</b></a>
@@ -1167,7 +1158,6 @@
       </div>
       <div class="vp-public-proof"><span><i class="fa-solid fa-mobile-screen"></i> Mobile friendly</span><span><i class="fa-solid fa-layer-group"></i> Connected features</span><span><i class="fa-solid fa-user-shield"></i> Account controls</span></div>
     </div>
-    <div class="vp-public-hero-art"><div class="vp-public-art-orbit"></div><div class="vp-public-art-card"><i class="fa-solid fa-gamepad"></i><b>PLAY YOUR WAY</b><span>Games · Community · More</span></div></div>
   </section>
   <section id="vpWelcomeFeatures" class="vp-public-section">
     <div class="vp-public-section-heading"><span>EXPLORE VESTIFY PRO</span><h2>More than a sign-in screen.</h2><p>A connected experience with different areas to explore after you access your account.</p></div>
@@ -17734,115 +17724,101 @@ html body #authScreen.vp-auth-modern .vp-auth-footer{margin-top:0!important;padd
 </style>
 
 
-<style id="vp-public-long-landing-v2">
+<style id="vp-public-long-landing-v3">
+/* Public welcome page is the only visible unauthenticated view. */
 html,body.vp-public-auth-open{overflow:hidden!important;height:100%!important}
-body.vp-public-auth-open{position:fixed!important;width:100%!important;inset:0!important}
-#authScreen.vp-auth-welcome-mode{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:100dvh!important;padding:0!important;margin:0!important;display:block!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;gap:0!important}
-#authScreen.vp-auth-welcome-mode>.vp-auth-welcome-gate{display:flex!important}
-#authScreen.vp-auth-welcome-mode>:not(.vp-auth-welcome-gate){display:none!important}
-#authScreen .vp-auth-welcome-gate{display:none;position:relative;isolation:isolate;flex-direction:column;align-items:stretch;justify-content:flex-start;flex:0 0 auto;width:100%;min-height:100%;padding:0;overflow:hidden;background:#071326;color:#f6f8ff}
+body.vp-public-auth-open{position:fixed!important;width:100%!important;inset:0!important;background:#071326!important}
+#authScreen.vp-auth-welcome-mode{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;display:block!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;background:#071326!important}
+#authScreen.vp-auth-welcome-mode:before,#authScreen.vp-auth-welcome-mode:after{display:none!important;content:none!important}
+#authScreen.vp-auth-welcome-mode>:not(#vpAuthWelcomeGate){display:none!important;visibility:hidden!important;pointer-events:none!important}
 #authScreen.vp-auth-welcome-mode #vpAuthWelcomeGate{display:flex!important}
 #authScreen.vp-auth-form-mode #vpAuthWelcomeGate{display:none!important}
 #authScreen.vp-auth-form-mode{overflow-x:hidden!important;overflow-y:auto!important}
-#authScreen .vp-public-nav{height:76px;flex:0 0 76px;width:100%;padding:0 clamp(18px,6vw,88px);display:flex;align-items:center;justify-content:space-between;gap:22px;background:rgba(5,13,27,.96);border-bottom:1px solid rgba(180,205,239,.12);z-index:5}
+#authScreen .vp-auth-welcome-gate{display:none;position:relative;isolation:isolate;flex-direction:column;align-items:stretch;justify-content:flex-start;flex:0 0 auto;width:100%;min-height:100%;padding:0;overflow:hidden;background:#071326;color:#f6f8ff}
+#authScreen .vp-public-nav{height:76px;flex:0 0 76px;width:100%;padding:0 clamp(18px,6vw,88px);display:flex;align-items:center;justify-content:space-between;gap:22px;background:#050d1b;border-bottom:1px solid rgba(180,205,239,.12);z-index:5}
 #authScreen .vp-public-brand{display:flex;align-items:center;gap:10px;color:#f7f9ff;text-decoration:none;font-size:14px;font-weight:950;letter-spacing:1.8px;white-space:nowrap}
 #authScreen .vp-public-brand b{color:#ff536b}
 #authScreen .vp-public-brand>span{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#ff4058,#b9163c);font-size:18px}
 #authScreen .vp-public-nav nav{display:flex;align-items:center;gap:clamp(16px,3vw,38px)}
 #authScreen .vp-public-nav nav a{color:#c2cce0;text-decoration:none;font-size:13px;font-weight:700}
 #authScreen .vp-public-nav nav a:hover{color:#ff7185}
-#authScreen .vp-public-nav>button{border:1px solid rgba(255,89,112,.55);border-radius:11px;background:rgba(255,64,88,.1);color:white;padding:11px 18px;font-weight:800;cursor:pointer}
-#authScreen .vp-public-hero{position:relative;isolation:isolate;min-height:min(680px,calc(100dvh - 76px));display:flex;align-items:center;padding:clamp(55px,8vw,112px) clamp(22px,9vw,132px);overflow:hidden;background:#071326}
-#authScreen .vp-public-hero-image{position:absolute;inset:0;z-index:-2;background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=90');background-size:cover;background-position:center 46%;transform:scale(1.02)}
-#authScreen .vp-public-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,9,22,.96) 0%,rgba(4,12,28,.88) 48%,rgba(4,12,28,.34) 100%),linear-gradient(0deg,#071326 0%,transparent 30%)}
-#authScreen .vp-public-hero-copy{max-width:710px;position:relative;z-index:2}
+#authScreen .vp-public-nav>button{border:1px solid rgba(255,89,112,.55);border-radius:9px;background:transparent;color:white;padding:11px 18px;font-weight:800;cursor:pointer}
+#authScreen .vp-public-hero{position:relative;isolation:isolate;min-height:min(690px,calc(100dvh - 76px));display:flex;align-items:center;padding:clamp(60px,9vw,125px) clamp(22px,10vw,145px);overflow:hidden;background:#071326}
+#authScreen .vp-public-hero-image{position:absolute;inset:0;z-index:-2;background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=90');background-size:cover;background-position:center 46%}
+#authScreen .vp-public-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,9,22,.94) 0%,rgba(4,12,28,.77) 58%,rgba(4,12,28,.3) 100%),linear-gradient(0deg,#071326 0%,transparent 32%)}
+#authScreen .vp-public-hero-copy{max-width:760px;position:relative;z-index:2}
 #authScreen .vp-public-eyebrow,#authScreen .vp-public-section-heading>span,#authScreen .vp-public-about-copy>span,#authScreen .vp-public-final-cta>span{color:#ff788c;font-size:10px;font-weight:950;letter-spacing:2.4px}
 #authScreen .vp-public-eyebrow{display:flex;align-items:center;gap:10px}
 #authScreen .vp-public-eyebrow span{width:24px;height:2px;background:#ff4058}
 #authScreen .vp-public-hero h1{margin:22px 0 20px;color:#fff;font-size:clamp(46px,7vw,88px);font-weight:950;line-height:.99;letter-spacing:-3px}
 #authScreen .vp-public-hero h1 em{font-style:normal;color:#ff536b}
-#authScreen .vp-public-hero-copy>p{max-width:570px;color:#c6d2e5;font-size:clamp(14px,1.6vw,17px);line-height:1.85;margin:0 0 30px}
+#authScreen .vp-public-hero-copy>p{max-width:590px;color:#c6d2e5;font-size:clamp(14px,1.6vw,17px);line-height:1.85;margin:0 0 30px}
 #authScreen .vp-public-hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-#authScreen .vp-public-primary,#authScreen .vp-public-secondary{min-height:54px;padding:0 22px;border-radius:13px;font-weight:900;cursor:pointer}
-#authScreen .vp-public-primary{border:0;background:linear-gradient(110deg,#ff4058,#d51e45);color:#fff;box-shadow:0 13px 32px #e3264b45}
-#authScreen .vp-public-secondary{border:1px solid rgba(226,237,255,.38);background:rgba(8,20,39,.58);color:#fff;backdrop-filter:blur(12px)}
+#authScreen .vp-public-primary,#authScreen .vp-public-secondary{min-height:54px;padding:0 22px;border-radius:10px;font-weight:900;cursor:pointer}
+#authScreen .vp-public-primary{border:0;background:linear-gradient(110deg,#ff4058,#d51e45);color:#fff}
+#authScreen .vp-public-secondary{border:1px solid rgba(226,237,255,.45);background:transparent;color:#fff}
 #authScreen .vp-public-proof{display:flex;flex-wrap:wrap;gap:19px;margin-top:29px;color:#b8c7dc;font-size:11px}
 #authScreen .vp-public-proof i{color:#ff7185;margin-right:6px}
-#authScreen .vp-public-hero-art{position:absolute;right:9%;top:50%;width:clamp(190px,24vw,330px);aspect-ratio:1;transform:translateY(-50%);border:1px solid #ff607544;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 100px #f52c4b22,inset 0 0 60px #f52c4b13}
-#authScreen .vp-public-art-orbit{position:absolute;inset:13%;border:1px dashed #ff718555;border-radius:50%;animation:vpPublicOrbit 28s linear infinite}
-#authScreen .vp-public-art-card{width:68%;aspect-ratio:1;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(145deg,rgba(27,47,77,.94),rgba(12,20,40,.92));border:1px solid #d4e5ff33;box-shadow:0 25px 80px #0008;transform:rotate(-8deg)}
-#authScreen .vp-public-art-card i{font-size:clamp(35px,5vw,62px);color:#ff536b}
-#authScreen .vp-public-art-card b{font-size:11px;letter-spacing:1.4px}
-#authScreen .vp-public-art-card span{font-size:9px;color:#aebdd2}
-#authScreen .vp-public-section{padding:clamp(58px,8vw,100px) clamp(18px,7vw,100px);background:#09172b}
-#authScreen .vp-public-section-heading{text-align:center;max-width:690px;margin:0 auto 36px}
-#authScreen .vp-public-section-heading h2,#authScreen .vp-public-about-copy h2,#authScreen .vp-public-final-cta h2{color:#fff;font-size:clamp(27px,4vw,43px);font-weight:900;letter-spacing:-1.2px;line-height:1.1;margin:13px 0}
+#authScreen .vp-public-section,#authScreen .vp-public-games-section{padding:clamp(62px,8vw,105px) clamp(22px,10vw,145px);background:#071326}
+#authScreen .vp-public-section-heading{max-width:760px;margin:0 0 42px}
+#authScreen .vp-public-section-heading h2,#authScreen .vp-public-about-copy h2,#authScreen .vp-public-final-cta h2{color:#fff;font-size:clamp(29px,4vw,46px);font-weight:900;letter-spacing:-1.2px;line-height:1.1;margin:13px 0}
 #authScreen .vp-public-section-heading p,#authScreen .vp-public-about-copy p,#authScreen .vp-public-final-cta p{color:#aebdd2;font-size:14px;line-height:1.8;margin:0}
-#authScreen .vp-public-feature-grid{max-width:1160px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#authScreen .vp-public-feature{padding:25px 23px;min-height:190px;border:1px solid rgba(178,204,238,.13);border-radius:18px;background:linear-gradient(145deg,#11243d,#0b192e);box-shadow:0 15px 35px #0002}
-#authScreen .vp-public-feature-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:#ff40581b;color:#ff657b;font-size:18px}
-#authScreen .vp-public-feature h3{font-size:16px;color:#f7f9ff;margin:18px 0 8px}
-#authScreen .vp-public-feature p{font-size:12px;color:#aebdd2;line-height:1.7;margin:0}
-#authScreen .vp-public-games-section{padding:clamp(58px,8vw,100px) clamp(18px,7vw,100px);background:#060f20}
-#authScreen .vp-public-game-grid{max-width:1160px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-#authScreen .vp-public-game-card{overflow:hidden;border-radius:17px;background:#10213a;border:1px solid #d8e7ff18}
-#authScreen .vp-public-game-card img{width:100%;height:180px;display:block;object-fit:cover;filter:saturate(.9)}
-#authScreen .vp-public-game-card>div{padding:17px}
+#authScreen .vp-public-feature-grid{max-width:1120px;margin:0;display:block}
+#authScreen .vp-public-feature{display:grid;grid-template-columns:52px minmax(180px,.55fr) minmax(260px,1fr);align-items:center;gap:22px;min-height:116px;padding:22px 0;border:0;border-bottom:1px solid rgba(178,204,238,.18);border-radius:0;background:transparent;box-shadow:none}
+#authScreen .vp-public-feature:first-child{border-top:1px solid rgba(178,204,238,.18)}
+#authScreen .vp-public-feature-icon{width:42px;height:42px;display:grid;place-items:center;color:#ff657b;font-size:23px;background:transparent}
+#authScreen .vp-public-feature h3{font-size:18px;color:#f7f9ff;margin:0}
+#authScreen .vp-public-feature p{font-size:13px;color:#aebdd2;line-height:1.75;margin:0}
+#authScreen .vp-public-games-section{background:#091a30}
+#authScreen .vp-public-game-grid{max-width:1120px;margin:0;display:block}
+#authScreen .vp-public-game-card{display:grid;grid-template-columns:minmax(180px,34%) 1fr;align-items:center;gap:clamp(20px,4vw,54px);padding:24px 0;border:0;border-bottom:1px solid rgba(178,204,238,.17);border-radius:0;background:transparent;overflow:visible}
+#authScreen .vp-public-game-card:first-child{border-top:1px solid rgba(178,204,238,.17)}
+#authScreen .vp-public-game-card img{width:100%;height:190px;display:block;object-fit:cover;border-radius:4px;filter:saturate(.9)}
+#authScreen .vp-public-game-card>div{padding:0}
 #authScreen .vp-public-game-card span{font-size:9px;letter-spacing:1.5px;color:#ff7185;font-weight:900}
-#authScreen .vp-public-game-card h3{font-size:18px;color:#fff;margin:8px 0}
-#authScreen .vp-public-game-card p{font-size:12px;line-height:1.6;color:#afbed3;margin:0}
-#authScreen .vp-public-games-note{max-width:1160px;margin:19px auto 0;color:#9eafc5;font-size:11px;line-height:1.6}
+#authScreen .vp-public-game-card h3{font-size:clamp(21px,2.4vw,30px);color:#fff;margin:9px 0}
+#authScreen .vp-public-game-card p{font-size:13px;line-height:1.7;color:#afbed3;margin:0;max-width:560px}
+#authScreen .vp-public-games-note{max-width:1120px;margin:22px 0 0;color:#9eafc5;font-size:11px;line-height:1.6}
 #authScreen .vp-public-games-note i{color:#ff7185;margin-right:6px}
-#authScreen .vp-public-about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center;padding:clamp(58px,8vw,105px) clamp(18px,9vw,130px);background:#0a192d}
-#authScreen .vp-public-about-image{border-radius:22px;overflow:hidden;min-height:300px;border:1px solid #dbe8ff22}
-#authScreen .vp-public-about-image img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
+#authScreen .vp-public-about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center;padding:clamp(65px,9vw,115px) clamp(22px,10vw,145px);background:#071326}
+#authScreen .vp-public-about-image{overflow:hidden;min-height:320px;border-radius:3px}
+#authScreen .vp-public-about-image img{width:100%;height:100%;min-height:320px;object-fit:cover;display:block}
 #authScreen .vp-public-about-copy h2{margin:15px 0}
 #authScreen .vp-public-about-copy p{margin-bottom:18px}
 #authScreen .vp-public-about-copy ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:11px;color:#d4deed;font-size:12px}
 #authScreen .vp-public-about-copy li i{color:#ff6a80;margin-right:8px}
-#authScreen .vp-public-about-copy button{border:0;border-radius:12px;padding:14px 20px;background:linear-gradient(110deg,#ff4058,#d51e45);color:#fff;font-weight:900;cursor:pointer}
-#authScreen .vp-public-final-cta{text-align:center;padding:clamp(55px,7vw,88px) 20px;background:radial-gradient(ellipse at 50% 0%,#8c203a55,transparent 60%),#071326}
+#authScreen .vp-public-about-copy button{border:0;border-radius:9px;padding:14px 20px;background:linear-gradient(110deg,#ff4058,#d51e45);color:#fff;font-weight:900;cursor:pointer}
+#authScreen .vp-public-final-cta{text-align:center;padding:clamp(60px,8vw,100px) 20px;background:#0a1a30;border-top:1px solid rgba(214,229,255,.12)}
 #authScreen .vp-public-final-cta h2{margin:14px 0}
 #authScreen .vp-public-final-cta p{margin:0 auto 23px;max-width:550px}
 #authScreen .vp-public-final-cta>div{display:flex;flex-wrap:wrap;justify-content:center;gap:11px}
-#authScreen .vp-public-final-cta button{min-height:49px;padding:0 19px;border-radius:12px;font-weight:850;cursor:pointer}
+#authScreen .vp-public-final-cta button{min-height:49px;padding:0 19px;border-radius:9px;font-weight:850;cursor:pointer}
 #authScreen .vp-public-final-cta button:first-child{border:0;background:linear-gradient(110deg,#ff4058,#d51e45);color:#fff}
-#authScreen .vp-public-final-cta button:last-child{border:1px solid #c8d9f355;background:#0c1b30;color:#f5f7ff}
-#authScreen .vp-public-footer{padding:25px clamp(18px,7vw,100px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#040b17;border-top:1px solid #d9e7ff18;color:#91a2bb;font-size:11px}
+#authScreen .vp-public-final-cta button:last-child{border:1px solid #c8d9f355;background:transparent;color:#f5f7ff}
+#authScreen .vp-public-footer{padding:26px clamp(22px,10vw,145px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#040b17;border-top:1px solid #d9e7ff18;color:#91a2bb;font-size:11px}
 #authScreen .vp-public-footer b{color:#f5f7ff;letter-spacing:1.4px}
 #authScreen .vp-public-footer small{color:#6f819b}
 #authScreen .vp-auth-card-back{width:100%;margin:0 0 15px;padding:10px 0;border:0;background:transparent;color:#aebed4;text-align:left;font-size:12px;font-weight:800;cursor:pointer}
 #authScreen .vp-auth-card-back i{color:#ff6b80;margin-right:7px}
-@keyframes vpPublicOrbit{to{transform:rotate(360deg)}}
-@media(max-width:850px){
- #authScreen .vp-public-hero-art{right:3%;opacity:.38}
- #authScreen .vp-public-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- #authScreen .vp-public-game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- #authScreen .vp-public-about{padding-left:6vw;padding-right:6vw}
-}
-@media(max-width:600px){
+@media(max-width:700px){
  #authScreen .vp-public-nav{height:64px;flex-basis:64px;padding:0 15px}
  #authScreen .vp-public-nav nav{display:none}
  #authScreen .vp-public-nav>button{padding:9px 13px;font-size:12px}
- #authScreen .vp-public-hero{min-height:610px;padding:68px 23px 55px;align-items:center}
- #authScreen .vp-public-hero-shade{background:linear-gradient(90deg,rgba(3,9,22,.94),rgba(4,12,28,.68)),linear-gradient(0deg,#071326 0%,transparent 50%)}
+ #authScreen .vp-public-hero{min-height:610px;padding:65px 23px 55px}
  #authScreen .vp-public-hero h1{font-size:clamp(43px,12vw,61px);letter-spacing:-2px}
- #authScreen .vp-public-hero-art{width:190px;right:-65px;top:78%;opacity:.2}
  #authScreen .vp-public-hero-actions{display:grid;grid-template-columns:1fr}
  #authScreen .vp-public-primary,#authScreen .vp-public-secondary{width:100%;min-height:52px}
  #authScreen .vp-public-proof{gap:10px 14px;font-size:10px}
- #authScreen .vp-public-feature-grid{grid-template-columns:1fr;gap:12px}
- #authScreen .vp-public-feature{min-height:0;padding:20px}
- #authScreen .vp-public-game-grid{grid-template-columns:1fr 1fr;gap:10px}
- #authScreen .vp-public-game-card img{height:125px}
- #authScreen .vp-public-game-card>div{padding:12px}
- #authScreen .vp-public-game-card h3{font-size:15px}
- #authScreen .vp-public-game-card p{font-size:11px}
- #authScreen .vp-public-about{grid-template-columns:1fr;padding:58px 20px;gap:25px}
- #authScreen .vp-public-about-image,#authScreen .vp-public-about-image img{min-height:210px}
+ #authScreen .vp-public-section,#authScreen .vp-public-games-section{padding:58px 22px}
+ #authScreen .vp-public-feature{grid-template-columns:38px 1fr;gap:9px 14px;min-height:0;padding:19px 0}
+ #authScreen .vp-public-feature p{grid-column:2}
+ #authScreen .vp-public-game-card{grid-template-columns:1fr;gap:14px;padding:22px 0}
+ #authScreen .vp-public-game-card img{height:190px}
+ #authScreen .vp-public-about{grid-template-columns:1fr;padding:58px 22px;gap:25px}
+ #authScreen .vp-public-about-image,#authScreen .vp-public-about-image img{min-height:220px}
  #authScreen .vp-public-footer{justify-content:center;text-align:center;flex-direction:column}
 }
-@media(prefers-reduced-motion:reduce){#authScreen .vp-public-art-orbit{animation:none}}
+@media(prefers-reduced-motion:reduce){#authScreen *{scroll-behavior:auto!important}}
 </style>
 
 </body>
