@@ -1154,15 +1154,29 @@
         <span id="authLiveTickerMsg">Welcome to Vestify Pro</span>
     </div>
 
-    <main class="vp-auth-layout">
-        <section class="vp-auth-intro">
+    <section class="vp-auth-hero" aria-label="Welcome to Vestify Pro">
+        <img class="vp-auth-hero-image" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2200&q=85" alt="Modern illuminated technology server infrastructure">
+        <div class="vp-auth-hero-shade"></div>
+        <div class="vp-auth-hero-content">
             <div class="vp-auth-brand">
                 <span class="vp-auth-brand-icon"><i class="fa-solid fa-cloud-bolt"></i></span>
                 <span>VESTIFY <b>PRO</b></span>
             </div>
             <div class="vp-auth-eyebrow"><span></span> YOUR DIGITAL PLAYGROUND</div>
             <h1>Everything you need.<br><em>One account.</em></h1>
-            <p class="vp-auth-lead">Sign in to continue to your Vestify Pro dashboard, explore platform features and manage your account in one place.</p>
+            <p class="vp-auth-lead">Sign in or create your account to explore your dashboard, platform features and community—all in one place.</p>
+            <div class="vp-auth-hero-tags">
+                <span><i class="fa-solid fa-layer-group"></i> One connected platform</span>
+                <span><i class="fa-solid fa-mobile-screen-button"></i> Built for mobile</span>
+                <span><i class="fa-solid fa-user-shield"></i> Account controls</span>
+            </div>
+        </div>
+        <div class="vp-auth-hero-glow" aria-hidden="true"></div>
+    </section>
+
+    <main class="vp-auth-layout">
+        <section class="vp-auth-intro">
+
 
             <div class="vp-auth-feature-list">
                 <div class="vp-auth-feature">
@@ -1261,6 +1275,11 @@
             <p class="vp-auth-terms">By continuing, you agree to use the platform responsibly and keep your sign-in details secure.</p>
         </section>
     </main>
+    <section class="vp-auth-trust-strip" aria-label="Platform highlights">
+        <div><span><i class="fa-solid fa-compass"></i></span><b>Explore</b><small>Discover the available platform areas.</small></div>
+        <div><span><i class="fa-solid fa-sliders"></i></span><b>Stay in control</b><small>Manage your profile and account settings.</small></div>
+        <div><span><i class="fa-solid fa-people-group"></i></span><b>Community</b><small>Find updates and community features.</small></div>
+    </section>
     <footer class="vp-auth-footer">© Vestify Pro · Secure account access</footer>
 </div>
 
@@ -17445,6 +17464,159 @@ html body #authScreen.vp-auth-modern .vp-auth-divider:after{
 @media(prefers-reduced-motion:reduce){
   html body #authScreen.vp-auth-modern .vp-auth-bg-slide{animation:none!important;opacity:0!important}
   html body #authScreen.vp-auth-modern .vp-auth-bg-slide-one{opacity:1!important;transform:none!important}
+}
+</style>
+
+<style id="vp-auth-long-form-experience-v1">
+/* Tall editorial welcome page: immersive hero first, content and form beneath. */
+html body #authScreen.vp-auth-modern{
+  position:fixed!important;inset:0!important;width:100%!important;
+  height:100vh!important;height:100dvh!important;min-height:100dvh!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start!important;gap:18px!important;
+  padding:18px clamp(14px,3.4vw,48px) 26px!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-ticker{width:min(100%,1160px)!important;max-width:1160px!important;order:0!important}
+html body #authScreen.vp-auth-modern .vp-auth-hero{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:flex!important;align-items:center!important;width:min(100%,1160px)!important;
+  min-height:clamp(235px,30vh,330px)!important;flex:0 0 auto!important;
+  border:1px solid rgba(204,226,255,.27)!important;border-radius:26px!important;
+  background:#091a32!important;box-shadow:0 22px 55px rgba(0,0,0,.23)!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-hero-image{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center 48%!important;z-index:0!important;
+  opacity:.94!important;filter:saturate(1.16) contrast(1.06)!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-hero-shade{
+  position:absolute!important;inset:0!important;z-index:1!important;
+  background:linear-gradient(90deg,rgba(3,10,24,.88) 0%,rgba(4,14,31,.66) 43%,rgba(4,13,28,.12) 100%),
+    linear-gradient(0deg,rgba(3,10,24,.32),transparent 70%)!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-hero-content{
+  position:relative!important;z-index:2!important;width:min(760px,78%)!important;
+  padding:clamp(24px,4vw,48px)!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-hero .vp-auth-brand{margin:0 0 20px!important}
+html body #authScreen.vp-auth-modern .vp-auth-hero .vp-auth-eyebrow{margin:0 0 12px!important}
+html body #authScreen.vp-auth-modern .vp-auth-hero h1{
+  margin:0 0 12px!important;font-size:clamp(32px,4.6vw,56px)!important;
+  line-height:1.04!important;letter-spacing:-1.8px!important;color:#fff!important;
+  text-shadow:0 3px 25px rgba(0,0,0,.44)!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-hero h1 em{color:#8bd8ff!important}
+html body #authScreen.vp-auth-modern .vp-auth-hero .vp-auth-lead{
+  max-width:580px!important;margin:0!important;color:rgba(240,247,255,.88)!important;
+  font-size:clamp(12px,1.25vw,14px)!important;line-height:1.7!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-hero-tags{
+  display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:20px!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-hero-tags span{
+  display:inline-flex!important;align-items:center!important;gap:7px!important;
+  padding:8px 11px!important;border:1px solid rgba(225,239,255,.26)!important;
+  border-radius:999px!important;background:rgba(7,20,40,.34)!important;
+  color:#f0f7ff!important;font-size:10px!important;font-weight:700!important;
+  backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-hero-tags i{color:#8bd8ff!important}
+html body #authScreen.vp-auth-modern .vp-auth-layout{
+  width:min(100%,1160px)!important;max-width:1160px!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(360px,470px)!important;
+  align-items:stretch!important;gap:clamp(18px,3vw,34px)!important;
+  margin:0 auto!important;flex:0 0 auto!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-intro{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  padding:clamp(18px,2.5vw,30px)!important;border:1px solid rgba(202,224,255,.18)!important;
+  border-radius:22px!important;background:rgba(7,19,38,.28)!important;
+  backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-feature-list{max-width:none!important;gap:12px!important}
+html body #authScreen.vp-auth-modern .vp-auth-feature{
+  min-height:78px!important;padding:15px 17px!important;
+  background:rgba(8,20,39,.20)!important;border-color:rgba(205,226,255,.23)!important;
+  border-radius:16px!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-feature-icon{width:42px!important;height:42px!important;flex-basis:42px!important}
+html body #authScreen.vp-auth-modern .vp-auth-feature b{font-size:13px!important}
+html body #authScreen.vp-auth-modern .vp-auth-feature small{font-size:11px!important;line-height:1.45!important}
+html body #authScreen.vp-auth-modern .vp-auth-note{
+  margin-top:18px!important;padding:14px 15px!important;
+  border:1px solid rgba(205,226,255,.20)!important;border-radius:15px!important;
+  background:rgba(8,20,39,.18)!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-card{
+  justify-self:stretch!important;align-self:stretch!important;width:100%!important;
+  max-width:none!important;margin:0!important;padding:clamp(25px,3vw,36px)!important;
+  border-radius:23px!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-card-heading{margin-bottom:25px!important}
+html body #authScreen.vp-auth-modern .vp-auth-form-fields{gap:11px!important}
+html body #authScreen.vp-auth-modern .vp-auth-input-wrap .modal-input,
+html body #authScreen.vp-auth-modern #authUsername{height:50px!important;min-height:50px!important}
+html body #authScreen.vp-auth-modern .vp-auth-options{margin:17px 0 21px!important}
+html body #authScreen.vp-auth-modern .vp-auth-submit{min-height:52px!important}
+html body #authScreen.vp-auth-modern .vp-auth-trust-strip{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:12px!important;width:min(100%,1160px)!important;margin:0 auto!important;
+  flex:0 0 auto!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-trust-strip>div{
+  display:grid!important;grid-template-columns:38px 1fr!important;column-gap:11px!important;
+  align-items:center!important;padding:14px 16px!important;
+  border:1px solid rgba(205,226,255,.19)!important;border-radius:16px!important;
+  background:rgba(7,19,38,.24)!important;
+  backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-trust-strip>div>span{
+  grid-row:span 2!important;width:36px!important;height:36px!important;
+  display:grid!important;place-items:center!important;border-radius:11px!important;
+  color:#9bdcff!important;background:rgba(68,151,222,.18)!important;
+}
+html body #authScreen.vp-auth-modern .vp-auth-trust-strip b{font-size:11px!important;color:#f4f8ff!important}
+html body #authScreen.vp-auth-modern .vp-auth-trust-strip small{font-size:9px!important;line-height:1.4!important;color:#c6d7ec!important}
+html body #authScreen.vp-auth-modern .vp-auth-footer{margin-top:0!important;padding:4px 0 0!important}
+@media(max-width:800px){
+  html body #authScreen.vp-auth-modern{gap:13px!important;padding:12px 12px max(22px,env(safe-area-inset-bottom))!important}
+  html body #authScreen.vp-auth-modern .vp-auth-hero{min-height:260px!important;border-radius:20px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-hero-image{object-position:58% center!important}
+  html body #authScreen.vp-auth-modern .vp-auth-hero-shade{
+    background:linear-gradient(90deg,rgba(3,10,24,.82),rgba(4,14,31,.43) 100%),
+      linear-gradient(0deg,rgba(3,10,24,.30),transparent 75%)!important;
+  }
+  html body #authScreen.vp-auth-modern .vp-auth-hero-content{width:100%!important;padding:23px 20px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-hero .vp-auth-brand{margin-bottom:17px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-hero h1{font-size:clamp(30px,8vw,43px)!important}
+  html body #authScreen.vp-auth-modern .vp-auth-hero-tags{gap:6px!important;margin-top:15px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-hero-tags span{font-size:9px!important;padding:7px 9px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-layout{
+    width:min(100%,560px)!important;grid-template-columns:1fr!important;gap:13px!important;
+  }
+  html body #authScreen.vp-auth-modern .vp-auth-intro{padding:15px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-feature-list{grid-template-columns:1fr!important;gap:8px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-feature{min-height:68px!important;padding:11px 12px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-feature b{font-size:12px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-feature small{font-size:10px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-card{
+    justify-self:stretch!important;max-width:none!important;padding:22px 18px!important;
+  }
+  html body #authScreen.vp-auth-modern .vp-auth-trust-strip{
+    width:min(100%,560px)!important;grid-template-columns:1fr!important;gap:8px!important;
+  }
+  html body #authScreen.vp-auth-modern .vp-auth-trust-strip>div{padding:11px 13px!important}
+}
+@media(max-width:390px){
+  html body #authScreen.vp-auth-modern .vp-auth-hero{min-height:245px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-hero-content{padding:19px 16px!important}
+  html body #authScreen.vp-auth-modern .vp-auth-hero-tags span{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #authScreen.vp-auth-modern .vp-auth-hero-image{transform:none!important}
 }
 </style>
 
