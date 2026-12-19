@@ -1955,11 +1955,42 @@
         <button type="button" class="vp-more-page-item" onclick="routeToView('pageAviator','nvMore')"><i class="fa-solid fa-plane-departure"></i><span>Aviator</span></button>
         <button type="button" class="vp-more-page-item" onclick="routeToView('pageReferral','nvMore')"><i class="fa-solid fa-share-nodes"></i><span>Referral</span></button>
         <button type="button" class="vp-more-page-item" onclick="routeToView('pageLegalHub','nvMore')"><i class="fa-solid fa-shield-halved"></i><span>Info Hub</span></button>
-        <button type="button" class="vp-more-page-item" onclick="vpOpenMoreSection('vpMoreAccountToolsSection')"><i class="fa-solid fa-sliders"></i><span>Account Tools</span></button>
+        <button type="button" class="vp-more-page-item" onclick="vpOpenAccountCenter()"><i class="fa-solid fa-sliders"></i><span>Account Tools</span></button>
       </div>
       <div id="vpMoreMovedFeatures"></div>
+
+      <section class="vp-account-center" id="vpAccountCenter">
+        <div class="vp-account-center-heading"><span class="vp-account-eyebrow"><i class="fa-solid fa-shield-halved"></i> PERSONAL ACCOUNT</span><h3>Account & Security</h3><p>Manage your profile, sign-in details and account protection.</p></div>
+        <div class="vp-account-identity"><img id="vpAccountAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Your profile photo"><div class="vp-account-identity-copy"><strong id="vpAccountUsername">Your account</strong><span id="vpAccountEmail">Loading email…</span><small id="vpAccountProvider">Sign-in method</small></div><button type="button" class="vp-account-small-btn" onclick="openProfileEditModal()"><i class="fa-solid fa-pen"></i> Edit</button></div>
+        <div class="vp-account-settings-grid">
+          <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-key"></i></div><div class="vp-account-setting-copy"><h4>Change password</h4><p id="vpPasswordMethodHint">Update your password securely.</p></div><div class="vp-password-fields" id="vpPasswordFields"><label for="vpNewPassword">New password</label><input id="vpNewPassword" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters"><label for="vpConfirmPassword">Confirm new password</label><input id="vpConfirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Enter password again"><button type="button" class="vp-account-primary-btn" id="vpChangePasswordBtn" onclick="vpChangeAccountPassword()">Update password</button></div><button type="button" class="vp-account-secondary-btn" onclick="vpSendAccountPasswordReset()"><i class="fa-solid fa-envelope"></i> Email password reset link</button></article>
+          <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-user-pen"></i></div><div class="vp-account-setting-copy"><h4>Profile details</h4><p>Update your display name and profile picture.</p></div><button type="button" class="vp-account-secondary-btn" onclick="openProfileEditModal()">Edit profile</button></article>
+          <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="vp-account-setting-copy"><h4>Account activity</h4><p>Review your signed-in account and session information.</p></div><button type="button" class="vp-account-secondary-btn" onclick="openUserActivityModal()">View account info</button></article>
+          <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-lock"></i></div><div class="vp-account-setting-copy"><h4>Security tips</h4><p>Keep your password private and never share verification codes.</p></div><div class="vp-account-security-note"><i class="fa-solid fa-circle-check"></i> Passwords are managed by Firebase Authentication, not stored in your profile document.</div></article>
+        </div>
+        <button type="button" class="vp-account-signout-btn" onclick="vpSignOutAccount()"><i class="fa-solid fa-right-from-bracket"></i> Sign out of this account</button>
+      </section>
     </div>
 
+<style id="vp-account-center-dashboard-v1">
+#pageMore .vp-account-center{margin:18px 16px 24px;padding:18px;border:1px solid rgba(94,166,225,.24);border-radius:22px;background:linear-gradient(155deg,rgba(18,37,62,.98),rgba(10,22,39,.98));box-shadow:0 14px 34px rgba(0,0,0,.22);min-width:0}
+#pageMore .vp-account-center-heading{margin-bottom:15px}#pageMore .vp-account-eyebrow{display:flex;align-items:center;gap:7px;color:#69cafa;font-size:10px;font-weight:850;letter-spacing:1px}
+#pageMore .vp-account-center-heading h3{margin:7px 0 4px;color:#f4f7ff;font-size:22px;font-weight:850}#pageMore .vp-account-center-heading p{margin:0;color:#a9bad2;font-size:12px;line-height:1.5}
+#pageMore .vp-account-identity{display:flex;align-items:center;gap:12px;min-width:0;padding:13px;border:1px solid rgba(109,173,234,.2);border-radius:16px;background:rgba(31,54,83,.55);margin-bottom:13px}
+#pageMore .vp-account-identity img{width:54px;height:54px;flex:0 0 54px;border-radius:50%;object-fit:cover;border:2px solid #ff4b79}
+#pageMore .vp-account-identity-copy{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}#pageMore .vp-account-identity-copy strong{color:#f5f7ff;font-size:14px;overflow-wrap:anywhere}#pageMore .vp-account-identity-copy span{color:#afc0d7;font-size:11px;overflow-wrap:anywhere}#pageMore .vp-account-identity-copy small{color:#68cafa;font-size:10px}
+#pageMore .vp-account-small-btn,#pageMore .vp-account-secondary-btn{min-height:38px;padding:9px 12px;border:1px solid rgba(93,171,237,.3);border-radius:11px;background:rgba(35,74,112,.48);color:#dceeff;font-size:11px;font-weight:750}
+#pageMore .vp-account-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}#pageMore .vp-account-setting-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;padding:14px;border:1px solid rgba(109,173,234,.18);border-radius:16px;background:rgba(20,37,60,.86)}
+#pageMore .vp-account-setting-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(54,169,229,.14);color:#69cafa;font-size:15px}
+#pageMore .vp-account-setting-copy h4{margin:0 0 4px;color:#f2f6ff;font-size:13px;font-weight:800}#pageMore .vp-account-setting-copy p{margin:0;color:#a8bad2;font-size:10px;line-height:1.45}
+#pageMore .vp-password-fields{display:flex;flex-direction:column;gap:7px;width:100%;min-width:0}#pageMore .vp-password-fields label{color:#b8cbe2;font-size:10px;font-weight:700}
+#pageMore .vp-password-fields input{width:100%;min-width:0;height:42px;padding:10px 11px;border:1px solid rgba(108,165,220,.25);border-radius:10px;background:#0b1728;color:#f6f8ff;font-size:12px;outline:none}
+#pageMore .vp-password-fields input:focus{border-color:#55baf0;box-shadow:0 0 0 3px rgba(85,186,240,.12)}
+#pageMore .vp-account-primary-btn{width:100%;min-height:42px;padding:10px;border:0;border-radius:11px;background:linear-gradient(100deg,#ff3e70,#ff5b86);color:white;font-size:12px;font-weight:850}
+#pageMore .vp-account-setting-card .vp-account-secondary-btn{width:100%;margin-top:auto}#pageMore .vp-account-security-note{color:#9bb6cf;font-size:10px;line-height:1.5}#pageMore .vp-account-security-note i{color:#35c99a;margin-right:4px}
+#pageMore .vp-account-signout-btn{width:100%;min-height:44px;margin-top:13px;border:1px solid rgba(255,83,112,.3);border-radius:13px;background:rgba(255,65,99,.09);color:#ff7893;font-size:12px;font-weight:800}
+@media(max-width:430px){#pageMore .vp-account-center{margin:16px 12px 22px;padding:15px}#pageMore .vp-account-settings-grid{grid-template-columns:minmax(0,1fr)}#pageMore .vp-account-setting-card{padding:14px}}
+</style>
     <style id="vp-primary-nodes-navigation-v28">
       #pageNodes{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
       #pageNodes #vpNodesPageContent{display:block!important;min-width:0!important;padding:0 0 18px!important}
@@ -16531,5 +16562,37 @@ html,body{max-width:100%;overflow-x:hidden}
     </div>
   </div>
 </div>
+<script id="vp-account-center-dashboard-v1-script">
+(function(){
+ function el(id){return document.getElementById(id)}
+ function refresh(){
+  try{const u=auth.currentUser;if(!u)return;
+   if(el("vpAccountUsername"))el("vpAccountUsername").textContent=(typeof userCustomUsernameToken!=="undefined"&&userCustomUsernameToken)||u.displayName||"Vestify Member";
+   if(el("vpAccountEmail"))el("vpAccountEmail").textContent=u.email||"Email not available";
+   if(el("vpAccountAvatar"))el("vpAccountAvatar").src=(typeof userProfilePicBase64!=="undefined"&&userProfilePicBase64)||el("userAvatarImage")?.src||"";
+   const providers=(u.providerData||[]).map(p=>p.providerId==="password"?"Email & password":p.providerId==="google.com"?"Google":p.providerId).filter(Boolean);
+   const hasPassword=(u.providerData||[]).some(p=>p.providerId==="password");
+   if(el("vpAccountProvider"))el("vpAccountProvider").textContent=providers.length?"Signed in with "+[...new Set(providers)].join(", "):"Signed-in account";
+   if(el("vpPasswordMethodHint"))el("vpPasswordMethodHint").textContent=hasPassword?"Set a new password for your email sign-in.":"This account uses a social sign-in provider. Manage its password with that provider.";
+   if(el("vpPasswordFields"))el("vpPasswordFields").style.display=hasPassword?"flex":"none";
+  }catch(e){console.warn("Account center refresh:",e)}
+ }
+ window.vpOpenAccountCenter=function(){refresh();el("vpAccountCenter")?.scrollIntoView({behavior:"smooth",block:"start"})};
+ window.vpChangeAccountPassword=function(){
+  const u=auth.currentUser,n=el("vpNewPassword")?.value||"",c=el("vpConfirmPassword")?.value||"";
+  if(!u){triggerToastDisplay("Please sign in again.");return}
+  if(!(u.providerData||[]).some(p=>p.providerId==="password")){triggerToastDisplay("This account uses Google sign-in. Manage its password through Google.");return}
+  if(n.length<6){triggerToastDisplay("Password must be at least 6 characters.");return}
+  if(n!==c){triggerToastDisplay("Passwords do not match.");return}
+  const btn=el("vpChangePasswordBtn");if(btn){btn.disabled=true;btn.textContent="Updating…"}
+  u.updatePassword(n).then(()=>{el("vpNewPassword").value="";el("vpConfirmPassword").value="";triggerToastDisplay("Password updated successfully.")})
+  .catch(err=>{if(err?.code==="auth/requires-recent-login")triggerToastDisplay("For security, use the email password reset link and verify your inbox.");else if(err?.code==="auth/weak-password")triggerToastDisplay("Please choose a stronger password.");else triggerToastDisplay(err?.message||"Could not update password.")})
+  .finally(()=>{if(btn){btn.disabled=false;btn.textContent="Update password"}});
+ };
+ window.vpSendAccountPasswordReset=function(){const u=auth.currentUser;if(!u||!u.email){triggerToastDisplay("No email address is linked to this account.");return}auth.sendPasswordResetEmail(u.email).then(()=>triggerToastDisplay("Password reset link sent. Check your email inbox.")).catch(err=>triggerToastDisplay(err?.message||"Could not send reset email."))};
+ window.vpSignOutAccount=function(){if(!auth.currentUser){triggerToastDisplay("You are already signed out.");return}if(!window.confirm("Sign out of your Vestify Pro account?"))return;auth.signOut().then(()=>triggerToastDisplay("Signed out successfully.")).catch(err=>triggerToastDisplay(err?.message||"Could not sign out."))};
+ if(typeof auth!=="undefined"&&auth)auth.onAuthStateChanged(()=>refresh());setTimeout(refresh,900);
+})();
+</script>
 </body>
 </html>
