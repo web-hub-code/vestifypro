@@ -3218,25 +3218,28 @@ let cachedBonusHistoryLogs = [];
         };
 
         /* =========================================================================
-           THEME SWITCHER (DARK SKY / LIGHT SKY) & AUTH SLIDER
+           SINGLE CANONICAL APP THEME & AUTH SLIDER
+           The product currently uses one unified dark appearance. Keep the
+           legacy function names as compatibility shims for older call sites.
            ========================================================================= */
         function applyAppColorTheme() {
             document.documentElement.setAttribute("data-theme", "dark");
-            try { localStorage.setItem("vestify_theme", "dark"); } catch (_) {}
+            document.documentElement.style.colorScheme = "dark";
             updateThemeIconUI();
             return "dark";
         }
         window.toggleAppColorTheme = function() {
-            document.documentElement.setAttribute("data-theme", "dark");
-            try { localStorage.setItem("vestify_theme", "dark"); } catch (_) {}
-            updateThemeIconUI();
-            return "dark";
+            // Theme switching is intentionally disabled until a complete,
+            // fully tested alternate theme is available across every screen.
+            return applyAppColorTheme();
         };
         function updateThemeIconUI() {
             const button = document.getElementById("themeToggleBtn");
-            if (!button) return;
-            button.hidden = true;
-            button.setAttribute("aria-hidden", "true");
+            if (button) {
+                button.hidden = true;
+                button.setAttribute("aria-hidden", "true");
+                button.setAttribute("tabindex", "-1");
+            }
         }
 
         function startAuthBackgroundSlider() {
@@ -8098,7 +8101,7 @@ window.authenticateAdminSystemKey = function() {
         <div><b>Username:</b> ${userCustomUsernameToken || "Member"}</div>
         <div style="margin-top:4px;"><b>Email:</b> ${(u && u.email) || "N/A"}</div>
         <div style="margin-top:4px;"><b>UID:</b> <span style="font-family:monospace; font-size:10px;">${currentUserId || "N/A"}</span></div>
-        <div style="margin-top:4px;"><b>Theme:</b> ${(document.documentElement.getAttribute("data-theme") || "dark").toUpperCase()}</div>
+        <div style="margin-top:4px;"><b>Appearance:</b> Unified Dark</div>
       </div>`;
     openModal("userActivityModal");
   };
@@ -16591,5 +16594,15 @@ html,body{max-width:100%;overflow-x:hidden}
  if(typeof auth!=="undefined"&&auth)auth.onAuthStateChanged(()=>refresh());setTimeout(refresh,900);
 })();
 </script>
+
+
+<style id="vp-single-theme-cleanup-v1">
+/* One source of truth for the currently supported app appearance. */
+html{color-scheme:dark!important}
+html[data-theme="dark"]{color-scheme:dark!important}
+html body #themeToggleBtn,
+html body .theme-toggle-btn,
+html body .vp-theme-toggle{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
 </body>
 </html>
