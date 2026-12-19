@@ -16593,6 +16593,48 @@ html body .vp-theme-toggle{display:none!important;visibility:hidden!important;po
 /* More now lists only destinations not already represented by primary navigation or the visible account center. */
 #pageMore .vp-more-page-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 #pageMore .vp-more-page-item{min-width:0}
+
+/* Auth screens now follow the same midnight navy / neon-red design system as the signed-in app. */
+#authScreen{
+  background:radial-gradient(ellipse at 12% 8%,rgba(255,69,109,.16),transparent 42%),linear-gradient(145deg,#080d19 0%,#101a2d 58%,#080d19 100%)!important;
+  color:#f3f7ff!important;
+}
+#authScreen .auth-bg-slider{opacity:.12!important}
+#authScreen .auth-bg-overlay{background:linear-gradient(180deg,rgba(8,13,25,.76),rgba(8,13,25,.96))!important}
+#authScreen .auth-container{
+  background:linear-gradient(155deg,rgba(20,32,54,.97),rgba(12,21,38,.98))!important;
+  border:1px solid rgba(255,69,109,.28)!important;color:#f3f7ff!important;
+  box-shadow:0 24px 64px rgba(0,0,0,.38),0 0 28px rgba(255,69,109,.08)!important;
+}
+#authScreen .auth-container :is(h1,h2,h3,h4,strong,b){color:#f3f7ff!important}
+#authScreen .auth-container :is(p,label,small){color:#b8c7dc}
+#authScreen .auth-tabs{background:rgba(255,255,255,.055)!important}
+#authScreen .auth-tab-btn{color:#b8c7dc!important}
+#authScreen .auth-tab-btn.active,
+#authScreen .auth-container button[type="submit"],
+#authScreen .auth-container .auth-submit-btn{
+  background:linear-gradient(135deg,#ff456d,#d92f55)!important;color:#fff!important;
+  box-shadow:0 5px 18px rgba(255,69,109,.22)!important;
+}
+#authScreen .auth-container .modal-input{
+  background:#0b172a!important;color:#f3f7ff!important;border:1px solid rgba(110,157,204,.32)!important;
+}
+#authScreen .auth-container .modal-input::placeholder{color:#91a5bf!important}
+#authScreen .auth-feature-pills .auth-pill-box{background:rgba(255,69,109,.075)!important;border-color:rgba(255,69,109,.22)!important}
+#authScreen .auth-feature-pills .auth-pill-box b{color:#ff7892!important}
+#authScreen .auth-feature-pills .auth-pill-box span{color:#b8c7dc!important}
+#authScreen .auth-stats-bar{background:linear-gradient(135deg,#a91f43,#ff456d)!important}
+#authScreen .auth-promo-banner{background:rgba(16,185,129,.09)!important;border-color:rgba(52,211,153,.55)!important;color:#a7f3d0!important}
+#authScreen .auth-live-payout-strip{background:rgba(17,28,49,.94)!important;border-color:rgba(66,157,255,.28)!important;color:#bfe8ff!important}
+#authScreen .google-auth-btn{background:#172744!important;color:#f3f7ff!important;border-color:rgba(110,157,204,.32)!important}
+#authScreen .google-auth-btn:hover{background:#203655!important}
+@media(max-width:380px){
+  #authScreen{padding:10px 10px 24px!important}
+  #authScreen .auth-container{padding:19px 14px!important;border-radius:22px!important}
+  #authScreen .auth-feature-pills{gap:6px!important}
+  #authScreen .auth-pill-box{padding:8px 3px!important}
+}
+
 </style>
 </body>
 </html>
