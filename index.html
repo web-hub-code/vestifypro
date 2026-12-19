@@ -17170,6 +17170,60 @@ html,body,#app,main{max-width:100%;overflow-x:hidden}
 }
 @media(prefers-reduced-motion:reduce){#pageHome .plan-card.vp-node-premium-card{transition:none!important}}
 </style>
+
+<style id="vp-nodes-page-real-target-fix-v1">
+/* The node cards are moved into #pageNodes at runtime; style that live destination, not Home. */
+html body #pageNodes #vpNodesPageContent #vpMoreNodesSection{margin:12px auto 24px!important;padding:0 14px 22px!important;max-width:1080px!important;width:100%!important}
+html body #pageNodes #vpMoreNodesSection>.section-title{margin:12px 2px 16px!important;padding:0!important;font-size:18px!important;line-height:1.35!important;color:#f5f8ff!important}
+html body #pageNodes #vpMoreNodesSection .plan-tabs-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;margin:0 0 18px!important;padding:0!important}
+html body #pageNodes #vpMoreNodesSection .plan-tab-trigger{min-height:46px!important;padding:10px 8px!important;border-radius:13px!important;font-size:11px!important;line-height:1.25!important}
+html body #pageNodes #vpMoreNodesSection .plans-grid{display:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;padding:0!important;margin:0!important;align-items:stretch!important}
+html body #pageNodes #vpMoreNodesSection .plans-grid.active-grid{display:grid!important}
+html body #pageNodes #vpMoreNodesSection .plan-card.vp-node-premium-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;grid-template-columns:none!important;grid-template-rows:none!important;gap:0!important;width:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;border:1px solid rgba(103,158,213,.28)!important;border-radius:21px!important;background:linear-gradient(155deg,#182942 0%,#101b2d 62%,#171d32 100%)!important;box-shadow:0 12px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.05)!important}
+html body #pageNodes #vpMoreNodesSection .plan-card.vp-node-premium-card:after{display:none!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-art{position:relative!important;display:block!important;width:100%!important;height:225px!important;min-height:225px!important;flex:0 0 225px!important;overflow:hidden!important;background:#0a1424!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-art>.plan-node-img{display:block!important;position:static!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;object-fit:cover!important;object-position:center!important;border:0!important;border-radius:0!important;opacity:1!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-art:after{content:""!important;position:absolute!important;inset:54% 0 0!important;background:linear-gradient(180deg,transparent,rgba(5,12,24,.8))!important;pointer-events:none!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-category{position:absolute!important;z-index:2!important;top:12px!important;left:12px!important;padding:7px 10px!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:999px!important;background:rgba(8,16,29,.82)!important;color:#fff!important;font-size:9px!important;font-weight:850!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-premium-details{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;width:100%!important;min-width:0!important;padding:16px!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-title-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-width:0!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-title-row h4{display:block!important;min-width:0!important;margin:0!important;color:#f7faff!important;font-size:17px!important;font-weight:850!important;line-height:1.3!important;overflow-wrap:anywhere!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-status{flex:0 0 auto!important;padding:5px 7px!important;border-radius:8px!important;font-size:8px!important;line-height:1.2!important;white-space:nowrap!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-description{margin:0!important;color:#b4c3d8!important;font-size:12px!important;line-height:1.5!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-metrics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-metric{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important;padding:11px!important;border:1px solid rgba(115,153,194,.16)!important;border-radius:12px!important;background:rgba(7,16,29,.52)!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-metric span{color:#91a6c0!important;font-size:9px!important;font-weight:800!important;letter-spacing:.5px!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-metric b{color:#f3f7ff!important;font-size:13px!important;font-weight:900!important;line-height:1.35!important;overflow-wrap:anywhere!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-metric.vp-node-daily{border-color:rgba(52,211,153,.23)!important;background:rgba(16,185,129,.08)!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-metric.vp-node-daily b{color:#6ee7b7!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-action-row{width:100%!important;margin-top:auto!important}
+html body #pageNodes #vpMoreNodesSection .vp-node-action-row .buy-plan-btn{display:block!important;width:100%!important;min-height:46px!important;padding:11px 14px!important;border-radius:12px!important;font-size:13px!important;font-weight:850!important}
+@media(max-width:700px){
+ html body #pageNodes #vpNodesPageContent{padding:0 0 18px!important}
+ html body #pageNodes #vpNodesPageContent #vpMoreNodesSection{margin:10px auto 20px!important;padding:0 13px 18px!important}
+ html body #pageNodes #vpMoreNodesSection>.section-title{font-size:18px!important;margin:10px 2px 14px!important}
+ html body #pageNodes #vpMoreNodesSection .plan-tabs-row{gap:6px!important;margin-bottom:15px!important}
+ html body #pageNodes #vpMoreNodesSection .plan-tab-trigger{min-height:45px!important;padding:8px 4px!important;font-size:10px!important}
+ html body #pageNodes #vpMoreNodesSection .plans-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+ html body #pageNodes #vpMoreNodesSection .plan-card.vp-node-premium-card{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;grid-template-rows:none!important;border-radius:20px!important}
+ html body #pageNodes #vpMoreNodesSection .vp-node-art{height:235px!important;min-height:235px!important;flex:0 0 235px!important}
+ html body #pageNodes #vpMoreNodesSection .vp-node-art>.plan-node-img{height:100%!important;min-height:0!important;width:100%!important}
+ html body #pageNodes #vpMoreNodesSection .vp-node-premium-details{padding:16px!important;gap:12px!important}
+ html body #pageNodes #vpMoreNodesSection .vp-node-title-row h4{font-size:18px!important}
+ html body #pageNodes #vpMoreNodesSection .vp-node-description{font-size:12px!important}
+ html body #pageNodes #vpMoreNodesSection .vp-node-metric{padding:11px!important}
+ html body #pageNodes #vpMoreNodesSection .vp-node-metric span{font-size:9px!important}
+ html body #pageNodes #vpMoreNodesSection .vp-node-metric b{font-size:13px!important}
+}
+@media(max-width:380px){
+ html body #pageNodes #vpMoreNodesSection .vp-node-art{height:210px!important;min-height:210px!important;flex-basis:210px!important}
+ html body #pageNodes #vpMoreNodesSection .vp-node-premium-details{padding:13px!important}
+ html body #pageNodes #vpMoreNodesSection .vp-node-title-row h4{font-size:16px!important}
+ html body #pageNodes #vpMoreNodesSection .vp-node-metric{padding:10px!important}
+ html body #pageNodes #vpMoreNodesSection .vp-node-metric b{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){html body #pageNodes #vpMoreNodesSection .plan-card.vp-node-premium-card{transition:none!important}}
+</style>
 </body>
 </html>
 
