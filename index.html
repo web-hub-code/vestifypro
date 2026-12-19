@@ -7715,6 +7715,7 @@ window.authenticateAdminSystemKey = function() {
                 <i class="fa-solid fa-lock"></i> Only administrators can send messages. You can still react with emojis.
             </div>
 
+            <div id="vpChatReplyPreview" class="vp-chat-reply-preview" style="display:none;"><span id="vpChatReplyPreviewText"></span><button type="button" onclick="cancelCommunityChatReply()" aria-label="Cancel reply">×</button></div>
             <div id="chatComposerBar" style="display:flex; gap:8px; margin-top:8px; align-items:center;">
                 <input type="text" id="communityChatInput" class="modal-input" placeholder="Type your message..." style="margin-top:0; flex:1;" onkeydown="if(event.key==='Enter') sendCommunityChatMessage()">
                 <button class="buy-plan-btn" onclick="sendCommunityChatMessage()" style="padding:11px 16px;"><i class="fa-solid fa-paper-plane"></i></button>
@@ -7796,6 +7797,10 @@ window.authenticateAdminSystemKey = function() {
         if (feed) feed.scrollTop = feed.scrollHeight;
     };
 
+    window.vpChatMessageCache = {};
+    let activeCommunityChatReply = null;
+    window.cancelCommunityChatReply = function() { activeCommunityChatReply = null; const p=document.getElementById("vpChatReplyPreview"); if(p)p.style.display="none"; };
+    window.startCommunityChatReply = function(msgId) { const d=window.vpChatMessageCache[msgId]; if(!d)return; activeCommunityChatReply={id:msgId,senderName:String(d.senderName||"Member").slice(0,80),text:String(d.text||(d.imageDataUrl||d.imageUrl?"Image":"Message")).slice(0,180)}; const p=document.getElementById("vpChatReplyPreview"),label=document.getElementById("vpChatReplyPreviewText"); if(p)p.style.display="flex"; if(label)label.textContent="Replying to "+activeCommunityChatReply.senderName+": "+activeCommunityChatReply.text; const input=document.getElementById("communityChatInput");if(input)input.focus(); };
     window.sendCommunityChatMessage = function() {
         if (!currentUserId && !isAdminSessionAuthenticated) {
             triggerToastDisplay("Please sign in first.");
@@ -7813,6 +7818,7 @@ window.authenticateAdminSystemKey = function() {
         const inp = document.getElementById("communityChatInput");
         const text = inp.value.trim();
         if (!text) return;
+        const replyTo = activeCommunityChatReply ? {...activeCommunityChatReply} : null;
 
         lastChatSentAt = now;
         inp.value = "";
@@ -7822,10 +7828,11 @@ window.authenticateAdminSystemKey = function() {
             senderName: isAdminSessionAuthenticated ? "OFFICIAL ADMIN" : (userCustomUsernameToken || "Member"),
             isAdmin: isAdminSessionAuthenticated,
             text: text,
+            ...(replyTo ? { replyTo } : {}),
             reactions: { "🔥": 0, "❤️": 0, "🚀": 0, "👍": 0, "😂": 0 },
             reactedUsers: {},
             timestamp: firebase.firestore.FieldValue.serverTimestamp()
-        });
+        }).then(() => window.cancelCommunityChatReply()).catch(err => { console.error("Community chat send:",err); triggerToastDisplay("Message could not be sent."); });
     };
 
     window.toggleChatEmojiReaction = function(msgId, emoji) {
@@ -7837,7 +7844,7 @@ window.authenticateAdminSystemKey = function() {
             const d = doc.data();
             const key = `${currentUserId}_${emoji}`;
             const reacted = d.reactedUsers || {};
-            const counts = d.reactions || { "🔥": 0, "❤️": 0, "🚀": 0, "👍": 0, "😂": 0 };
+            const counts = { "🔥": 0, "❤️": 0, "🚀": 0, "👍": 0, "😂": 0, "😍": 0, "👏": 0, "🎉": 0, ...(d.reactions || {}) };
 
             if (reacted[key]) {
                 delete reacted[key];
@@ -7897,11 +7904,11 @@ window.authenticateAdminSystemKey = function() {
           const d=doc.data()||{}, options=Array.isArray(d.options)?d.options:[], votes=d.votes||{}, counts=d.voteCounts||{}, mine=currentUserId?votes[currentUserId]:undefined;
           const total=Object.values(counts).reduce((n,v)=>n+(Number(v)||0),0), closed=d.active===false;
           const pollNumber=Number(d.pollNumber)||0, pollTitle=pollNumber?("Poll "+pollNumber+(d.pollTitle && d.pollTitle!=="Poll "+pollNumber?" · "+d.pollTitle:"")):(d.pollTitle||"Community Poll");
-          return '<article style="padding:12px;border:1px solid rgba(56,189,248,.28);border-radius:14px;background:linear-gradient(145deg,rgba(14,165,233,.10),rgba(15,23,42,.18));">' +
+          return '<article class="vp-community-poll-card">' +
             '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><div><div style="font-size:9px;font-weight:800;color:#38bdf8;letter-spacing:.06em;">'+escapePollText(pollTitle)+'</div><b style="font-size:12px;color:var(--text-main);display:block;margin-top:3px;">📊 '+escapePollText(d.question||"Community Poll")+'</b></div><span style="font-size:9px;font-weight:800;color:'+(closed?'#f87171':'#34d399')+';">'+(closed?'CLOSED':'POLL')+'</span></div>' +
             '<div style="display:grid;gap:7px;margin-top:10px;">'+options.map((o,i)=>{
               const count=Number(counts[String(i)])||0, pct=total?Math.round(count/total*100):0, selected=mine===i;
-              return '<div><button type="button" '+(closed||mine!==undefined?'disabled':'')+' onclick="voteCommunityPoll(\''+escapePollText(doc.id)+'\','+i+')" style="width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 10px;border:1px solid '+(selected?'#38bdf8':'rgba(148,163,184,.22)')+';border-radius:9px;background:rgba(15,23,42,.35);color:var(--text-main);font-size:11px;text-align:left;opacity:'+(closed||mine!==undefined?'.82':'1')+';"><span>'+escapePollText(o)+(selected?' ✓':'')+'</span><b>'+count+' · '+pct+'%</b></button>'+(total?'<div style="height:4px;border-radius:9px;background:rgba(148,163,184,.15);overflow:hidden;margin-top:3px;"><div style="height:100%;width:'+pct+'%;background:#0ea5e9;"></div></div>':'')+'</div>';
+              return '<div><button class="vp-poll-option" type="button" '+(closed||mine!==undefined?'disabled':'')+' onclick="voteCommunityPoll(\''+escapePollText(doc.id)+'\','+i+')" style="width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 10px;border:1px solid '+(selected?'#38bdf8':'rgba(148,163,184,.22)')+';border-radius:9px;background:rgba(15,23,42,.35);color:var(--text-main);font-size:11px;text-align:left;opacity:'+(closed||mine!==undefined?'.82':'1')+';"><span>'+escapePollText(o)+(selected?' ✓':'')+'</span><b>'+count+' · '+pct+'%</b></button>'+(total?'<div style="height:4px;border-radius:9px;background:rgba(148,163,184,.15);overflow:hidden;margin-top:3px;"><div style="height:100%;width:'+pct+'%;background:#0ea5e9;"></div></div>':'')+'</div>';
             }).join("")+'</div><div style="font-size:9px;color:var(--text-muted);margin-top:8px;">'+total+' vote(s)'+(mine!==undefined?' · You voted':' · One vote per account')+'</div></article>';
         }).join("");
         if (!snap.docs.length) section.remove();
@@ -7916,10 +7923,12 @@ window.authenticateAdminSystemKey = function() {
         let html = "";
         snap.forEach(doc => {
             const m = doc.data();
+            window.vpChatMessageCache[doc.id] = m;
             const isMine = m.senderUid === currentUserId;
             const r = m.reactions || { "🔥": 0, "❤️": 0, "🚀": 0, "👍": 0, "😂": 0 };
             const adminR = m.adminReactions || {};
-            const combinedR = Object.fromEntries(["🔥", "❤️", "🚀", "👍", "😂"].map(em => [em, (Number(r[em]) || 0) + (Number(adminR[em]) || 0)]));
+            const chatEmojis = ["🔥", "❤️", "🚀", "👍", "😂", "😍", "👏", "🎉"];
+            const combinedR = Object.fromEntries(chatEmojis.map(em => [em, (Number(r[em]) || 0) + (Number(adminR[em]) || 0)]));
             const reacted = m.reactedUsers || {};
             const adminBadge = m.isAdmin
                 ? `<span style="background:#eab308; color:#0f172a; font-size:9px; font-weight:800; padding:1px 6px; border-radius:6px; margin-left:4px;"><i class="fa-solid fa-crown"></i> ADMIN</span>`
@@ -7940,11 +7949,13 @@ window.authenticateAdminSystemKey = function() {
                 ${m.text ? `<div class="vp-chat-body">${String(m.text || '').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}</div>` : ''}
                 ${m.imageDataUrl && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(String(m.imageDataUrl)) ? `<img src="${m.imageDataUrl}" alt="Community image" loading="lazy" style="display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin:8px 0;">` : (m.imageUrl && /^https:\/\//i.test(String(m.imageUrl)) ? `<a href="${String(m.imageUrl).replace(/["<>]/g,"")}" target="_blank" rel="noopener noreferrer"><img src="${String(m.imageUrl).replace(/["<>]/g,"")}" alt="Community image" loading="lazy" style="display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin:8px 0;"></a>` : '')}
                 <div class="vp-chat-reactions">
-                    ${["🔥", "❤️", "🚀", "👍", "😂"].map(em => {
+                    ${chatEmojis.map(em => {
                         const activeCls = (currentUserId && reacted[`${currentUserId}_${em}`]) ? "reacted-by-me" : "";
                         return `<button type="button" class="chat-react-pill ${activeCls}" onclick="toggleChatEmojiReaction('${doc.id}', '${em}')">${em} ${formatChatReactionCount(combinedR[em])}</button>`;
                     }).join("")}
                 </div>
+                <div class="vp-chat-message-actions"><button type="button" onclick="startCommunityChatReply('${doc.id}')"><i class="fa-solid fa-reply"></i> Reply</button></div>
+                ${m.replyTo ? `<div class="vp-chat-reply-quote"><b>↪ ${String(m.replyTo.senderName || "Member").replace(/[&<>]/g,"")}</b><span>${String(m.replyTo.text || "Message").replace(/[&<>]/g,"")}</span></div>` : ""}
             </div>`;
         });
         feed.innerHTML = html || `<p style="text-align:center; color:var(--text-muted); font-size:12px; margin-top:20px;">No messages yet. Stay tuned for Admin updates!</p>`;
@@ -17957,7 +17968,9 @@ body.vp-public-auth-open{position:relative!important;width:100%!important;inset:
   z-index: -1 !important;
 }
 </style>
+<style id="vp-modern-community-chat-v1">#communityChatModal .modal-content{background:linear-gradient(155deg,#0c1b30,#071326)!important;border:1px solid rgba(96,165,250,.24)!important;box-shadow:0 24px 80px rgba(0,0,0,.5)!important}#communityChatMessagesFeed{gap:13px!important}.vp-chat-msg{border:1px solid rgba(148,163,184,.13)!important;border-radius:18px!important;padding:12px 14px!important;background:rgba(20,38,61,.88)!important}.vp-chat-msg.is-mine{background:linear-gradient(145deg,rgba(14,116,144,.25),rgba(12,35,55,.94))!important}.vp-chat-msg.is-admin{background:linear-gradient(145deg,rgba(120,53,15,.18),rgba(26,35,52,.95))!important}.vp-chat-reactions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.chat-react-pill{min-width:42px;padding:6px 9px!important;border-radius:999px!important}.chat-react-pill.reacted-by-me{background:rgba(14,165,233,.18)!important;border-color:rgba(56,189,248,.65)!important}.vp-chat-message-actions{display:flex;justify-content:flex-end;margin-top:7px}.vp-chat-message-actions button{border:1px solid rgba(148,163,184,.18);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.035);color:#a9c5df;font-size:10px;font-weight:700}.vp-chat-reply-quote{display:grid;gap:3px;margin:7px 0;padding:8px 10px;border-left:3px solid #38bdf8;border-radius:9px;background:rgba(56,189,248,.08);font-size:10px;color:#dbeafe}.vp-chat-reply-quote span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#9fb2c9}.vp-chat-reply-preview{align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:9px 11px;border:1px solid rgba(56,189,248,.28);border-radius:12px;background:rgba(14,165,233,.09);color:#bae6fd;font-size:11px}.vp-chat-reply-preview span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vp-chat-reply-preview button{border:0;background:transparent;color:#fff;font-size:20px}</style>
 </body>
 </html>
+
 
 
