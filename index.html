@@ -1955,7 +1955,7 @@
         <button type="button" class="vp-more-page-item" onclick="routeToView('pageAviator','nvMore')"><i class="fa-solid fa-plane-departure"></i><span>Aviator</span></button>
         <button type="button" class="vp-more-page-item" onclick="routeToView('pageReferral','nvMore')"><i class="fa-solid fa-share-nodes"></i><span>Referral</span></button>
         <button type="button" class="vp-more-page-item" onclick="routeToView('pageLegalHub','nvMore')"><i class="fa-solid fa-shield-halved"></i><span>Info Hub</span></button>
-        <button type="button" class="vp-more-page-item" onclick="vpOpenMoreSection('vpMoreAccountToolsSection')"><i class="fa-solid fa-sliders"></i><span>Account Tools</span></button>
+        <button type="button" class="vp-more-page-item" onclick="vpOpenAccountCenter()"><i class="fa-solid fa-sliders"></i><span>Account Tools</span></button>
       </div>
       <div id="vpMoreMovedFeatures"></div>
 
@@ -16567,9 +16567,9 @@ html,body{max-width:100%;overflow-x:hidden}
  function el(id){return document.getElementById(id)}
  function refresh(){
   try{const u=auth.currentUser;if(!u)return;
-   if(el("vpAccountUsername"))el("vpAccountUsername").textContent=window.userCustomUsernameToken||u.displayName||"Vestify Member";
+   if(el("vpAccountUsername"))el("vpAccountUsername").textContent=(typeof userCustomUsernameToken!=="undefined"&&userCustomUsernameToken)||u.displayName||"Vestify Member";
    if(el("vpAccountEmail"))el("vpAccountEmail").textContent=u.email||"Email not available";
-   if(el("vpAccountAvatar"))el("vpAccountAvatar").src=window.userProfilePicBase64||el("userAvatarImage")?.src||"";
+   if(el("vpAccountAvatar"))el("vpAccountAvatar").src=(typeof userProfilePicBase64!=="undefined"&&userProfilePicBase64)||el("userAvatarImage")?.src||"";
    const providers=(u.providerData||[]).map(p=>p.providerId==="password"?"Email & password":p.providerId==="google.com"?"Google":p.providerId).filter(Boolean);
    const hasPassword=(u.providerData||[]).some(p=>p.providerId==="password");
    if(el("vpAccountProvider"))el("vpAccountProvider").textContent=providers.length?"Signed in with "+[...new Set(providers)].join(", "):"Signed-in account";
