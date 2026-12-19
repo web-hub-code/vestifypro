@@ -7858,14 +7858,17 @@ window.authenticateAdminSystemKey = function() {
             const reacted = d.reactedUsers || {};
             const counts = { "🔥": 0, "❤️": 0, "🚀": 0, "👍": 0, "😂": 0, "😍": 0, "👏": 0, "🎉": 0, ...(d.reactions || {}) };
 
+            const reactionNames = { ...(d.reactionNames || {}) };
             if (reacted[key]) {
                 delete reacted[key];
+                delete reactionNames[key];
                 counts[emoji] = Math.max(0, (counts[emoji] || 1) - 1);
             } else {
                 reacted[key] = true;
+                reactionNames[key] = String(userCustomUsernameToken || "Member").slice(0, 48);
                 counts[emoji] = (counts[emoji] || 0) + 1;
             }
-            tx.update(msgRef, { reactedUsers: reacted, reactions: counts });
+            tx.update(msgRef, { reactedUsers: reacted, reactionNames, reactions: counts });
         });
     };
 
@@ -7942,6 +7945,8 @@ window.authenticateAdminSystemKey = function() {
             const chatEmojis = ["🔥", "❤️", "🚀", "👍", "😂", "😍", "👏", "🎉"];
             const combinedR = Object.fromEntries(chatEmojis.map(em => [em, (Number(r[em]) || 0) + (Number(adminR[em]) || 0)]));
             const reacted = m.reactedUsers || {};
+            const reactionNames = m.reactionNames || {};
+            const escapeChatName = value => String(value || "Member").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
             const adminBadge = m.isAdmin
                 ? `<span style="background:#eab308; color:#0f172a; font-size:9px; font-weight:800; padding:1px 6px; border-radius:6px; margin-left:4px;"><i class="fa-solid fa-crown"></i> ADMIN</span>`
                 : "";
@@ -7964,7 +7969,10 @@ window.authenticateAdminSystemKey = function() {
                     <div class="vp-chat-reactions">
                         ${chatEmojis.filter(em => combinedR[em] > 0).map(em => {
                             const activeCls = (currentUserId && reacted[`${currentUserId}_${em}`]) ? "reacted-by-me" : "";
-                            return `<button type="button" class="chat-react-pill ${activeCls}" onclick="toggleChatEmojiReaction('${doc.id}', '${em}')" aria-label="React with ${em}">${em} <span>${formatChatReactionCount(combinedR[em])}</span></button>`;
+                            const actors = Object.entries(reactionNames).filter(([key]) => key.endsWith("_" + em)).map(([,name]) => name).filter(Boolean);
+                            const actorLabel = actors.length ? actors.join(", ") : "Community members";
+                            const actorPreview = actors.length ? " · " + actors.slice(0, 2).join(", ") + (actors.length > 2 ? " +" + (actors.length - 2) : "") : "";
+                            return `<button type="button" class="chat-react-pill ${activeCls}" onclick="toggleChatEmojiReaction('${doc.id}', '${em}')" title="${escapeChatName(actorLabel)}" aria-label="${em} reacted by ${escapeChatName(actorLabel)}">${em} <span>${formatChatReactionCount(combinedR[em])}${escapeChatName(actorPreview)}</span></button>`;
                         }).join("")}
                     </div>
                     <div class="vp-chat-react-menu-wrap">
@@ -12141,8 +12149,12 @@ window.authenticateAdminSystemKey = function() {
     badge.textContent = count > 99 ? "99+" : String(count);
     badge.style.display = count > 0 ? "flex" : "none";
   }
+  function isCommunityChatOpen() {
+    const modal = byId("communityChatModal");
+    return !!(modal && (modal.classList.contains("modal-open") || (modal.getClientRects().length && getComputedStyle(modal).display !== "none" && getComputedStyle(modal).visibility !== "hidden")));
+  }
   function playNotice() {
-    if (!prefs().sound || document.visibilityState === "visible") return;
+    if (!prefs().sound || isCommunityChatOpen()) return;
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
@@ -12171,12 +12183,17 @@ window.authenticateAdminSystemKey = function() {
         updateUnread(unread);
         if (!initialUnreadSnapshot) {
           const changes = snap.docChanges ? snap.docChanges().filter(c => c.type === "added") : [];
-          if (changes.length && document.visibilityState !== "visible") {
+          const incoming = changes.filter(change => (change.doc.data() || {}).senderUid !== getUid());
+          if (incoming.length && !isCommunityChatOpen()) {
             playNotice();
+            const newest = incoming[incoming.length - 1].doc.data() || {};
+            const messagePreview = String(newest.text || (newest.imageUrl || newest.imageDataUrl ? "Shared an image" : "New announcement")).slice(0, 90);
+            if (document.visibilityState === "visible") {
+              toast("💬 New community message from " + String(newest.senderName || "Member").slice(0, 32) + ": " + messagePreview);
+            }
             const p = prefs();
             if (p.browser && "Notification" in window && Notification.permission === "granted") {
-              const newest = changes[changes.length - 1].doc.data() || {};
-              new Notification("Vestify Official Community", { body:String(newest.text || "New announcement").slice(0,110), tag:"vestify-community-chat" });
+              new Notification("Vestify Official Community", { body:messagePreview, tag:"vestify-community-chat" });
             }
           }
         }
