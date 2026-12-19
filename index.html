@@ -1625,7 +1625,7 @@
                 <div class="vp-command-status"><span class="vp-command-status-dot"></span> Account overview</div>
             </div>
             <div class="vp-command-shortcuts" aria-label="Quick links">
-                <button type="button" class="vp-command-action" onclick="routeToView('pageAffiliate','nvAffiliate')"><i class="fa-solid fa-users-gear"></i><span><b>My network</b><small>View team overview</small></span><i class="fa-solid fa-chevron-right"></i></button>
+                <button type="button" class="vp-command-action" onclick="routeToView('pageAffiliate')"><i class="fa-solid fa-users-gear"></i><span><b>My network</b><small>View team overview</small></span><i class="fa-solid fa-chevron-right"></i></button>
                 <button type="button" class="vp-command-action" onclick="openCommunityChatModal()"><i class="fa-solid fa-comments"></i><span><b>Live chat</b><small>Contact the community</small></span><i class="fa-solid fa-chevron-right"></i></button>
             </div>
         </section>
@@ -1720,7 +1720,7 @@
             <button class="action-btn btn-deposit" onclick="openDepositModal()"><i class="fa-solid fa-wallet"></i>Deposit</button>
             <button class="action-btn btn-withdraw" onclick="openWithdrawModal()"><i class="fa-solid fa-money-bill-transfer"></i>Withdraw</button>
             <button class="action-btn btn-transfer" onclick="openTransferModal()"><i class="fa-solid fa-paper-plane"></i>Transfer</button>
-            <button class="action-btn btn-network" onclick="routeToView('pageAffiliate','nvAffiliate')"><i class="fa-solid fa-users"></i>My Network</button>
+            
         </div>
 
 
@@ -16809,6 +16809,16 @@ html body #pageGamesHub .game-hub-tab-btn:focus-visible{
   html body #pageGamesHub .games-hub-tabs{gap:5px!important}
   html body #pageGamesHub .game-hub-tab-btn{min-width:76px!important;min-height:50px!important;padding:6px 7px!important}
   html body #pageGamesHub .game-hub-tab-btn>span{font-size:9px!important}
+}
+
+
+/* Home has three quick-action destinations after My Network is consolidated
+   into the command dashboard shortcut above. */
+#pageHome .quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#pageHome .quick-actions .action-btn{min-width:0!important;width:100%!important;justify-content:center!important}
+@media(max-width:380px){
+  #pageHome .quick-actions{gap:6px!important}
+  #pageHome .quick-actions .action-btn{padding:9px 4px!important;font-size:10px!important}
 }
 
 </style>
