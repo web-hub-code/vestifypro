@@ -4817,7 +4817,12 @@ let cachedBonusHistoryLogs = [];
                     if (profileDoc.exists || attempt >= 40) return profileDoc;
                     return new Promise(resolve => window.setTimeout(resolve, 500)).then(() => readProfileWithRetry(attempt + 1));
                 });
-                readProfileWithRetry().then(profileDoc => {
+                // Never leave the public auth/welcome screen pending forever if Firestore stalls.
+                // The existing catch path keeps the authenticated user in Home with a sync warning.
+                const profileReadTimeout = new Promise((_, reject) => {
+                    window.setTimeout(() => reject(new Error("Account profile read timed out")), 12000);
+                });
+                Promise.race([readProfileWithRetry(), profileReadTimeout]).then(profileDoc => {
                     if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
                     const profile = profileDoc.exists ? (profileDoc.data() || {}) : {};
                     if (profile.isBlocked === true) {
