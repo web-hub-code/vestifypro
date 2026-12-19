@@ -5065,7 +5065,10 @@ let cachedBonusHistoryLogs = [];
         const VP_TERMS_VERSION = "2026-12-19";
         window.requireTermsAcceptance = function(user, profileData) {
             const data = profileData || {};
-            if (data.termsAccepted === true && data.termsAcceptedVersion === VP_TERMS_VERSION) {
+            // A previously recorded acceptance remains valid across copy/version updates.
+            // Requiring an exact version match forced existing users through the Terms gate
+            // again after a deployment, blocking the normal dashboard route.
+            if (data.termsAccepted === true) {
                 const page = document.getElementById('vpTermsGate');
                 if (page) page.style.display = 'none';
                 return false;
