@@ -1097,8 +1097,33 @@
  #pageGamesHub .game-module-pane:not(#gamePaneAviator) .mc-jili-stage:after{animation:none!important}
 }
 </style>
+<style id="vp-modern-loader-styles">
+#vpAppLoading{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 38%,rgba(18,55,93,.72),rgba(3,8,20,.98) 68%);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:1;visibility:visible;transition:opacity .32s ease,visibility .32s ease}
+#vpAppLoading.vp-loader-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#vpAppLoading .vp-loader-card{width:min(340px,100%);display:flex;flex-direction:column;align-items:center;gap:15px;padding:32px 26px 25px;border:1px solid rgba(125,211,252,.2);border-radius:26px;background:linear-gradient(155deg,rgba(17,35,60,.94),rgba(7,16,31,.96));box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.07);text-align:center}
+#vpAppLoading .vp-loader-logo{position:relative;width:66px;height:66px;border-radius:21px;display:grid;place-items:center;background:linear-gradient(145deg,#fb3158,#991b3b 55%,#43152c);color:#fff;font:900 30px 'Plus Jakarta Sans',Arial,sans-serif;box-shadow:0 0 0 7px rgba(244,63,94,.08),0 0 38px rgba(244,63,94,.25)}
+#vpAppLoading .vp-loader-brand{color:#f8fafc;font:800 17px 'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:1.7px}
+#vpAppLoading .vp-loader-subtitle{color:#94a3b8;font:500 11px 'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:.45px}
+#vpAppLoading .vp-loader-track{width:100%;height:4px;margin-top:3px;border-radius:20px;overflow:hidden;background:rgba(148,163,184,.17)}
+#vpAppLoading .vp-loader-track:after{content:"";display:block;width:38%;height:100%;border-radius:20px;background:linear-gradient(90deg,#fb3158,#fda4af,#fb3158);box-shadow:0 0 14px rgba(251,49,88,.6);animation:vpLoaderProgress 1.35s ease-in-out infinite}
+#vpAppLoading .vp-loader-message{min-height:16px;color:#cbd5e1;font:600 11px 'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:.2px}
+#vpAppLoading .vp-loader-dots:after{content:"";display:inline-block;width:18px;text-align:left;animation:vpLoaderDots 1.2s steps(4,end) infinite}
+@keyframes vpLoaderProgress{0%{transform:translateX(-110%)}100%{transform:translateX(285%)}}
+@keyframes vpLoaderDots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}
+@media(prefers-reduced-motion:reduce){#vpAppLoading *,#vpAppLoading *:after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+<div id="vpAppLoading" role="status" aria-live="polite">
+  <div class="vp-loader-card">
+    <div class="vp-loader-logo">V</div>
+    <div class="vp-loader-brand">VESTIFY PRO</div>
+    <div class="vp-loader-subtitle">A smarter digital experience</div>
+    <div class="vp-loader-track"></div>
+    <div id="vpAppLoadingText" class="vp-loader-message">Preparing your experience<span class="vp-loader-dots"></span></div>
+  </div>
+</div>
+
 
     <div class="bg-glow-1"></div>
     <div class="bg-glow-2"></div>
@@ -4863,17 +4888,27 @@ let cachedBonusHistoryLogs = [];
             }).catch(err => triggerToastDisplay(err.message || 'Could not save country.'));
         };
 
+        let vpLoaderShownAt = Date.now();
         window.vpShowAppLoader = function(message) {
             const loader = document.getElementById('vpAppLoading');
             const label = document.getElementById('vpAppLoadingText');
             if (label && message) label.textContent = message;
-            if (loader) { loader.style.display = 'flex'; loader.classList.remove('vp-loader-hidden'); }
+            if (loader) {
+                vpLoaderShownAt = Date.now();
+                loader.classList.remove('vp-loader-hidden');
+                loader.style.display = 'flex';
+            }
         };
         window.vpHideAppLoader = function() {
             const loader = document.getElementById('vpAppLoading');
             if (!loader) return;
-            loader.classList.add('vp-loader-hidden');
-            window.setTimeout(() => { if (loader.classList.contains('vp-loader-hidden')) loader.style.display = 'none'; }, 260);
+            const remaining = Math.max(0, 650 - (Date.now() - vpLoaderShownAt));
+            window.setTimeout(() => {
+                loader.classList.add('vp-loader-hidden');
+                window.setTimeout(() => {
+                    if (loader.classList.contains('vp-loader-hidden')) loader.style.display = 'none';
+                }, 340);
+            }, remaining);
         };
         const VP_TERMS_VERSION = "2026-12-19";
         window.requireTermsAcceptance = function(user, profileData) {
@@ -16287,7 +16322,7 @@ img, video, canvas, svg { max-width: 100%; }
 }
 </style>
 
-</body>
+
 
 <style id="vp-mobile-node-card-compact-v1">
 /* Keep node cards compact and readable on narrow screens without changing desktop layout. */
@@ -16384,25 +16419,6 @@ img, video, canvas, svg { max-width: 100%; }
   }
 }
 </style>
-<!-- Lightweight app startup / save feedback overlay -->
-<style>
-#vpAppLoading{position:fixed;inset:0;z-index:1000001;display:flex;align-items:center;justify-content:center;background:rgba(5,10,22,.94);backdrop-filter:blur(9px);opacity:1;transition:opacity .24s ease}
-#vpAppLoading.vp-loader-hidden{opacity:0;pointer-events:none}
-#vpAppLoading .vp-loader-card{display:flex;flex-direction:column;align-items:center;gap:13px;padding:26px 32px;border:1px solid rgba(56,189,248,.2);border-radius:22px;background:rgba(15,27,46,.72);box-shadow:0 18px 55px rgba(0,0,0,.25)}
-#vpAppLoading .vp-loader-logo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#0ea5e9,#1d4ed8);color:white;font-size:22px;font-weight:900;box-shadow:0 0 28px rgba(14,165,233,.22)}
-#vpAppLoading .vp-loader-ring{width:23px;height:23px;border:2px solid rgba(125,211,252,.2);border-top-color:#38bdf8;border-radius:50%;animation:vpLoaderSpin .8s linear infinite}
-#vpAppLoading .vp-loader-dots:after{content:"";display:inline-block;width:18px;text-align:left;animation:vpLoaderDots 1.2s steps(4,end) infinite}
-@keyframes vpLoaderSpin{to{transform:rotate(360deg)}}
-@keyframes vpLoaderDots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}
-@media(prefers-reduced-motion:reduce){#vpAppLoading *{animation:none!important;transition:none!important}}
-</style>
-<div id="vpAppLoading" role="status" aria-live="polite">
-  <div class="vp-loader-card">
-    <div class="vp-loader-logo">V</div>
-    <div class="vp-loader-ring"></div>
-    <div id="vpAppLoadingText" style="font:600 12px Arial,sans-serif;letter-spacing:.3px;color:#cbd5e1;">Preparing your Vestify Pro experience<span class="vp-loader-dots"></span></div>
-  </div>
-</div>
 <!-- Mandatory Terms & Conditions gate: shown after sign-in until the current version is accepted. -->
 <div id="vpTermsGate" style="display:none;position:fixed;inset:0;z-index:1000000;overflow-y:auto;align-items:flex-start;justify-content:center;padding:18px 12px;background:linear-gradient(145deg,rgba(5,10,22,.98),rgba(12,24,43,.98));color:#f8fafc;font-family:Arial,sans-serif;">
   <div style="width:min(760px,100%);margin:auto;background:#101b2d;border:1px solid rgba(56,189,248,.28);border-radius:22px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.5);">
