@@ -1139,7 +1139,7 @@
     </div>
 
     <!-- ULTRA-MODERN HIGH-CONVERTING AUTHENTICATION SCREEN -->
-    <div id="authScreen" class="vp-auth-modern vp-auth-welcome-mode">
+    <div id="authScreen" class="vp-auth-modern vp-auth-welcome-mode vp-auth-session-pending">
     <section id="vpAuthWelcomeGate" class="vp-auth-welcome-gate" aria-label="Welcome to Vestify Pro">
   <header class="vp-public-nav">
     <a class="vp-public-brand" href="#vpWelcomeTop"><span><i class="fa-solid fa-cloud-bolt"></i></span> VESTIFY <b>PRO</b></a>
@@ -4802,6 +4802,8 @@ let cachedBonusHistoryLogs = [];
         auth.onAuthStateChanged(user => {
             const authEl = document.getElementById('authScreen');
             const showcaseEl = document.getElementById('vpAuthScrollShowcase');
+            if (user && authEl) authEl.classList.add('vp-auth-session-pending');
+            if (!user && authEl) authEl.classList.remove('vp-auth-session-pending');
             if (user) {
                 currentUserId = user.uid;
                 window.dispatchEvent(new Event("vpChatUserChanged"));
@@ -4809,6 +4811,7 @@ let cachedBonusHistoryLogs = [];
                 db.collection("users").doc(user.uid).get().then(profileDoc => {
                     if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
                     const profile = profileDoc.exists ? (profileDoc.data() || {}) : {};
+                    if (authEl) authEl.classList.remove('vp-auth-session-pending');
                     if (requireOneTimeCountrySelection(user, profile)) {
                         if (showcaseEl) showcaseEl.style.display = 'none';
                         document.body.classList.add('vp-public-auth-open');
@@ -4831,6 +4834,13 @@ let cachedBonusHistoryLogs = [];
                     renderSavedPayoutAccountCard();
                     vpHideAppLoader();
                 }).catch(err => {
+                    if (authEl) {
+                        authEl.classList.remove('vp-auth-session-pending');
+                        authEl.style.display = 'flex';
+                        authEl.classList.remove('vp-auth-welcome-mode');
+                        authEl.classList.add('vp-auth-form-mode');
+                        if (typeof window.switchAuthTab === 'function') window.switchAuthTab('login');
+                    }
                     vpHideAppLoader();
                     console.error("Could not verify saved country profile:", err);
                     triggerToastDisplay("Unable to load your account profile. Please refresh and try again.");
@@ -17744,6 +17754,7 @@ html body #authScreen.vp-auth-modern .vp-auth-footer{margin-top:0!important;padd
 /* Public welcome page is the only visible unauthenticated view. */
 html,body.vp-public-auth-open{overflow:hidden!important;height:100%!important}
 body.vp-public-auth-open{position:fixed!important;width:100%!important;inset:0!important;background:#071326!important}
+#authScreen.vp-auth-session-pending{display:none!important;visibility:hidden!important;pointer-events:none!important}
 #authScreen.vp-auth-welcome-mode{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;display:block!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;background:#071326!important}
 #authScreen.vp-auth-welcome-mode:before,#authScreen.vp-auth-welcome-mode:after{display:none!important;content:none!important}
 #authScreen.vp-auth-welcome-mode>:not(#vpAuthWelcomeGate){display:none!important;visibility:hidden!important;pointer-events:none!important}
