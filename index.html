@@ -1139,7 +1139,7 @@
     </div>
 
     <!-- ULTRA-MODERN HIGH-CONVERTING AUTHENTICATION SCREEN -->
-    <div id="authScreen" class="vp-auth-modern">
+    <div id="authScreen" class="vp-auth-modern vp-auth-welcome-mode">
     <div class="vp-auth-orb vp-auth-orb-one"></div>
     <div class="vp-auth-orb vp-auth-orb-two"></div>
     <div class="vp-auth-bg-slides" aria-hidden="true">
@@ -1148,6 +1148,24 @@
         <div class="vp-auth-bg-slide vp-auth-bg-slide-three"></div>
         <div class="vp-auth-bg-slide vp-auth-bg-slide-four"></div>
     </div>
+
+    <section id="vpAuthWelcomeGate" class="vp-auth-welcome-gate" aria-label="Welcome to Vestify Pro">
+      <div class="vp-auth-welcome-art" aria-hidden="true"></div>
+      <div class="vp-auth-welcome-shade" aria-hidden="true"></div>
+      <div class="vp-auth-welcome-content">
+        <div class="vp-auth-welcome-brand"><span><i class="fa-solid fa-cloud-bolt"></i></span> VESTIFY <b>PRO</b></div>
+        <div class="vp-auth-welcome-kicker"><span></span> YOUR DIGITAL PLAYGROUND</div>
+        <h1>Play. Explore.<br><em>Make it yours.</em></h1>
+        <p>Games, community and your account experience — all in one place. Get started in a few simple steps.</p>
+        <button type="button" class="vp-auth-welcome-primary" onclick="vpWelcomeContinue('login')"><i class="fa-solid fa-gamepad"></i> Play Games <i class="fa-solid fa-arrow-right"></i></button>
+        <div class="vp-auth-welcome-actions">
+          <button type="button" onclick="vpWelcomeContinue('login')"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+          <button type="button" onclick="vpWelcomeContinue('register')"><i class="fa-solid fa-user-plus"></i> Create Free Account</button>
+        </div>
+        <div class="vp-auth-welcome-foot"><i class="fa-solid fa-shield-halved"></i> Sign in or create an account to continue</div>
+      </div>
+      <div class="vp-auth-welcome-side-note"><span>01</span> ONE ACCOUNT · MANY POSSIBILITIES</div>
+    </section>
 
     <div class="auth-live-payout-strip vp-auth-ticker">
         <span class="pulse-dot"></span>
@@ -4781,7 +4799,7 @@ let cachedBonusHistoryLogs = [];
                 currentUserId = null;
                 pendingCountryUser = null;
                 window.dispatchEvent(new Event("vpChatUserChanged"));
-                if (authEl) authEl.style.display = 'flex';
+                if (authEl) { authEl.style.display = 'flex'; authEl.classList.add('vp-auth-welcome-mode'); authEl.classList.remove('vp-auth-form-mode'); }
                 if (showcaseEl) showcaseEl.style.display = 'block';
                 vpHideAppLoader();
             }
@@ -4835,6 +4853,16 @@ let cachedBonusHistoryLogs = [];
             }, { merge: true });
         }
 
+
+        window.vpWelcomeContinue = function(mode) {
+            const screen = document.getElementById('authScreen');
+            if (screen) {
+                screen.classList.remove('vp-auth-welcome-mode');
+                screen.classList.add('vp-auth-form-mode');
+                screen.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            if (typeof window.switchAuthTab === 'function') window.switchAuthTab(mode === 'register' ? 'register' : 'login');
+        };
 
         window.switchAuthTab = function(mode) {
             const isRegister = mode === 'register';
@@ -4891,7 +4919,7 @@ let cachedBonusHistoryLogs = [];
             const label = document.getElementById('vpAuthCountryLabel');
             const wrap = document.getElementById('vpAuthCountryWrap');
             const save = document.getElementById('vpSaveCountryBtn');
-            if (screen) screen.style.display = 'flex';
+            if (screen) { screen.style.display = 'flex'; screen.classList.remove('vp-auth-welcome-mode'); screen.classList.add('vp-auth-form-mode'); }
             if (label) { label.style.display = 'block'; label.textContent = 'Select your country (one-time setup)'; }
             if (wrap) wrap.style.display = 'flex';
             if (save) save.style.display = 'block';
@@ -17618,6 +17646,47 @@ html body #authScreen.vp-auth-modern .vp-auth-footer{margin-top:0!important;padd
 @media(prefers-reduced-motion:reduce){
   html body #authScreen.vp-auth-modern .vp-auth-hero-image{transform:none!important}
 }
+</style>
+
+
+<style id="vp-auth-welcome-gate-v1">
+#authScreen.vp-auth-welcome-mode{padding:0!important;gap:0!important;overflow:hidden!important;background:#050d1b!important}
+#authScreen.vp-auth-welcome-mode>.vp-auth-welcome-gate{display:flex!important}
+#authScreen.vp-auth-welcome-mode>.vp-auth-welcome-gate~*{display:none!important}
+#authScreen .vp-auth-welcome-gate{display:none;position:relative;isolation:isolate;flex:1 0 100%;width:100%;min-height:100%;align-items:center;justify-content:center;overflow:hidden;padding:clamp(28px,6vw,84px);color:#f8fbff;background:#071326}
+#authScreen .vp-auth-welcome-art{position:absolute;inset:0;z-index:-2;background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=90');background-size:cover;background-position:center 48%;transform:scale(1.025)}
+#authScreen .vp-auth-welcome-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,9,22,.94) 0%,rgba(4,12,28,.79) 48%,rgba(4,12,28,.34) 100%),linear-gradient(0deg,rgba(3,8,19,.56),transparent 58%)}
+#authScreen .vp-auth-welcome-content{width:min(100%,680px);margin-right:auto;position:relative;z-index:1}
+#authScreen .vp-auth-welcome-brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px;font-size:15px;margin-bottom:clamp(46px,10vh,100px)}
+#authScreen .vp-auth-welcome-brand b{color:#ff465d}
+#authScreen .vp-auth-welcome-brand>span{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#ff4058,#b9163c);font-size:20px;box-shadow:0 10px 28px #e52a4b55}
+#authScreen .vp-auth-welcome-kicker{display:flex;align-items:center;gap:9px;color:#ff8292;font-size:11px;font-weight:900;letter-spacing:2.2px}
+#authScreen .vp-auth-welcome-kicker span{width:23px;height:2px;background:#ff4058}
+#authScreen .vp-auth-welcome-content h1{font-size:clamp(42px,7vw,78px);line-height:1.02;letter-spacing:-2.8px;margin:19px 0 18px;font-weight:900;color:#fff}
+#authScreen .vp-auth-welcome-content h1 em{font-style:normal;color:#ff536b}
+#authScreen .vp-auth-welcome-content>p{max-width:520px;color:#c4d0e2;font-size:clamp(14px,1.7vw,17px);line-height:1.8;margin:0 0 30px}
+#authScreen .vp-auth-welcome-primary{width:min(100%,360px);min-height:60px;border:0;border-radius:16px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(110deg,#ff4058,#d51e45);color:white;font-size:16px;font-weight:900;box-shadow:0 16px 40px #e3264b55;cursor:pointer;transition:transform .2s,filter .2s}
+#authScreen .vp-auth-welcome-primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#authScreen .vp-auth-welcome-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+#authScreen .vp-auth-welcome-actions button{min-height:48px;padding:0 19px;border:1px solid rgba(214,229,255,.3);border-radius:13px;background:rgba(8,20,39,.58);backdrop-filter:blur(12px);color:#f5f8ff;font-size:13px;font-weight:800;cursor:pointer}
+#authScreen .vp-auth-welcome-actions button:hover{border-color:#ff6178;background:rgba(37,24,44,.78)}
+#authScreen .vp-auth-welcome-actions button i{margin-right:7px;color:#ff7085}
+#authScreen .vp-auth-welcome-foot{display:flex;align-items:center;gap:8px;margin-top:25px;color:#a9b8cc;font-size:12px}
+#authScreen .vp-auth-welcome-foot i{color:#ff6a80}
+#authScreen .vp-auth-welcome-side-note{position:absolute;right:clamp(20px,5vw,70px);bottom:38px;color:#d5dfed;font-size:10px;letter-spacing:2px;font-weight:800;writing-mode:vertical-rl;opacity:.75}
+#authScreen .vp-auth-welcome-side-note span{color:#ff7186;margin-bottom:10px}
+@media(max-width:640px){
+ #authScreen.vp-auth-welcome-mode{min-height:100dvh!important;height:100dvh!important}
+ #authScreen .vp-auth-welcome-gate{padding:30px 23px 54px;align-items:center}
+ #authScreen .vp-auth-welcome-shade{background:linear-gradient(90deg,rgba(3,9,22,.9),rgba(4,12,28,.58)),linear-gradient(0deg,rgba(3,8,19,.7),transparent 75%)}
+ #authScreen .vp-auth-welcome-brand{margin-bottom:clamp(38px,9vh,76px)}
+ #authScreen .vp-auth-welcome-content h1{letter-spacing:-1.8px}
+ #authScreen .vp-auth-welcome-primary{min-height:58px}
+ #authScreen .vp-auth-welcome-side-note{display:none}
+ #authScreen .vp-auth-welcome-actions{display:grid;grid-template-columns:1fr 1fr}
+ #authScreen .vp-auth-welcome-actions button{padding:0 9px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#authScreen .vp-auth-welcome-primary{transition:none}}
 </style>
 
 </body>
