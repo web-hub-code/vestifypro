@@ -5290,6 +5290,7 @@ let cachedBonusHistoryLogs = [];
                     }
                     userCountryCode = d.countryCode || (userWalletCurrency === "PKR" ? "PK" : "");
                     userCountryName = d.countryName || (userWalletCurrency === "PKR" ? "Pakistan" : "International");
+                    if (window.vpRefreshAccountCenter) window.vpRefreshAccountCenter();
                     applyWalletCurrencyToGameInputs();
                     renderAllNodeCards();
 
@@ -16811,6 +16812,7 @@ html,body{max-width:100%;overflow-x:hidden}
    }
   }catch(e){console.warn("Account center refresh:",e)}
  }
+ window.vpRefreshAccountCenter=refresh;
  window.vpOpenAccountCenter=function(){refresh();el("vpAccountCenter")?.scrollIntoView({behavior:"smooth",block:"start"})};
  window.vpSaveAccountCountry=function(){
   const u=auth.currentUser,select=el("vpAccountCountrySelect"),code=select?.value||"";
