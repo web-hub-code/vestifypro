@@ -7220,7 +7220,7 @@ window.authenticateAdminSystemKey = function() {
         };
 
         function applyAdminGameControlsUI() {
-            const ge = systemSettings.gamesEnabled || { aviator: true, dragonTiger: true, andarBahar: true, mines: true };
+            const ge = systemSettings.gamesEnabled || { aviator: true, dragonTiger: true, andarBahar: true, mines: true, moneyComing: true, headTails: true };
             const nvAv = document.getElementById("nvAviator");
             if (nvAv) nvAv.style.opacity = ge.aviator === false ? "0.45" : "1";
             const tDT = document.getElementById("hubTabDT");
@@ -7229,6 +7229,20 @@ window.authenticateAdminSystemKey = function() {
             if (tDT) tDT.style.opacity = ge.dragonTiger === false ? "0.45" : "1";
             if (tAB) tAB.style.opacity = ge.andarBahar === false ? "0.45" : "1";
             if (tMN) tMN.style.opacity = ge.mines === false ? "0.45" : "1";
+
+            // Head & Tails follows the same live Admin enable/disable state.
+            const htEnabled = ge.headTails !== false;
+            const htTab = document.getElementById("hubTabHT");
+            if (htTab) {
+                htTab.style.opacity = htEnabled ? "1" : "0.45";
+                htTab.setAttribute("aria-disabled", htEnabled ? "false" : "true");
+                htTab.dataset.adminDisabled = htEnabled ? "false" : "true";
+            }
+            const htPane = document.getElementById("gamePaneHT");
+            if (!htEnabled && htPane && htPane.classList.contains("active")) {
+                htPane.classList.remove("active");
+                if (htTab) htTab.classList.remove("active");
+            }
         }
 
         function triggerToastDisplay(msg) {
@@ -8759,7 +8773,16 @@ window.authenticateAdminSystemKey = function() {
         }).join("");
     }
 
+    function isHeadTailsAdminEnabled() {
+        return !window.systemSettings || !window.systemSettings.gamesEnabled || window.systemSettings.gamesEnabled.headTails !== false;
+    }
+
     window.placeHeadTailsBet = function(side) {
+        if (!isHeadTailsAdminEnabled()) {
+            if (typeof window.triggerToastDisplay === "function") window.triggerToastDisplay("Head & Tails is paused by Admin.");
+            return;
+        }
+        if (side !== "head" && side !== "tail") return;
         htSelectedSide = side;
         const amt = parseFloat(document.getElementById("htBetInput")?.value || "50") || 50;
         if (typeof window.placeSharedGameBet === "function" && !window.placeSharedGameBet(amt)) return;
@@ -8770,6 +8793,10 @@ window.authenticateAdminSystemKey = function() {
     };
 
     window.flipHeadTailsCoin = function() {
+        if (!isHeadTailsAdminEnabled()) {
+            if (typeof window.triggerToastDisplay === "function") window.triggerToastDisplay("Head & Tails is paused by Admin.");
+            return;
+        }
         let totalStake = (htBets.head || 0) + (htBets.tail || 0);
         if (totalStake <= 0) {
             const amt = parseFloat(document.getElementById("htBetInput")?.value || "50");
