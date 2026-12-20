@@ -3593,12 +3593,9 @@ let cachedBonusHistoryLogs = [];
                         setTimeout(() => revealCasinoCard(tSlot, tCard, false, 120), 650);
 
                         setTimeout(() => {
-                            let winner = dCard.val > tCard.val ? "dragon" : (tCard.val > dCard.val ? "tiger" : "tie");
-                            if (typeof window.vpResolveDragonTigerRound === "function") {
-                                winner = window.vpResolveDragonTigerRound(winner);
-                            } else if (systemSettings.forceDtWinner && systemSettings.forceDtWinner !== "AUTO") {
-                                winner = systemSettings.forceDtWinner;
-                            }
+                            // The displayed cards are the source of truth for this round.
+                            // Never override their natural result after the cards have been dealt.
+                            const winner = dCard.val > tCard.val ? "dragon" : (tCard.val > dCard.val ? "tiger" : "tie");
 
                             document.getElementById("dtZoneDragon")?.classList.toggle("winner-glow", winner === "dragon");
                             document.getElementById("dtZoneTie")?.classList.toggle("winner-glow", winner === "tie");
