@@ -2626,7 +2626,7 @@
                         <button class="aviator-chip-btn" onclick="clearAbCurrentBets()" style="padding:5px 10px; color:#ef4444;">Clear</button>
                     </div>
                 </div>
-                <div class="poker-chips-row">
+                <div class="poker-chips-row" id="abChipsContainer">
                     <button class="poker-chip selected" style="background:#0284c7;" onclick="selectAbChip(10, this)">10</button>
                     <button class="poker-chip" style="background:#059669;" onclick="selectAbChip(50, this)">50</button>
                     <button class="poker-chip" style="background:#d97706;" onclick="selectAbChip(100, this)">100</button>
@@ -16235,9 +16235,11 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
         if(amount==null)return;
         { const label=isUsdt()?"$"+amount:(amount>=1000?(amount/1000)+"K":String(amount)); if(b.textContent!==label)b.textContent=label; }
         b.dataset.vpChipAmount=String(amount);
+        b.setAttribute("onclick","select"+(id==="abChipsContainer"?"Ab":"Dt")+"Chip("+amount+", this)");
       });
       if(state && isUsdt() && !state.__vpCurrencyAdjusted){state.selectedChip=1;state.__vpCurrencyAdjusted=true;}
       if(state && !isUsdt() && state.__vpCurrencyAdjusted) { state.selectedChip=10; state.__vpCurrencyAdjusted=false; }
+      if(state) buttons.forEach(b=>b.classList.toggle("selected",Number(b.dataset.vpChipAmount)===Number(state.selectedChip)));
     });
     document.querySelectorAll("#pageAviator .aviator-panels-grid .aviator-quick-grid").forEach(grid=>{
       const buttons=Array.from(grid.querySelectorAll("button"));
@@ -16251,6 +16253,8 @@ html body :is(button,a,[role="button"]):focus-visible{outline:2px solid #70caff!
     chipCaptions.forEach(el=>{const label=isUsdt()?"SELECT USDT BET":"SELECT BET";if(el.textContent!==label)el.textContent=label;});
     const dtCaption=document.querySelector("#gamePaneDT [style*='SELECT CHIP']");
     if(dtCaption){const label=isUsdt()?"SELECT CHIP (MIN $1)":"SELECT CHIP (MIN RS. 10)";if(dtCaption.textContent!==label)dtCaption.textContent=label;}
+    const abCaption=document.querySelector("#gamePaneAB [style*='SELECT CHIP']");
+    if(abCaption){const label=isUsdt()?"SELECT CHIP (MIN $1)":"SELECT CHIP (MIN RS. 10)";if(abCaption.textContent!==label)abCaption.textContent=label;}
     const zeroLabels=["htBetLblHead","htBetLblTail","dtBetLblDragon","dtBetLblTie","dtBetLblTiger","abBetLblAndar","abBetLblBahar"];
     zeroLabels.forEach(id=>{const el=document.getElementById(id);if(!el)return;const match=el.textContent.trim().match(/^(?:Rs\.|\$)\s*(.*)$/);if(match){const label=symbol()+match[1];if(el.textContent!==label)el.textContent=label;}});
     updateMoneyLabels();
