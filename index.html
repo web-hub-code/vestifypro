@@ -5206,11 +5206,8 @@ let cachedBonusHistoryLogs = [];
         };
 
         window.executeGoogleAuthenticationLink = function() {
-            if (currentAuthTabMode === "register" && !document.getElementById('authCountrySelect').value) {
-                triggerToastDisplay("Please select your country before continuing with Google.");
-                document.getElementById('authCountrySelect').focus();
-                return;
-            }
+            // Country selection is completed after Google authentication for both new and returning users.
+            // This keeps the flow consistent even when Google is started from the Sign In tab.
             const googleCountry = document.getElementById('authCountrySelect').value;
             const googleCountryName = document.getElementById('authCountrySelect').selectedOptions[0]?.text.replace(/\s+—\s+PKR$/, '') || '';
             const googleCurrency = googleCountry === 'PK' ? 'PKR' : 'USDT';
@@ -5221,11 +5218,6 @@ let cachedBonusHistoryLogs = [];
                 
                 userRef.get().then(doc => {
                     if(!doc.exists) {
-                        if (!googleCountry) {
-                            auth.signOut();
-                            triggerToastDisplay("Please choose Create Account, select your country, then continue with Google.");
-                            return;
-                        }
                         let computedRandomUsername = "user_" + user.email.split('@')[0] + Math.floor(Math.random()*100);
                         const params = new URLSearchParams(window.location.search);
                         let sponsorCode = params.get('ref') || "none";
@@ -5239,10 +5231,10 @@ let cachedBonusHistoryLogs = [];
                             aviatorFreeSpins: 0,
                             minersCount: 0,
                             email: user.email,
-                            countryCode: googleCountry,
-                            countryName: googleCountryName,
-                            walletCurrency: googleCurrency,
-                            currencySelectedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                            countryCode: googleCountry || null,
+                            countryName: googleCountryName || null,
+                            walletCurrency: googleCountry ? googleCurrency : null,
+                            currencySelectedAt: googleCountry ? firebase.firestore.FieldValue.serverTimestamp() : null,
                             username: computedRandomUsername,
                             profilePic: user.photoURL || "",
                             isBlocked: false,
