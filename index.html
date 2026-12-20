@@ -2817,12 +2817,12 @@
             <div class="bet-zone-grid-2">
                 <div class="table-bet-zone" id="htZoneHead" onclick="placeHeadTailsBet('head')">
                     <b style="font-size:14px; color:#facc15;">HEAD</b>
-                    <span style="display:block; font-size:10px; color:#cbd5e1;">Payout 1.95x</span>
+                    <span style="display:block; font-size:10px; color:#cbd5e1;">Payout <span id="htPayoutHead">1.95x</span></span>
                     <span class="zone-my-chip" id="htBetLblHead">Rs. 0</span>
                 </div>
                 <div class="table-bet-zone" id="htZoneTail" onclick="placeHeadTailsBet('tail')">
                     <b style="font-size:14px; color:#38bdf8;">TAILS</b>
-                    <span style="display:block; font-size:10px; color:#cbd5e1;">Payout 1.95x</span>
+                    <span style="display:block; font-size:10px; color:#cbd5e1;">Payout <span id="htPayoutTail">1.95x</span></span>
                     <span class="zone-my-chip" id="htBetLblTail">Rs. 0</span>
                 </div>
             </div>
@@ -3211,6 +3211,7 @@ let cachedBonusHistoryLogs = [];
                 andarBahar: true,
                 mines: true
             },
+            headTailsPayoutMultiplier: 1.95,
             maintenanceMode: false
         };
 
@@ -6582,6 +6583,7 @@ let cachedBonusHistoryLogs = [];
                     if (d.crowdBaseCount !== undefined) systemSettings.crowdBaseCount = Number(d.crowdBaseCount);
                     systemSettings.maintenanceMode = Boolean(d.maintenanceMode);
                     systemSettings.gamesEnabled = Object.assign({ aviator: true, dragonTiger: true, andarBahar: true, mines: true, moneyComing: true, headTails: true }, d.gamesEnabled || {});
+                    systemSettings.headTailsPayoutMultiplier = Math.min(2, Math.max(1.5, Number(d.headTailsPayoutMultiplier) || 1.95));
                     if (typeof applyAdminGameControlsUI === "function") applyAdminGameControlsUI();
 
                     const maintEl = document.getElementById("maintenanceOverlay");
@@ -7232,6 +7234,11 @@ window.authenticateAdminSystemKey = function() {
 
             // Head & Tails follows the same live Admin enable/disable state.
             const htEnabled = ge.headTails !== false;
+            const htMultiplier = Math.min(2, Math.max(1.5, Number(systemSettings.headTailsPayoutMultiplier) || 1.95));
+            const htHeadPayout = document.getElementById("htPayoutHead");
+            const htTailPayout = document.getElementById("htPayoutTail");
+            if (htHeadPayout) htHeadPayout.textContent = htMultiplier.toFixed(2) + "x";
+            if (htTailPayout) htTailPayout.textContent = htMultiplier.toFixed(2) + "x";
             const htTab = document.getElementById("hubTabHT");
             if (htTab) {
                 htTab.style.opacity = htEnabled ? "1" : "0.45";
@@ -8822,7 +8829,8 @@ window.authenticateAdminSystemKey = function() {
             }
 
             const winningBet = htBets[outcome] || 0;
-            const payout = winningBet * 1.95;
+            const htMultiplier = Math.min(2, Math.max(1.5, Number(window.systemSettings?.headTailsPayoutMultiplier) || 1.95));
+            const payout = winningBet * htMultiplier;
             if (payout > 0 && typeof window.creditSharedGameWin === "function") {
                 window.creditSharedGameWin(payout);
                 if (typeof window.playAviatorTone === "function") window.playAviatorTone("cashout");
