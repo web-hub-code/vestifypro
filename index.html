@@ -3556,6 +3556,34 @@ let cachedBonusHistoryLogs = [];
             return deck;
         }
 
+        function dealDragonTigerCardsForWinner(deck, targetWinner, fallbackDragonCard, fallbackTigerCard) {
+            const matchesWinner = (dragon, tiger) => {
+                if (targetWinner === "dragon") return dragon.val > tiger.val;
+                if (targetWinner === "tiger") return tiger.val > dragon.val;
+                if (targetWinner === "tie") return dragon.val === tiger.val;
+                return false;
+            };
+
+            // Use two distinct physical cards from the same shuffled deck.
+            for (let i = 0; i < deck.length; i++) {
+                for (let j = 0; j < deck.length; j++) {
+                    if (i === j) continue;
+                    if (matchesWinner(deck[i], deck[j])) {
+                        const dragonCard = deck[i];
+                        const tigerCard = deck[j];
+                        deck.splice(Math.max(i, j), 1);
+                        deck.splice(Math.min(i, j), 1);
+                        return { dragonCard, tigerCard };
+                    }
+                }
+            }
+
+            // A standard 52-card deck always has valid pairs for all outcomes.
+            // Keep the original pair only as a defensive fallback.
+            console.error("Dragon Tiger could not find cards for the configured outcome.");
+            return { dragonCard: fallbackDragonCard, tigerCard: fallbackTigerCard };
+        }
+
         function resetCasinoCardSlot(slot, icon, color) {
             if (!slot) return;
             slot.classList.remove("revealed", "casino-card-dealing");
@@ -3586,18 +3614,35 @@ let cachedBonusHistoryLogs = [];
                         badge.innerText = "DEALING CARDS";
                         statusEl.innerText = "No more bets — cards are being dealt";
                         const deck = createShuffledPlayingDeck();
-                        const dCard = deck.pop();
-                        const tCard = deck.pop();
+                        let dCard = deck.pop();
+                        let tCard = deck.pop();
+                        const naturalWinner = dCard.val > tCard.val ? "dragon" : (tCard.val > dCard.val ? "tiger" : "tie");
+                        let targetWinner = naturalWinner;
+                        if (typeof window.vpResolveDragonTigerRound === "function") {
+                            targetWinner = window.vpResolveDragonTigerRound(naturalWinner);
+                        } else if (systemSettings.forceDtWinner && systemSettings.forceDtWinner !== "AUTO") {
+                            targetWinner = systemSettings.forceDtWinner;
+                        }
+
+                        // Admin outcome must be represented by the actual dealt cards,
+                        // never by overriding the winner after unrelated cards are shown.
+                        if (targetWinner !== naturalWinner) {
+                            const matchedCards = dealDragonTigerCardsForWinner(deck, targetWinner, dCard, tCard);
+                            dCard = matchedCards.dragonCard;
+                            tCard = matchedCards.tigerCard;
+                        }
 
                         setTimeout(() => revealCasinoCard(dSlot, dCard, false, 120), 180);
                         setTimeout(() => revealCasinoCard(tSlot, tCard, false, 120), 650);
 
                         setTimeout(() => {
-                            let winner = dCard.val > tCard.val ? "dragon" : (tCard.val > dCard.val ? "tiger" : "tie");
-                            if (typeof window.vpResolveDragonTigerRound === "function") {
-                                winner = window.vpResolveDragonTigerRound(winner);
-                            } else if (systemSettings.forceDtWinner && systemSettings.forceDtWinner !== "AUTO") {
-                                winner = systemSettings.forceDtWinner;
+                            const winner = dCard.val > tCard.val ? "dragon" : (tCard.val > dCard.val ? "tiger" : "tie");
+                            if (winner !== targetWinner) {
+                                console.error("Dragon Tiger outcome/card mismatch; round settlement blocked.", { targetWinner, winner, dragonCard: dCard, tigerCard: tCard });
+                                statusEl.innerText = "ROUND ERROR — PLEASE CONTACT SUPPORT";
+                                dtState.phase = "BETTING";
+                                dtState.timeLeft = 15;
+                                return;
                             }
 
                             document.getElementById("dtZoneDragon")?.classList.toggle("winner-glow", winner === "dragon");
