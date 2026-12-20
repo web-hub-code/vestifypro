@@ -8784,17 +8784,9 @@ window.authenticateAdminSystemKey = function() {
         if (statusEl) statusEl.innerText = "Coin in the air...";
 
         setTimeout(() => {
-            let outcome = window.systemSettings.htForceSide || "AUTO";
-            if (outcome !== "head" && outcome !== "tail") {
-                const winRate = Number(window.systemSettings.htWinRatePct ?? 45);
-                const playerWon = (Math.random() * 100) < winRate;
-                const primarySide = htBets.head >= htBets.tail ? "head" : "tail";
-                if (playerWon) {
-                    outcome = primarySide;
-                } else {
-                    outcome = primarySide === "head" ? "tail" : "head";
-                }
-            }
+            // Fair coin toss: result is independent of bet side, stake size,
+            // and admin win-rate/forced-side settings.
+            const outcome = Math.random() < 0.5 ? "head" : "tail";
             // persistent per-game mode
 
             if (coinEl) {
