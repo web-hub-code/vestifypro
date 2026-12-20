@@ -16818,7 +16818,7 @@ html,body{max-width:100%;overflow-x:hidden}
   const u=auth.currentUser,select=el("vpAccountCountrySelect"),code=select?.value||"";
   if(!u){triggerToastDisplay("Please sign in again.");return}
   if(!code){triggerToastDisplay("Please select a country.");return}
-  const option=select.options[select.selectedIndex],name=(option?.textContent||code).replace(/\\s+—\\s+PKR$/,"").replace(/\\s+\\(.*\\)$/,"").trim();
+  const option=select.options[select.selectedIndex],name=(option?.textContent||code).replace(/\s+—\s+PKR$/,"").replace(/\s+\(.*\)$/,"").trim();
   const previous=typeof userCountryCode!=="undefined"?userCountryCode:"";
   if(code===previous){triggerToastDisplay("Your country is already up to date.");return}
   if(!window.confirm("Change your country to "+name+"? Your wallet currency will follow the selected country (Pakistan = PKR, other countries = USDT). Existing balance numbers will NOT be converted. Continue only if you understand this."))return;
