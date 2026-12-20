@@ -2024,6 +2024,7 @@
         <div class="vp-account-settings-grid">
           <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-key"></i></div><div class="vp-account-setting-copy"><h4>Change password</h4><p id="vpPasswordMethodHint">Update your password securely.</p></div><div class="vp-password-fields" id="vpPasswordFields"><label for="vpNewPassword">New password</label><input id="vpNewPassword" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters"><label for="vpConfirmPassword">Confirm new password</label><input id="vpConfirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Enter password again"><button type="button" class="vp-account-primary-btn" id="vpChangePasswordBtn" onclick="vpChangeAccountPassword()">Update password</button></div><button type="button" class="vp-account-secondary-btn" onclick="vpSendAccountPasswordReset()"><i class="fa-solid fa-envelope"></i> Email password reset link</button></article>
           <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-user-pen"></i></div><div class="vp-account-setting-copy"><h4>Profile details</h4><p>Update your display name and profile picture.</p></div><button type="button" class="vp-account-secondary-btn" onclick="openProfileEditModal()">Edit profile</button></article>
+          <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-globe"></i></div><div class="vp-account-setting-copy"><h4>Country & currency</h4><p>Update your country. Currency follows the platform's country rules; existing balances are not converted.</p></div><label for="vpAccountCountrySelect" style="color:#b8cbe2;font-size:10px;font-weight:700;">Your country</label><select id="vpAccountCountrySelect" style="width:100%;min-height:42px;padding:10px;border:1px solid rgba(108,165,220,.25);border-radius:10px;background:#0b1728;color:#f6f8ff;font-size:12px;"><option value="">Loading countries…</option></select><button type="button" class="vp-account-secondary-btn" onclick="vpSaveAccountCountry()"><i class="fa-solid fa-floppy-disk"></i> Save country</button></article>
           <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="vp-account-setting-copy"><h4>Account activity</h4><p>Review your signed-in account and session information.</p></div><button type="button" class="vp-account-secondary-btn" onclick="openUserActivityModal()">View account info</button></article>
           <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-lock"></i></div><div class="vp-account-setting-copy"><h4>Security tips</h4><p>Keep your password private and never share verification codes.</p></div><div class="vp-account-security-note"><i class="fa-solid fa-circle-check"></i> Passwords are managed by Firebase Authentication, not stored in your profile document.</div></article>
         </div>
@@ -5289,6 +5290,7 @@ let cachedBonusHistoryLogs = [];
                     }
                     userCountryCode = d.countryCode || (userWalletCurrency === "PKR" ? "PK" : "");
                     userCountryName = d.countryName || (userWalletCurrency === "PKR" ? "Pakistan" : "International");
+                    if (window.vpRefreshAccountCenter) window.vpRefreshAccountCenter();
                     applyWalletCurrencyToGameInputs();
                     renderAllNodeCards();
 
@@ -16802,9 +16804,31 @@ html,body{max-width:100%;overflow-x:hidden}
    if(el("vpAccountProvider"))el("vpAccountProvider").textContent=providers.length?"Signed in with "+[...new Set(providers)].join(", "):"Signed-in account";
    if(el("vpPasswordMethodHint"))el("vpPasswordMethodHint").textContent=hasPassword?"Set a new password for your email sign-in.":"This account uses a social sign-in provider. Manage its password with that provider.";
    if(el("vpPasswordFields"))el("vpPasswordFields").style.display=hasPassword?"flex":"none";
+   const countrySelect=el("vpAccountCountrySelect"),authCountrySelect=el("authCountrySelect");
+   if(countrySelect&&authCountrySelect){
+    if(countrySelect.options.length<=1)countrySelect.innerHTML=authCountrySelect.innerHTML;
+    const selected=typeof userCountryCode!=="undefined"?userCountryCode:"";
+    if(selected)countrySelect.value=selected;
+   }
   }catch(e){console.warn("Account center refresh:",e)}
  }
+ window.vpRefreshAccountCenter=refresh;
  window.vpOpenAccountCenter=function(){refresh();el("vpAccountCenter")?.scrollIntoView({behavior:"smooth",block:"start"})};
+ window.vpSaveAccountCountry=function(){
+  const u=auth.currentUser,select=el("vpAccountCountrySelect"),code=select?.value||"";
+  if(!u){triggerToastDisplay("Please sign in again.");return}
+  if(!code){triggerToastDisplay("Please select a country.");return}
+  const option=select.options[select.selectedIndex],name=(option?.textContent||code).replace(/\s+—\s+PKR$/,"").replace(/\s+\(.*\)$/,"").trim();
+  const previous=typeof userCountryCode!=="undefined"?userCountryCode:"";
+  if(code===previous){triggerToastDisplay("Your country is already up to date.");return}
+  if(!window.confirm("Change your country to "+name+"? Your wallet currency will follow the selected country (Pakistan = PKR, other countries = USDT). Existing balance numbers will NOT be converted. Continue only if you understand this."))return;
+  const currency=code==="PK"?"PKR":"USDT",btn=select.closest(".vp-account-setting-card")?.querySelector("button");
+  if(btn){btn.disabled=true;btn.textContent="Saving…"}
+  db.collection("users").doc(u.uid).set({countryCode:code,countryName:name,walletCurrency:currency,currencySelectedAt:firebase.firestore.FieldValue.serverTimestamp(),countryUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
+   .then(()=>{if(typeof userCountryCode!=="undefined")userCountryCode=code;if(typeof userCountryName!=="undefined")userCountryName=name;if(typeof userWalletCurrency!=="undefined")userWalletCurrency=currency;triggerToastDisplay("Country updated successfully.");refresh()})
+   .catch(err=>triggerToastDisplay(err?.message||"Could not update country."))
+   .finally(()=>{if(btn){btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Save country'}});
+ };
  window.vpChangeAccountPassword=function(){
   const u=auth.currentUser,n=el("vpNewPassword")?.value||"",c=el("vpConfirmPassword")?.value||"";
   if(!u){triggerToastDisplay("Please sign in again.");return}
