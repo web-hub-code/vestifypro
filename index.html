@@ -16814,20 +16814,69 @@ html,body{max-width:100%;overflow-x:hidden}
  }
  window.vpRefreshAccountCenter=refresh;
  window.vpOpenAccountCenter=function(){refresh();el("vpAccountCenter")?.scrollIntoView({behavior:"smooth",block:"start"})};
- window.vpSaveAccountCountry=function(){
+ async function vpFetchMarketUsdtPkrRate(){
+  const response=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=pkr",{cache:"no-store"});
+  if(!response.ok)throw new Error("Live market rate is temporarily unavailable.");
+  const data=await response.json(),rate=Number(data?.tether?.pkr);
+  if(!Number.isFinite(rate)||rate<=0)throw new Error("Invalid live market rate received.");
+  return rate;
+ }
+ function vpRoundWalletAmount(value,currency){
+  const n=Number(value)||0,dp=currency==="USDT"?6:2;
+  return Number((n*(currency==="USDT"?1:1)).toFixed(dp));
+ }
+ window.vpSaveAccountCountry=async function(){
   const u=auth.currentUser,select=el("vpAccountCountrySelect"),code=select?.value||"";
   if(!u){triggerToastDisplay("Please sign in again.");return}
   if(!code){triggerToastDisplay("Please select a country.");return}
   const option=select.options[select.selectedIndex],name=(option?.textContent||code).replace(/\s+—\s+PKR$/,"").replace(/\s+\(.*\)$/,"").trim();
-  const previous=typeof userCountryCode!=="undefined"?userCountryCode:"";
-  if(code===previous){triggerToastDisplay("Your country is already up to date.");return}
-  if(!window.confirm("Change your country to "+name+"? Your wallet currency will follow the selected country (Pakistan = PKR, other countries = USDT). Existing balance numbers will NOT be converted. Continue only if you understand this."))return;
   const currency=code==="PK"?"PKR":"USDT",btn=select.closest(".vp-account-setting-card")?.querySelector("button");
-  if(btn){btn.disabled=true;btn.textContent="Saving…"}
-  db.collection("users").doc(u.uid).set({countryCode:code,countryName:name,walletCurrency:currency,currencySelectedAt:firebase.firestore.FieldValue.serverTimestamp(),countryUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
-   .then(()=>{if(typeof userCountryCode!=="undefined")userCountryCode=code;if(typeof userCountryName!=="undefined")userCountryName=name;if(typeof userWalletCurrency!=="undefined")userWalletCurrency=currency;triggerToastDisplay("Country updated successfully.");refresh()})
-   .catch(err=>triggerToastDisplay(err?.message||"Could not update country."))
-   .finally(()=>{if(btn){btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Save country'}});
+  if(btn){btn.disabled=true;btn.textContent="Converting…"}
+  try{
+   const userRef=db.collection("users").doc(u.uid),settingsRef=db.collection("system_settings").doc("wallet_currency_config");
+   const [profileSnap,settingsSnap]=await Promise.all([userRef.get(),settingsRef.get()]);
+   if(!profileSnap.exists)throw new Error("Wallet profile was not found. Please contact support.");
+   const profile=profileSnap.data()||{};
+   const previousCurrency=String(profile.walletCurrency||(profile.countryCode==="PK"||!profile.countryCode?"PKR":"USDT")).toUpperCase();
+   let marketRate=null;
+   const settings=settingsSnap.exists?settingsSnap.data()||{}:{};
+   const manualRate=Number(settings.conversionRatePKRPerUSDT);
+   const isManual=settings.conversionRateMode==="manual"&&Number.isFinite(manualRate)&&manualRate>0;
+   if(previousCurrency!==currency&&!isManual)marketRate=await vpFetchMarketUsdtPkrRate();
+   const rate=isManual?manualRate:marketRate;
+   const previewProfile=profile,previewFrom=previousCurrency;
+   const previewCash=previewProfile.withdrawableBalance!==undefined?Number(previewProfile.withdrawableBalance)||0:(previewProfile.bonusBalance!==undefined?Math.max(0,(Number(previewProfile.balance)||0)-(Number(previewProfile.bonusBalance)||0)):(Number(previewProfile.balance)||0));
+   const previewBonus=Number(previewProfile.bonusBalance)||0;
+   const previewConvert=v=>previewFrom===currency?v:Number((previewFrom==="PKR"?v/rate:v*rate).toFixed(currency==="USDT"?6:2));
+   const previewRateText=previewFrom===currency?"No currency conversion required.":"1 USDT = PKR "+Number(rate).toFixed(4)+(isManual?" (admin rate)":" (live market rate)");
+   if(!window.confirm("Change country to "+name+"?\n\n"+previewRateText+"\nCash: "+previewCash+" "+previewFrom+" → "+previewConvert(previewCash)+" "+currency+"\nBonus: "+previewBonus+" "+previewFrom+" → "+previewConvert(previewBonus)+" "+currency+"\n\nYour wallet amounts will be converted atomically. Continue?"))return;
+   const historyRef=db.collection("wallet_currency_conversions").doc();
+   await db.runTransaction(async tx=>{
+    const [freshProfileSnap,freshSettingsSnap]=await Promise.all([tx.get(userRef),tx.get(settingsRef)]);
+    if(!freshProfileSnap.exists)throw new Error("Wallet profile was not found.");
+    const d=freshProfileSnap.data()||{},cfg=freshSettingsSnap.exists?freshSettingsSnap.data()||{}:{};
+    const from=String(d.walletCurrency||(d.countryCode==="PK"||!d.countryCode?"PKR":"USDT")).toUpperCase();
+    const currentManual=Number(cfg.conversionRatePKRPerUSDT),manual=cfg.conversionRateMode==="manual"&&Number.isFinite(currentManual)&&currentManual>0;
+    const fx=manual?currentManual:rate;
+    if(from!==currency&&(!Number.isFinite(fx)||fx<=0))throw new Error("A valid PKR/USDT rate is unavailable. No changes were made.");
+    const convert=v=>{
+     const n=Number(v)||0;
+     if(from===currency)return n;
+     return Number((from==="PKR"?n/fx:n*fx).toFixed(currency==="USDT"?6:2));
+    };
+    const hasCash=d.withdrawableBalance!==undefined,hasBonus=d.bonusBalance!==undefined;
+    const bonus=hasBonus?Number(d.bonusBalance)||0:0;
+    const cash=hasCash?Number(d.withdrawableBalance)||0:(hasBonus?Math.max(0,(Number(d.balance)||0)-bonus):(Number(d.balance)||0));
+    const newCash=convert(cash),newBonus=convert(bonus),newTotal=convert(d.balance!==undefined?d.balance:cash+bonus);
+    tx.set(userRef,{countryCode:code,countryName:name,walletCurrency:currency,withdrawableBalance:newCash,bonusBalance:newBonus,balance:newTotal,currencySelectedAt:firebase.firestore.FieldValue.serverTimestamp(),countryUpdatedAt:firebase.firestore.FieldValue.serverTimestamp(),lastWalletConversionAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+    tx.set(historyRef,{userId:u.uid,fromCurrency:from,toCurrency:currency,fromCountryCode:d.countryCode||"",toCountryCode:code,ratePKRPerUSDT:from===currency?null:fx,rateSource:from===currency?"none":(manual?"admin":"coingecko-market"),oldWithdrawableBalance:cash,newWithdrawableBalance:newCash,oldBonusBalance:bonus,newBonusBalance:newBonus,oldTotalBalance:Number(d.balance!==undefined?d.balance:cash+bonus)||0,newTotalBalance:newTotal,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+   });
+   if(typeof userCountryCode!=="undefined")userCountryCode=code;
+   if(typeof userCountryName!=="undefined")userCountryName=name;
+   if(typeof userWalletCurrency!=="undefined")userWalletCurrency=currency;
+   triggerToastDisplay("Country updated and wallet converted successfully.");refresh();
+  }catch(err){console.error("Wallet currency conversion failed:",err);triggerToastDisplay(err?.message||"Could not convert wallet. No changes were made.");}
+  finally{if(btn){btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Save country'}}
  };
  window.vpChangeAccountPassword=function(){
   const u=auth.currentUser,n=el("vpNewPassword")?.value||"",c=el("vpConfirmPassword")?.value||"";
