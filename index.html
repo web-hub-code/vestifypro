@@ -6204,55 +6204,71 @@ let cachedBonusHistoryLogs = [];
             const codeRef = db.collection("gift_codes").doc(code);
             const userRef = db.collection("users").doc(currentUserId);
 
-            db.runTransaction(async (tx) => {
-                const doc = await tx.get(codeRef);
-                const userDoc = await tx.get(userRef);
-                if (!doc.exists) throw new Error("INVALID_CODE");
-                if (!userDoc.exists) throw new Error("USER_NOT_FOUND");
-                const d = doc.data();
-                if (d.active === false) throw new Error("INACTIVE_CODE");
-                const profile = userDoc.data() || {};
-                const userCurrency = String(profile.walletCurrency || (profile.countryCode && profile.countryCode !== "PK" ? "USDT" : "PKR")).toUpperCase();
-                // Legacy gift codes without an explicit currency are PKR-only; never convert them into USDT.
-                const codeCurrency = String(d.currency || d.walletCurrency || "PKR").toUpperCase();
-                if (codeCurrency !== userCurrency) throw new Error("CURRENCY_MISMATCH");
+            // Check legacy per-code redemption records too, so users who claimed a code
+            // before this global lock cannot claim another currency's code after upgrading.
+            db.collection("gift_codes")
+                .where(new firebase.firestore.FieldPath("redeemedBy", currentUserId), ">", 0)
+                .limit(1)
+                .get()
+                .then((priorClaims) => {
+                    if (!priorClaims.empty) throw new Error("ALREADY_CLAIMED_BY_USER");
+                    return db.runTransaction(async (tx) => {
+                        const doc = await tx.get(codeRef);
+                        const userDoc = await tx.get(userRef);
+                        if (!doc.exists) throw new Error("INVALID_CODE");
+                        if (!userDoc.exists) throw new Error("USER_NOT_FOUND");
+                        const d = doc.data();
+                        if (d.active === false) throw new Error("INACTIVE_CODE");
+                        const profile = userDoc.data() || {};
+                        if (profile.promoCodeClaimedAt || profile.promoCodeClaimedCode) {
+                            throw new Error("ALREADY_CLAIMED_BY_USER");
+                        }
+                        const userCurrency = String(profile.walletCurrency || (profile.countryCode && profile.countryCode !== "PK" ? "USDT" : "PKR")).toUpperCase();
+                        // Legacy gift codes without an explicit currency are PKR-only; never convert them into USDT.
+                        const codeCurrency = String(d.currency || d.walletCurrency || "PKR").toUpperCase();
+                        if (codeCurrency !== userCurrency) throw new Error("CURRENCY_MISMATCH");
 
-                const redeemedBy = d.redeemedBy || {};
-                if (redeemedBy[currentUserId]) throw new Error("ALREADY_CLAIMED_BY_USER");
+                        const redeemedBy = d.redeemedBy || {};
+                        if (redeemedBy[currentUserId]) throw new Error("ALREADY_CLAIMED_BY_USER");
 
-                const count = Number(d.redeemedCount || Object.keys(redeemedBy).length || 0);
-                const maxRedemptions = Number(d.maxRedemptions || 0);
-                if (maxRedemptions > 0 && count >= maxRedemptions) throw new Error("LIMIT_REACHED");
+                        const count = Number(d.redeemedCount || Object.keys(redeemedBy).length || 0);
+                        const maxRedemptions = Number(d.maxRedemptions || 0);
+                        if (maxRedemptions > 0 && count >= maxRedemptions) throw new Error("LIMIT_REACHED");
 
-                const bonusAmt = Number(d.amount || 0);
-                if (!Number.isFinite(bonusAmt) || bonusAmt <= 0) throw new Error("INVALID_AMOUNT");
-                tx.update(codeRef, {
-                    [`redeemedBy.${currentUserId}`]: Date.now(),
-                    redeemedCount: firebase.firestore.FieldValue.increment(1),
-                    isRedeemed: true,
-                    redeemedByUser: currentUserId
+                        const bonusAmt = Number(d.amount || 0);
+                        if (!Number.isFinite(bonusAmt) || bonusAmt <= 0) throw new Error("INVALID_AMOUNT");
+                        const claimedAt = Date.now();
+                        tx.update(codeRef, {
+                            [`redeemedBy.${currentUserId}`]: claimedAt,
+                            redeemedCount: firebase.firestore.FieldValue.increment(1),
+                            isRedeemed: true,
+                            redeemedByUser: currentUserId
+                        });
+                        tx.update(userRef, {
+                            bonusBalance: firebase.firestore.FieldValue.increment(bonusAmt),
+                            balance: firebase.firestore.FieldValue.increment(bonusAmt),
+                            promoCodeClaimedAt: claimedAt,
+                            promoCodeClaimedCode: code
+                        });
+                        return { bonusAmt, userCurrency };
+                    });
+                })
+                .then(({bonusAmt, userCurrency}) => {
+                    const currencyLabel = userCurrency === "USDT" ? "USDT" : "Rs.";
+                    triggerToastDisplay(`Gift Code Claimed! +${currencyLabel} ${bonusAmt} Play Bonus Added.`);
+                    document.getElementById('userGiftCodeInput').value = "";
+                    pushInAppNotification("Promo Code Bonus Credited", `Added +${currencyLabel} ${bonusAmt} Play Bonus using code ${code}.`, "bonus", {amount:bonusAmt,currency:userCurrency,transactionType:"promo_bonus"});
+                }).catch((err) => {
+                    const msgs = {
+                        INVALID_CODE: "Invalid gift code.",
+                        INACTIVE_CODE: "This promo code is disabled.",
+                        ALREADY_CLAIMED_BY_USER: "You have already redeemed a promo code. Each account can claim only one promo code.",
+                        LIMIT_REACHED: "This promo code has reached its redemption limit.",
+                        CURRENCY_MISMATCH: "This gift code is not valid for your wallet currency.",
+                        INVALID_AMOUNT: "This gift code has an invalid reward amount."
+                    };
+                    triggerToastDisplay(msgs[err.message] || "Unable to redeem the gift code.");
                 });
-                tx.update(userRef, {
-                    bonusBalance: firebase.firestore.FieldValue.increment(bonusAmt),
-                    balance: firebase.firestore.FieldValue.increment(bonusAmt)
-                });
-                return { bonusAmt, userCurrency };
-            }).then(({bonusAmt, userCurrency}) => {
-                const currencyLabel = userCurrency === "USDT" ? "USDT" : "Rs.";
-                triggerToastDisplay(`Gift Code Claimed! +${currencyLabel} ${bonusAmt} Play Bonus Added.`);
-                document.getElementById('userGiftCodeInput').value = "";
-                pushInAppNotification("Promo Code Bonus Credited", `Added +${currencyLabel} ${bonusAmt} Play Bonus using code ${code}.`, "bonus", {amount:bonusAmt,currency:userCurrency,transactionType:"promo_bonus"});
-            }).catch((err) => {
-                const msgs = {
-                    INVALID_CODE: "Invalid gift code.",
-                    INACTIVE_CODE: "This promo code is disabled.",
-                    ALREADY_CLAIMED_BY_USER: "You have already redeemed this promo code.",
-                    LIMIT_REACHED: "This promo code has reached its redemption limit.",
-                    CURRENCY_MISMATCH: "This gift code is not valid for your wallet currency.",
-                    INVALID_AMOUNT: "This gift code has an invalid reward amount."
-                };
-                triggerToastDisplay(msgs[err.message] || "Unable to redeem the gift code.");
-            });
         };
 
         window.triggerLuckyCoreSpin = function() {
