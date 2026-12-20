@@ -16844,6 +16844,12 @@ html,body{max-width:100%;overflow-x:hidden}
    const isManual=settings.conversionRateMode==="manual"&&Number.isFinite(manualRate)&&manualRate>0;
    if(previousCurrency!==currency&&!isManual)marketRate=await vpFetchMarketUsdtPkrRate();
    const rate=isManual?manualRate:marketRate;
+   const previewProfile=profile,previewFrom=previousCurrency;
+   const previewCash=previewProfile.withdrawableBalance!==undefined?Number(previewProfile.withdrawableBalance)||0:(previewProfile.bonusBalance!==undefined?Math.max(0,(Number(previewProfile.balance)||0)-(Number(previewProfile.bonusBalance)||0)):(Number(previewProfile.balance)||0));
+   const previewBonus=Number(previewProfile.bonusBalance)||0;
+   const previewConvert=v=>previewFrom===currency?v:Number((previewFrom==="PKR"?v/rate:v*rate).toFixed(currency==="USDT"?6:2));
+   const previewRateText=previewFrom===currency?"No currency conversion required.":"1 USDT = PKR "+Number(rate).toFixed(4)+(isManual?" (admin rate)":" (live market rate)");
+   if(!window.confirm("Change country to "+name+"?\n\n"+previewRateText+"\nCash: "+previewCash+" "+previewFrom+" → "+previewConvert(previewCash)+" "+currency+"\nBonus: "+previewBonus+" "+previewFrom+" → "+previewConvert(previewBonus)+" "+currency+"\n\nYour wallet amounts will be converted atomically. Continue?"))return;
    const historyRef=db.collection("wallet_currency_conversions").doc();
    await db.runTransaction(async tx=>{
     const [freshProfileSnap,freshSettingsSnap]=await Promise.all([tx.get(userRef),tx.get(settingsRef)]);
@@ -16859,8 +16865,8 @@ html,body{max-width:100%;overflow-x:hidden}
      return Number((from==="PKR"?n/fx:n*fx).toFixed(currency==="USDT"?6:2));
     };
     const hasCash=d.withdrawableBalance!==undefined,hasBonus=d.bonusBalance!==undefined;
-    const cash=hasCash?Number(d.withdrawableBalance)||0:Number(d.balance)||0;
     const bonus=hasBonus?Number(d.bonusBalance)||0:0;
+    const cash=hasCash?Number(d.withdrawableBalance)||0:(hasBonus?Math.max(0,(Number(d.balance)||0)-bonus):(Number(d.balance)||0));
     const newCash=convert(cash),newBonus=convert(bonus),newTotal=convert(d.balance!==undefined?d.balance:cash+bonus);
     tx.set(userRef,{countryCode:code,countryName:name,walletCurrency:currency,withdrawableBalance:newCash,bonusBalance:newBonus,balance:newTotal,currencySelectedAt:firebase.firestore.FieldValue.serverTimestamp(),countryUpdatedAt:firebase.firestore.FieldValue.serverTimestamp(),lastWalletConversionAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
     tx.set(historyRef,{userId:u.uid,fromCurrency:from,toCurrency:currency,fromCountryCode:d.countryCode||"",toCountryCode:code,ratePKRPerUSDT:from===currency?null:fx,rateSource:from===currency?"none":(manual?"admin":"coingecko-market"),oldWithdrawableBalance:cash,newWithdrawableBalance:newCash,oldBonusBalance:bonus,newBonusBalance:newBonus,oldTotalBalance:Number(d.balance!==undefined?d.balance:cash+bonus)||0,newTotalBalance:newTotal,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
