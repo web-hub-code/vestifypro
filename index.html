@@ -18179,6 +18179,80 @@ body.vp-public-auth-open{position:relative!important;width:100%!important;inset:
 }
 </style>
 <style id="vp-modern-community-chat-v1">#communityChatModal .modal-content{background:linear-gradient(155deg,#0c1b30,#071326)!important;border:1px solid rgba(96,165,250,.24)!important;box-shadow:0 24px 80px rgba(0,0,0,.5)!important}#communityChatMessagesFeed{gap:13px!important}.vp-chat-msg{border:1px solid rgba(148,163,184,.13)!important;border-radius:18px!important;padding:12px 14px!important;background:rgba(20,38,61,.88)!important}.vp-chat-msg.is-mine{background:linear-gradient(145deg,rgba(14,116,144,.25),rgba(12,35,55,.94))!important}.vp-chat-msg.is-admin{background:linear-gradient(145deg,rgba(120,53,15,.18),rgba(26,35,52,.95))!important}.vp-chat-reactions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.chat-react-pill{min-width:42px;padding:6px 9px!important;border-radius:999px!important}.chat-react-pill.reacted-by-me{background:rgba(14,165,233,.18)!important;border-color:rgba(56,189,248,.65)!important}.vp-chat-message-actions{display:flex;justify-content:flex-end;margin-top:7px}.vp-chat-message-actions button{border:1px solid rgba(148,163,184,.18);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.035);color:#a9c5df;font-size:10px;font-weight:700}.vp-chat-reply-quote{display:grid;gap:3px;margin:7px 0;padding:8px 10px;border-left:3px solid #38bdf8;border-radius:9px;background:rgba(56,189,248,.08);font-size:10px;color:#dbeafe}.vp-chat-reply-quote span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#9fb2c9}.vp-chat-reply-preview{align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:9px 11px;border:1px solid rgba(56,189,248,.28);border-radius:12px;background:rgba(14,165,233,.09);color:#bae6fd;font-size:11px}.vp-chat-reply-preview span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vp-chat-reply-preview button{border:0;background:transparent;color:#fff;font-size:20px}</style>
+<!-- VP targeted fixes: game scroll + primary navigation alignment -->
+<style id="vp-targeted-navigation-alignment-v1">
+/* Keep the five primary navigation actions evenly aligned on every viewport. */
+html body nav.bottom-nav.vp-primary-bottom-nav{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:0!important;
+  box-sizing:border-box!important;
+  padding:8px max(6px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right))!important;
+}
+html body nav.bottom-nav.vp-primary-bottom-nav>.nav-item{
+  display:flex!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:44px!important;
+  margin:0!important;
+  padding:4px 2px!important;
+  box-sizing:border-box!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+}
+html body nav.bottom-nav.vp-primary-bottom-nav>.nav-item i{line-height:1!important}
+html body nav.bottom-nav.vp-primary-bottom-nav>.nav-item span{line-height:1.15!important}
+html body #pageHome,
+html body #pageMore,
+html body #pageNodes{box-sizing:border-box!important;min-width:0!important;width:100%!important}
+html body #pageMore .vp-more-page-head,
+html body #pageNodes .vp-more-page-head{width:auto!important;max-width:1080px!important;margin-left:16px!important;margin-right:16px!important;box-sizing:border-box!important}
+html body #pageMore .vp-more-page-grid{width:auto!important;max-width:1080px!important;box-sizing:border-box!important}
+@media(min-width:1120px){
+  html body #pageMore .vp-more-page-head,
+  html body #pageNodes .vp-more-page-head,
+  html body #pageMore .vp-more-page-grid{margin-left:auto!important;margin-right:auto!important}
+}
+</style>
+<script id="vp-targeted-game-scroll-top-v1">
+(function(){
+  function scrollActiveViewToTop(){
+    var page=document.querySelector(".app-view-page.active-page");
+    if(page){
+      page.scrollTop=0;
+      var parent=page.parentElement;
+      while(parent && parent!==document.body){
+        if(parent.scrollHeight>parent.clientHeight+2) parent.scrollTop=0;
+        parent=parent.parentElement;
+      }
+    }
+    window.scrollTo({top:0,left:0,behavior:"instant"});
+    document.documentElement.scrollTop=0;
+    document.body.scrollTop=0;
+  }
+  function install(){
+    if(typeof window.switchCasinoHubGame==="function" && !window.switchCasinoHubGame.__vpScrollTopFix){
+      var original=window.switchCasinoHubGame;
+      var wrapped=function(){
+        var result=original.apply(this,arguments);
+        window.requestAnimationFrame(scrollActiveViewToTop);
+        window.setTimeout(scrollActiveViewToTop,80);
+        return result;
+      };
+      wrapped.__vpScrollTopFix=true;
+      window.switchCasinoHubGame=wrapped;
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",install,{once:true});
+  else install();
+  window.addEventListener("load",install,{once:true});
+})();
+</script>
 </body>
 </html>
 
