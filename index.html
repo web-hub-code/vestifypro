@@ -5349,7 +5349,7 @@ let cachedBonusHistoryLogs = [];
                         triggerToastDisplay("Account is blocked by admin.");
                         return;
                     }
-                    userWalletCurrency = d.walletCurrency === "USDT" || (d.walletCurrency !== "PKR" && !!d.countryCode && d.countryCode !== "PK") ? "USDT" : "PKR";
+                    userWalletCurrency = d.countryCode ? (String(d.countryCode).toUpperCase() === "PK" ? "PKR" : "USDT") : (String(d.walletCurrency || "PKR").toUpperCase() === "USDT" ? "USDT" : "PKR");
                     if (!d.walletCurrency && d.countryCode) {
                         db.collection("users").doc(currentUserId).set({ walletCurrency: userWalletCurrency }, { merge: true }).catch(err => console.error("Could not save derived wallet currency:", err));
                     }
@@ -6036,21 +6036,27 @@ let cachedBonusHistoryLogs = [];
            ========================================================================= */
         window.claimDailyCheckinBonus = function() {
             if (!currentUserId) { triggerToastDisplay("Please sign in first."); return; }
-            const reward = userWalletCurrency === "USDT" ? 0.50 : 5;
-            const prefix = userWalletCurrency === "USDT" ? "USDT " : "Rs. ";
             const userRef = db.collection("users").doc(currentUserId);
             db.runTransaction(async (tx) => {
                 const snap = await tx.get(userRef);
                 if (!snap.exists) throw new Error("USER_NOT_FOUND");
-                if (snap.data().hasCheckedInToday) throw new Error("ALREADY_CHECKED_IN");
+                const profile = snap.data() || {};
+                if (profile.hasCheckedInToday) throw new Error("ALREADY_CHECKED_IN");
+                // Country on the saved account is authoritative; UI currency is never used to price a reward.
+                const currency = profile.countryCode
+                    ? (String(profile.countryCode).toUpperCase() === "PK" ? "PKR" : "USDT")
+                    : (String(profile.walletCurrency || "PKR").toUpperCase() === "USDT" ? "USDT" : "PKR");
+                const reward = currency === "USDT" ? 0.50 : 5;
                 tx.update(userRef, {
                     bonusBalance: firebase.firestore.FieldValue.increment(reward),
                     balance: firebase.firestore.FieldValue.increment(reward),
                     hasCheckedInToday: true
                 });
-            }).then(() => {
+                return { reward, currency };
+            }).then(({reward, currency}) => {
+                const prefix = currency === "USDT" ? "USDT " : "Rs. ";
                 triggerToastDisplay("Claimed " + prefix + reward + " Daily Play Bonus!");
-                pushInAppNotification("Daily Bonus Credited", prefix + reward + " daily play bonus has been added to your bonus balance.", "bonus", {amount:reward,currency:userWalletCurrency,transactionType:"daily_bonus"});
+                pushInAppNotification("Daily Bonus Credited", prefix + reward + " daily play bonus has been added to your bonus balance.", "bonus", {amount:reward,currency,transactionType:"daily_bonus"});
                 const btn = document.getElementById("btnDailyCheckin");
                 if (btn) { btn.innerText = "Claimed"; btn.disabled = true; }
             }).catch(err => {
@@ -6345,17 +6351,13 @@ let cachedBonusHistoryLogs = [];
                 return;
             }
 
-            // International daily spin rewards are capped at 1.50 USDT; PKR rewards remain unchanged.
-            const isUsdtReward = userWalletCurrency === "USDT";
-            const matrixPrizes = isUsdtReward ? [0, 0.25, 0.5, 0, 0.75, 1, 1.5, 0, 1, 0.5] : [5, 10, 4, 0, 10, 15, 20, 0, 12, 18];
-            const rewardPrefix = isUsdtReward ? "USDT " : "Rs. ";
-            const wheelLabels = document.querySelectorAll("#vpLuckyWheelDisc .vp-lucky-wheel-label");
-            wheelLabels.forEach((label, index) => { if (matrixPrizes[index] !== undefined) label.textContent = rewardPrefix + matrixPrizes[index]; });
-            const prizeIndex = Math.floor(Math.random() * matrixPrizes.length);
-            const winToken = matrixPrizes[prizeIndex];
+            const userRef = db.collection("users").doc(currentUserId);
+            const prizeIndex = Math.floor(Math.random() * 10);
             const segmentCenter = prizeIndex * 36 + 18;
             const finalRotation = 360 * 5 + (360 - segmentCenter);
-            const userRef = db.collection("users").doc(currentUserId);
+            let winToken = 0;
+            let rewardPrefix = "Rs. ";
+            let rewardCurrency = "PKR";
 
             if (spinButton) {
                 spinButton.disabled = true;
@@ -6367,12 +6369,23 @@ let cachedBonusHistoryLogs = [];
             db.runTransaction(async (transaction) => {
                 const userDoc = await transaction.get(userRef);
                 if (!userDoc.exists) throw new Error("USER_NOT_FOUND");
-                if (userDoc.data().hasSpunToday) throw new Error("ALREADY_SPUN");
+                const profile = userDoc.data() || {};
+                if (profile.hasSpunToday) throw new Error("ALREADY_SPUN");
+                // Reward currency is derived from the account's saved country, not a changeable UI selector.
+                rewardCurrency = profile.countryCode
+                    ? (String(profile.countryCode).toUpperCase() === "PK" ? "PKR" : "USDT")
+                    : (String(profile.walletCurrency || "PKR").toUpperCase() === "USDT" ? "USDT" : "PKR");
+                const matrixPrizes = rewardCurrency === "USDT" ? [0, 0.25, 0.5, 0, 0.75, 1, 1.5, 0, 1, 0.5] : [5, 10, 4, 0, 10, 15, 20, 0, 12, 18];
+                rewardPrefix = rewardCurrency === "USDT" ? "USDT " : "Rs. ";
+                winToken = matrixPrizes[prizeIndex];
+                const wheelLabels = document.querySelectorAll("#vpLuckyWheelDisc .vp-lucky-wheel-label");
+                wheelLabels.forEach((label, index) => { if (matrixPrizes[index] !== undefined) label.textContent = rewardPrefix + matrixPrizes[index]; });
                 transaction.update(userRef, {
                     bonusBalance: firebase.firestore.FieldValue.increment(winToken),
                     balance: firebase.firestore.FieldValue.increment(winToken),
                     hasSpunToday: true
                 });
+                return { currency: rewardCurrency };
             }).then(() => {
                 if (wheelHint) wheelHint.textContent = "Spinning... Good luck!";
                 wheelDisc.style.transition = "none";
@@ -6384,7 +6397,7 @@ let cachedBonusHistoryLogs = [];
                 window.setTimeout(() => {
                     triggerToastDisplay(`Won +${rewardPrefix}${winToken} Play Bonus! Use on Nodes or Games.`);
                     if (winToken > 0) {
-                        pushInAppNotification("Lucky Spin Bonus Credited", `You won ${rewardPrefix}${winToken} play bonus from Lucky Spin.`, "bonus", {amount:winToken,currency:userWalletCurrency,transactionType:"lucky_spin_bonus"});
+                        pushInAppNotification("Lucky Spin Bonus Credited", `You won ${rewardPrefix}${winToken} play bonus from Lucky Spin.`, "bonus", {amount:winToken,currency:rewardCurrency,transactionType:"lucky_spin_bonus"});
                     }
                     if (wheelHint) wheelHint.textContent = `You won ${rewardPrefix}${winToken}. Come back tomorrow for your next spin.`;
                     if (spinButton) {
