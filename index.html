@@ -2024,7 +2024,7 @@
         <div class="vp-account-settings-grid">
           <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-key"></i></div><div class="vp-account-setting-copy"><h4>Change password</h4><p id="vpPasswordMethodHint">Update your password securely.</p></div><div class="vp-password-fields" id="vpPasswordFields"><label for="vpNewPassword">New password</label><input id="vpNewPassword" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters"><label for="vpConfirmPassword">Confirm new password</label><input id="vpConfirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Enter password again"><button type="button" class="vp-account-primary-btn" id="vpChangePasswordBtn" onclick="vpChangeAccountPassword()">Update password</button></div><button type="button" class="vp-account-secondary-btn" onclick="vpSendAccountPasswordReset()"><i class="fa-solid fa-envelope"></i> Email password reset link</button></article>
           <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-user-pen"></i></div><div class="vp-account-setting-copy"><h4>Profile details</h4><p>Update your display name and profile picture.</p></div><button type="button" class="vp-account-secondary-btn" onclick="openProfileEditModal()">Edit profile</button></article>
-          <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-globe"></i></div><div class="vp-account-setting-copy"><h4>Country & currency</h4><p>Update your country. Currency follows the platform's country rules; existing balances are not converted.</p></div><label for="vpAccountCountrySelect" style="color:#b8cbe2;font-size:10px;font-weight:700;">Your country</label><select id="vpAccountCountrySelect" style="width:100%;min-height:42px;padding:10px;border:1px solid rgba(108,165,220,.25);border-radius:10px;background:#0b1728;color:#f6f8ff;font-size:12px;"><option value="">Loading countries…</option></select><button type="button" class="vp-account-secondary-btn" onclick="vpSaveAccountCountry()"><i class="fa-solid fa-floppy-disk"></i> Save country</button></article>
+          <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-globe"></i></div><div class="vp-account-setting-copy"><h4>Country & currency — Locked</h4><p>Your country and wallet currency are selected once during account setup and cannot be changed later.</p></div><div class="vp-account-security-note"><i class="fa-solid fa-lock"></i> Country selection is permanent for this account.</div></article>
           <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="vp-account-setting-copy"><h4>Account activity</h4><p>Review your signed-in account and session information.</p></div><button type="button" class="vp-account-secondary-btn" onclick="openUserActivityModal()">View account info</button></article>
           <article class="vp-account-setting-card"><div class="vp-account-setting-icon"><i class="fa-solid fa-lock"></i></div><div class="vp-account-setting-copy"><h4>Security tips</h4><p>Keep your password private and never share verification codes.</p></div><div class="vp-account-security-note"><i class="fa-solid fa-circle-check"></i> Passwords are managed by Firebase Authentication, not stored in your profile document.</div></article>
         </div>
@@ -16992,57 +16992,7 @@ html,body{max-width:100%;overflow-x:hidden}
   return Number((n*(currency==="USDT"?1:1)).toFixed(dp));
  }
  window.vpSaveAccountCountry=async function(){
-  const u=auth.currentUser,select=el("vpAccountCountrySelect"),code=select?.value||"";
-  if(!u){triggerToastDisplay("Please sign in again.");return}
-  if(!code){triggerToastDisplay("Please select a country.");return}
-  const option=select.options[select.selectedIndex],name=(option?.textContent||code).replace(/\s+—\s+PKR$/,"").replace(/\s+\(.*\)$/,"").trim();
-  const currency=code==="PK"?"PKR":"USDT",btn=select.closest(".vp-account-setting-card")?.querySelector("button");
-  if(btn){btn.disabled=true;btn.textContent="Converting…"}
-  try{
-   const userRef=db.collection("users").doc(u.uid),settingsRef=db.collection("system_settings").doc("wallet_currency_config");
-   const [profileSnap,settingsSnap]=await Promise.all([userRef.get(),settingsRef.get()]);
-   if(!profileSnap.exists)throw new Error("Wallet profile was not found. Please contact support.");
-   const profile=profileSnap.data()||{};
-   const previousCurrency=String(profile.walletCurrency||(profile.countryCode==="PK"||!profile.countryCode?"PKR":"USDT")).toUpperCase();
-   let marketRate=null;
-   const settings=settingsSnap.exists?settingsSnap.data()||{}:{};
-   const manualRate=Number(settings.conversionRatePKRPerUSDT);
-   const isManual=settings.conversionRateMode==="manual"&&Number.isFinite(manualRate)&&manualRate>0;
-   if(previousCurrency!==currency&&!isManual)marketRate=await vpFetchMarketUsdtPkrRate();
-   const rate=isManual?manualRate:marketRate;
-   const previewProfile=profile,previewFrom=previousCurrency;
-   const previewCash=previewProfile.withdrawableBalance!==undefined?Number(previewProfile.withdrawableBalance)||0:(previewProfile.bonusBalance!==undefined?Math.max(0,(Number(previewProfile.balance)||0)-(Number(previewProfile.bonusBalance)||0)):(Number(previewProfile.balance)||0));
-   const previewBonus=Number(previewProfile.bonusBalance)||0;
-   const previewConvert=v=>previewFrom===currency?v:Number((previewFrom==="PKR"?v/rate:v*rate).toFixed(currency==="USDT"?6:2));
-   const previewRateText=previewFrom===currency?"No currency conversion required.":"1 USDT = PKR "+Number(rate).toFixed(4)+(isManual?" (admin rate)":" (live market rate)");
-   if(!window.confirm("Change country to "+name+"?\n\n"+previewRateText+"\nCash: "+previewCash+" "+previewFrom+" → "+previewConvert(previewCash)+" "+currency+"\nBonus: "+previewBonus+" "+previewFrom+" → "+previewConvert(previewBonus)+" "+currency+"\n\nYour wallet amounts will be converted atomically. Continue?"))return;
-   const historyRef=db.collection("wallet_currency_conversions").doc();
-   await db.runTransaction(async tx=>{
-    const [freshProfileSnap,freshSettingsSnap]=await Promise.all([tx.get(userRef),tx.get(settingsRef)]);
-    if(!freshProfileSnap.exists)throw new Error("Wallet profile was not found.");
-    const d=freshProfileSnap.data()||{},cfg=freshSettingsSnap.exists?freshSettingsSnap.data()||{}:{};
-    const from=String(d.walletCurrency||(d.countryCode==="PK"||!d.countryCode?"PKR":"USDT")).toUpperCase();
-    const currentManual=Number(cfg.conversionRatePKRPerUSDT),manual=cfg.conversionRateMode==="manual"&&Number.isFinite(currentManual)&&currentManual>0;
-    const fx=manual?currentManual:rate;
-    if(from!==currency&&(!Number.isFinite(fx)||fx<=0))throw new Error("A valid PKR/USDT rate is unavailable. No changes were made.");
-    const convert=v=>{
-     const n=Number(v)||0;
-     if(from===currency)return n;
-     return Number((from==="PKR"?n/fx:n*fx).toFixed(currency==="USDT"?6:2));
-    };
-    const hasCash=d.withdrawableBalance!==undefined,hasBonus=d.bonusBalance!==undefined;
-    const bonus=hasBonus?Number(d.bonusBalance)||0:0;
-    const cash=hasCash?Number(d.withdrawableBalance)||0:(hasBonus?Math.max(0,(Number(d.balance)||0)-bonus):(Number(d.balance)||0));
-    const newCash=convert(cash),newBonus=convert(bonus),newTotal=convert(d.balance!==undefined?d.balance:cash+bonus);
-    tx.set(userRef,{countryCode:code,countryName:name,walletCurrency:currency,withdrawableBalance:newCash,bonusBalance:newBonus,balance:newTotal,currencySelectedAt:firebase.firestore.FieldValue.serverTimestamp(),countryUpdatedAt:firebase.firestore.FieldValue.serverTimestamp(),lastWalletConversionAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
-    tx.set(historyRef,{userId:u.uid,fromCurrency:from,toCurrency:currency,fromCountryCode:d.countryCode||"",toCountryCode:code,ratePKRPerUSDT:from===currency?null:fx,rateSource:from===currency?"none":(manual?"admin":"coingecko-market"),oldWithdrawableBalance:cash,newWithdrawableBalance:newCash,oldBonusBalance:bonus,newBonusBalance:newBonus,oldTotalBalance:Number(d.balance!==undefined?d.balance:cash+bonus)||0,newTotalBalance:newTotal,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-   });
-   if(typeof userCountryCode!=="undefined")userCountryCode=code;
-   if(typeof userCountryName!=="undefined")userCountryName=name;
-   if(typeof userWalletCurrency!=="undefined")userWalletCurrency=currency;
-   triggerToastDisplay("Country updated and wallet converted successfully.");refresh();
-  }catch(err){console.error("Wallet currency conversion failed:",err);triggerToastDisplay(err?.message||"Could not convert wallet. No changes were made.");}
-  finally{if(btn){btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Save country'}}
+  triggerToastDisplay("Country is locked after your first selection and cannot be changed.");
  };
  window.vpChangeAccountPassword=function(){
   const u=auth.currentUser,n=el("vpNewPassword")?.value||"",c=el("vpConfirmPassword")?.value||"";
