@@ -18553,3 +18553,62 @@ html body #pageNodes .plan-card .buy-plan-btn{background:linear-gradient(120deg,
 }
 </style>
 
+
+
+<style id="vp-nodes-spacing-collision-audit-v1">
+/* Remove stacked page/section gutters: each Nodes card owns its own horizontal spacing. */
+html body #pageNodes{
+  padding-left:0!important;
+  padding-right:0!important;
+}
+html body #pageNodes #vpNodesPageContent{
+  padding-left:0!important;
+  padding-right:0!important;
+}
+html body #pageNodes #vpNodesPageContent #vpMoreNodesSection{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:1080px!important;
+  margin:12px auto 24px!important;
+  padding:0 0 22px!important;
+}
+html body #pageNodes #vpMoreNodesSection>.section-title{
+  box-sizing:border-box!important;
+  width:auto!important;
+}
+html body #pageNodes #vpMoreNodesSection #myActiveNodesOverview,
+html body #pageNodes #vpMoreNodesSection #userLeasesDetailedCard,
+html body #pageNodes #vpMoreNodesSection #savedPayoutAccountsCard,
+html body #pageNodes #vpMoreNodesSection #miningYieldEstimatorCard,
+html body #pageNodes #vpMoreNodesSection #accountSecurityQuickActionsCard,
+html body #pageNodes #vpMoreNodesSection #vpSmartNodeAdvisorCard,
+html body #pageNodes #vpMoreNodesSection #vpUserSessionStrip{
+  box-sizing:border-box!important;
+  max-width:calc(100% - 32px)!important;
+}
+html body #pageNodes #vpMoreNodesSection .plan-tabs-row,
+html body #pageNodes #vpMoreNodesSection .plans-grid{
+  box-sizing:border-box!important;
+  width:auto!important;
+  max-width:calc(100% - 24px)!important;
+}
+@media(max-width:520px){
+  html body #pageNodes #vpMoreNodesSection{
+    margin-top:10px!important;
+    padding-bottom:18px!important;
+  }
+  html body #pageNodes #vpMoreNodesSection #myActiveNodesOverview,
+  html body #pageNodes #vpMoreNodesSection #userLeasesDetailedCard,
+  html body #pageNodes #vpMoreNodesSection #savedPayoutAccountsCard,
+  html body #pageNodes #vpMoreNodesSection #miningYieldEstimatorCard,
+  html body #pageNodes #vpMoreNodesSection #accountSecurityQuickActionsCard,
+  html body #pageNodes #vpMoreNodesSection #vpSmartNodeAdvisorCard,
+  html body #pageNodes #vpMoreNodesSection #vpUserSessionStrip{
+    max-width:calc(100% - 24px)!important;
+  }
+  html body #pageNodes #vpMoreNodesSection .plan-tabs-row,
+  html body #pageNodes #vpMoreNodesSection .plans-grid{
+    max-width:calc(100% - 24px)!important;
+  }
+}
+</style>
