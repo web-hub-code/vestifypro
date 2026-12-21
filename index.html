@@ -1114,6 +1114,224 @@
 @keyframes vpLoaderDots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}
 @media(prefers-reduced-motion:reduce){#vpAppLoading *,#vpAppLoading *:after{animation:none!important;transition:none!important}}
 </style>
+<style id="vpModernChatReactionPicker">
+.vp-chat-reaction-area{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px;min-height:30px}
+.vp-chat-reactions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.vp-chat-reactions:empty{display:none}
+.vp-chat-reaction-area .chat-react-pill{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(148,163,184,.22);border-radius:999px;padding:4px 8px;background:rgba(148,163,184,.09);font-size:11px;line-height:1.2;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.vp-chat-reaction-area .chat-react-pill:hover{transform:translateY(-1px);border-color:rgba(56,189,248,.55)}
+.vp-chat-reaction-area .chat-react-pill.reacted-by-me{background:rgba(14,165,233,.16);border-color:#38bdf8}
+.vp-chat-react-menu-wrap{position:relative;display:inline-flex}
+.vp-chat-react-trigger{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(148,163,184,.24);border-radius:999px;padding:5px 9px;background:transparent;color:var(--text-muted);font-size:10px;font-weight:700;cursor:pointer}
+.vp-chat-react-trigger:hover,.vp-chat-react-trigger:focus-visible{color:var(--text-main);border-color:#38bdf8;background:rgba(56,189,248,.09);outline:none}
+.vp-chat-react-picker{position:absolute;z-index:30;left:0;bottom:calc(100% + 7px);display:flex;gap:3px;padding:6px;border:1px solid var(--border-color,rgba(148,163,184,.3));border-radius:14px;background:var(--bg-card,#111827);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.vp-chat-react-picker[hidden]{display:none}
+.vp-chat-react-picker button{width:32px;height:32px;border:0;border-radius:9px;background:transparent;font-size:19px;cursor:pointer}
+.vp-chat-react-picker button:hover{background:rgba(56,189,248,.15);transform:scale(1.12)}
+@media(hover:hover){.vp-chat-msg .vp-chat-react-trigger{opacity:.72}.vp-chat-msg:hover .vp-chat-react-trigger,.vp-chat-msg:focus-within .vp-chat-react-trigger{opacity:1}}
+@media(max-width:600px){.vp-chat-react-trigger{min-height:32px;opacity:1}.vp-chat-react-picker{max-width:min(290px,85vw);flex-wrap:wrap}}
+</style>
+
+<style id="vp-chat-reaction-identity-fix">
+#communityChatMessagesFeed .vp-chat-reaction-area{align-items:flex-start;gap:10px;margin-top:10px}
+#communityChatMessagesFeed .vp-chat-reactions{align-items:flex-start;gap:9px}
+#communityChatMessagesFeed .vp-chat-reaction-item{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:48px;max-width:100%}
+#communityChatMessagesFeed .vp-chat-reaction-item .chat-react-pill{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:6px 10px!important;font-size:14px!important}
+#communityChatMessagesFeed .vp-chat-reactor-list{display:flex;flex-wrap:wrap;gap:4px;max-width:220px}
+#communityChatMessagesFeed .vp-chat-reactor-name{display:inline-block;padding:2px 6px;border-radius:7px;background:rgba(56,189,248,.12);color:#c8eaff;font-size:9px;line-height:1.4;overflow-wrap:anywhere}
+#communityChatMessagesFeed .vp-chat-reactor-unknown{color:var(--text-muted);font-size:9px;line-height:1.4}
+#communityChatMessagesFeed .vp-chat-reaction-remove{border:0;background:transparent;color:#fb7185;font-size:9px;font-weight:800;padding:2px 0;cursor:pointer;text-decoration:underline}
+#communityChatMessagesFeed .vp-chat-reaction-item .chat-react-pill.reacted-by-me{outline:1px solid #38bdf8;background:rgba(14,165,233,.24)!important}
+</style>
+
+<style id="vp-neon-nodes-responsive-layout-v1">
+/* Nodes page: consistent neon-red / electric-blue visual system and responsive spacing. */
+html body #pageNodes{
+  --vp-neon-red:#ff3f68;
+  --vp-neon-red-soft:rgba(255,63,104,.13);
+  --vp-electric-blue:#55c8ff;
+  --vp-blue-border:rgba(65,157,235,.30);
+  padding:0 0 calc(112px + env(safe-area-inset-bottom))!important;
+}
+html body #pageNodes .vp-more-page-head{
+  width:auto!important;max-width:1080px!important;margin:16px auto 18px!important;
+  padding:19px!important;border:1px solid var(--vp-blue-border)!important;border-radius:20px!important;
+  background:linear-gradient(145deg,rgba(17,34,58,.98),rgba(7,16,31,.98))!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.025)!important;
+}
+html body #pageNodes .vp-more-page-head .vp-command-eyebrow{color:var(--vp-neon-red)!important;letter-spacing:1.1px!important}
+html body #pageNodes .vp-more-page-head h2{font-size:clamp(21px,5vw,27px)!important;line-height:1.2!important;letter-spacing:-.5px!important}
+html body #pageNodes .vp-more-page-head p{font-size:12px!important;line-height:1.6!important}
+html body #pageNodes #vpNodesPageContent{width:100%!important;max-width:1080px!important;margin:0 auto!important;padding:0 0 24px!important}
+html body #pageNodes #myActiveNodesOverview,
+html body #pageNodes #userLeasesDetailedCard,
+html body #pageNodes #savedPayoutAccountsCard,
+html body #pageNodes #miningYieldEstimatorCard,
+html body #pageNodes #accountSecurityQuickActionsCard{
+  width:auto!important;max-width:100%!important;margin:0 16px 14px!important;
+  border:1px solid var(--vp-blue-border)!important;border-radius:19px!important;
+  background:linear-gradient(150deg,rgba(18,36,60,.97),rgba(9,20,37,.97))!important;
+  box-shadow:0 9px 25px rgba(0,0,0,.17)!important;
+}
+html body #pageNodes #myActiveNodesOverview{border-color:rgba(255,63,104,.32)!important;background:linear-gradient(145deg,rgba(43,20,39,.56),rgba(10,24,42,.97))!important}
+html body #pageNodes #myActiveNodesOverview>div:first-child>span:first-child,
+html body #pageNodes #userLeasesDetailedCard>div:first-child>span:first-child{color:var(--vp-neon-red)!important}
+html body #pageNodes #userLeasesDetailedCard #userLeasesExpiryList>div{min-width:0!important;overflow-wrap:anywhere!important}
+html body #pageNodes #miningYieldEstimatorCard{padding:16px!important}
+html body #pageNodes #miningYieldEstimatorCard>div:first-child{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;gap:10px!important;margin-bottom:13px!important;
+}
+html body #pageNodes #miningYieldEstimatorCard>div:first-child>span{color:var(--vp-electric-blue)!important;font-size:13px!important;line-height:1.4!important}
+html body #pageNodes #miningYieldEstimatorCard>div:first-child>label{
+  min-width:0!important;max-width:155px!important;line-height:1.35!important;justify-content:flex-end!important;
+}
+html body #pageNodes #miningYieldEstimatorCard>div:first-child input{flex:0 0 auto!important;accent-color:var(--vp-neon-red)!important}
+html body #pageNodes #miningYieldEstimatorCard>div:nth-child(2){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important;align-items:stretch!important}
+html body #pageNodes #miningYieldEstimatorCard #yieldCalcBudgetInput{
+  min-width:0!important;width:100%!important;min-height:54px!important;padding:12px 14px!important;
+  border:1px solid rgba(116,157,195,.48)!important;border-radius:14px!important;
+  background:rgba(4,13,26,.82)!important;font-size:clamp(17px,4vw,22px)!important;
+}
+html body #pageNodes #miningYieldEstimatorCard #yieldCalcDailyBadge{
+  display:flex!important;align-items:center!important;justify-content:center!important;min-height:50px!important;
+  padding:10px 13px!important;border:1px solid rgba(255,63,104,.42)!important;border-radius:13px!important;
+  background:linear-gradient(135deg,rgba(255,63,104,.17),rgba(22,76,112,.3))!important;
+  color:#ff7891!important;font-size:13px!important;
+}
+html body #pageNodes #miningYieldEstimatorCard>div:last-child{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;line-height:1.5!important;font-size:11px!important}
+html body #pageNodes #miningYieldEstimatorCard>div:last-child>span:last-child{text-align:right!important}
+html body #pageNodes #vpUserSessionStrip{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;
+  width:auto!important;margin:0 16px 14px!important;
+}
+html body #pageNodes .vp-session-pill{
+  display:flex!important;min-width:0!important;min-height:94px!important;padding:13px 8px!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  border:1px solid var(--vp-blue-border)!important;border-radius:17px!important;
+  background:linear-gradient(155deg,rgba(19,37,62,.98),rgba(9,19,35,.98))!important;
+  text-align:center!important;overflow-wrap:anywhere!important;
+}
+html body #pageNodes .vp-session-pill b{font-size:clamp(15px,4vw,19px)!important;line-height:1.2!important}
+html body #pageNodes .vp-session-pill span{font-size:10px!important;line-height:1.3!important;font-weight:800!important;text-transform:uppercase!important;color:#aabbd0!important}
+html body #pageNodes #vpSmartNodeAdvisorCard{
+  width:auto!important;margin:0 16px 20px!important;padding:17px!important;min-width:0!important;
+  border:1px solid rgba(65,157,235,.34)!important;border-radius:20px!important;
+  background:linear-gradient(135deg,rgba(12,42,61,.98),rgba(25,18,43,.98))!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.03)!important;
+}
+html body #pageNodes #vpSmartNodeAdvisorCard>div{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:14px!important;
+}
+html body #pageNodes #vpSmartNodeAdvisorCard>div>div{min-width:0!important}
+html body #pageNodes #vpSmartNodeAdvisorCard>div>div>span{color:var(--vp-electric-blue)!important;font-size:12px!important;line-height:1.5!important}
+html body #pageNodes #vpSmartAdvisorText{font-size:12px!important;line-height:1.65!important;overflow-wrap:anywhere!important}
+html body #pageNodes #vpSmartNodeAdvisorCard .buy-plan-btn{
+  min-width:112px!important;min-height:44px!important;padding:10px 13px!important;
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:13px!important;
+  background:linear-gradient(120deg,#ff4168,#d91f50)!important;
+  box-shadow:0 7px 20px rgba(255,50,95,.23)!important;font-size:12px!important;white-space:nowrap!important;
+}
+html body #pageNodes .section-title{margin:20px 16px 13px!important;color:#f4f7ff!important;font-size:18px!important;line-height:1.35!important}
+html body #pageNodes .section-title i{color:var(--vp-neon-red)!important;margin-right:7px!important}
+html body #pageNodes .plan-tabs-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0 16px 14px!important;padding:0!important}
+html body #pageNodes .plan-tab-trigger{min-width:0!important;min-height:46px!important;padding:9px 6px!important;border:1px solid var(--vp-blue-border)!important;border-radius:12px!important;text-align:center!important;white-space:normal!important;line-height:1.3!important;font-size:11px!important}
+html body #pageNodes .plan-tab-trigger.active-tab{border-color:rgba(255,63,104,.62)!important;background:linear-gradient(120deg,#ff4168,#d91f50)!important;box-shadow:0 5px 17px rgba(255,63,104,.2)!important}
+html body #pageNodes .plans-grid{width:auto!important;margin:0 16px!important;padding:0!important;gap:13px!important}
+html body #pageNodes .plan-card{min-width:0!important;border-color:var(--vp-blue-border)!important;border-radius:17px!important;background:linear-gradient(150deg,rgba(19,37,62,.98),rgba(8,18,33,.98))!important}
+html body #pageNodes .plan-card .buy-plan-btn{background:linear-gradient(120deg,#ff4168,#d91f50)!important;box-shadow:0 5px 14px rgba(255,50,95,.18)!important}
+@media(max-width:520px){
+ html body #pageNodes .vp-more-page-head{margin:13px 12px 15px!important;padding:16px!important}
+ html body #pageNodes #myActiveNodesOverview,
+ html body #pageNodes #userLeasesDetailedCard,
+ html body #pageNodes #savedPayoutAccountsCard,
+ html body #pageNodes #miningYieldEstimatorCard,
+ html body #pageNodes #accountSecurityQuickActionsCard{margin-left:12px!important;margin-right:12px!important}
+ html body #pageNodes #vpUserSessionStrip{margin-left:12px!important;margin-right:12px!important;gap:8px!important}
+ html body #pageNodes .vp-session-pill{min-height:86px!important;padding:11px 5px!important}
+ html body #pageNodes #vpSmartNodeAdvisorCard{margin-left:12px!important;margin-right:12px!important;padding:15px!important}
+ html body #pageNodes #vpSmartNodeAdvisorCard>div{grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important}
+ html body #pageNodes #vpSmartNodeAdvisorCard .buy-plan-btn{min-width:98px!important;padding:9px 10px!important;font-size:11px!important}
+ html body #pageNodes .section-title{margin-left:12px!important;margin-right:12px!important;font-size:17px!important}
+ html body #pageNodes .plan-tabs-row{margin-left:12px!important;margin-right:12px!important;gap:6px!important}
+ html body #pageNodes .plans-grid{margin-left:12px!important;margin-right:12px!important}
+}
+@media(max-width:370px){
+ html body #pageNodes #miningYieldEstimatorCard>div:first-child{grid-template-columns:1fr!important}
+ html body #pageNodes #miningYieldEstimatorCard>div:first-child>label{justify-content:flex-start!important;max-width:none!important}
+ html body #pageNodes #miningYieldEstimatorCard>div:nth-child(2){grid-template-columns:minmax(0,1fr)!important}
+ html body #pageNodes #miningYieldEstimatorCard #yieldCalcDailyBadge{justify-self:start!important}
+ html body #pageNodes #vpSmartNodeAdvisorCard>div{grid-template-columns:1fr!important}
+ html body #pageNodes #vpSmartNodeAdvisorCard .buy-plan-btn{width:100%!important}
+}
+@media(min-width:900px){
+ html body #pageNodes #vpUserSessionStrip{max-width:1048px!important;margin-left:auto!important;margin-right:auto!important}
+ html body #pageNodes #vpSmartNodeAdvisorCard,
+ html body #pageNodes #myActiveNodesOverview,
+ html body #pageNodes #userLeasesDetailedCard,
+ html body #pageNodes #savedPayoutAccountsCard,
+ html body #pageNodes #miningYieldEstimatorCard,
+ html body #pageNodes #accountSecurityQuickActionsCard{max-width:1048px!important;margin-left:auto!important;margin-right:auto!important}
+}
+</style>
+
+<style id="vp-nodes-spacing-collision-audit-v1">
+/* Remove stacked page/section gutters: each Nodes card owns its own horizontal spacing. */
+html body #pageNodes{
+  padding-left:0!important;
+  padding-right:0!important;
+}
+html body #pageNodes #vpNodesPageContent{
+  padding-left:0!important;
+  padding-right:0!important;
+}
+html body #pageNodes #vpNodesPageContent #vpMoreNodesSection{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:1080px!important;
+  margin:12px auto 24px!important;
+  padding:0 0 22px!important;
+}
+html body #pageNodes #vpMoreNodesSection>.section-title{
+  box-sizing:border-box!important;
+  width:auto!important;
+}
+html body #pageNodes #vpMoreNodesSection #myActiveNodesOverview,
+html body #pageNodes #vpMoreNodesSection #userLeasesDetailedCard,
+html body #pageNodes #vpMoreNodesSection #savedPayoutAccountsCard,
+html body #pageNodes #vpMoreNodesSection #miningYieldEstimatorCard,
+html body #pageNodes #vpMoreNodesSection #accountSecurityQuickActionsCard,
+html body #pageNodes #vpMoreNodesSection #vpSmartNodeAdvisorCard,
+html body #pageNodes #vpMoreNodesSection #vpUserSessionStrip{
+  box-sizing:border-box!important;
+  max-width:calc(100% - 32px)!important;
+}
+html body #pageNodes #vpMoreNodesSection .plan-tabs-row,
+html body #pageNodes #vpMoreNodesSection .plans-grid{
+  box-sizing:border-box!important;
+  width:auto!important;
+  max-width:calc(100% - 24px)!important;
+}
+@media(max-width:520px){
+  html body #pageNodes #vpMoreNodesSection{
+    margin-top:10px!important;
+    padding-bottom:18px!important;
+  }
+  html body #pageNodes #vpMoreNodesSection #myActiveNodesOverview,
+  html body #pageNodes #vpMoreNodesSection #userLeasesDetailedCard,
+  html body #pageNodes #vpMoreNodesSection #savedPayoutAccountsCard,
+  html body #pageNodes #vpMoreNodesSection #miningYieldEstimatorCard,
+  html body #pageNodes #vpMoreNodesSection #accountSecurityQuickActionsCard,
+  html body #pageNodes #vpMoreNodesSection #vpSmartNodeAdvisorCard,
+  html body #pageNodes #vpMoreNodesSection #vpUserSessionStrip{
+    max-width:calc(100% - 24px)!important;
+  }
+  html body #pageNodes #vpMoreNodesSection .plan-tabs-row,
+  html body #pageNodes #vpMoreNodesSection .plans-grid{
+    max-width:calc(100% - 24px)!important;
+  }
+}
+</style>
 </head>
 <body class="vp-public-auth-open">
 <div id="vpAppLoading" role="status" aria-live="polite">
@@ -18385,227 +18603,16 @@ html body #pageMore .vp-more-page-grid{width:auto!important;max-width:1080px!imp
 })();
 </script>
 
-<style id="vpModernChatReactionPicker">
-.vp-chat-reaction-area{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px;min-height:30px}
-.vp-chat-reactions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.vp-chat-reactions:empty{display:none}
-.vp-chat-reaction-area .chat-react-pill{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(148,163,184,.22);border-radius:999px;padding:4px 8px;background:rgba(148,163,184,.09);font-size:11px;line-height:1.2;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
-.vp-chat-reaction-area .chat-react-pill:hover{transform:translateY(-1px);border-color:rgba(56,189,248,.55)}
-.vp-chat-reaction-area .chat-react-pill.reacted-by-me{background:rgba(14,165,233,.16);border-color:#38bdf8}
-.vp-chat-react-menu-wrap{position:relative;display:inline-flex}
-.vp-chat-react-trigger{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(148,163,184,.24);border-radius:999px;padding:5px 9px;background:transparent;color:var(--text-muted);font-size:10px;font-weight:700;cursor:pointer}
-.vp-chat-react-trigger:hover,.vp-chat-react-trigger:focus-visible{color:var(--text-main);border-color:#38bdf8;background:rgba(56,189,248,.09);outline:none}
-.vp-chat-react-picker{position:absolute;z-index:30;left:0;bottom:calc(100% + 7px);display:flex;gap:3px;padding:6px;border:1px solid var(--border-color,rgba(148,163,184,.3));border-radius:14px;background:var(--bg-card,#111827);box-shadow:0 10px 30px rgba(0,0,0,.28)}
-.vp-chat-react-picker[hidden]{display:none}
-.vp-chat-react-picker button{width:32px;height:32px;border:0;border-radius:9px;background:transparent;font-size:19px;cursor:pointer}
-.vp-chat-react-picker button:hover{background:rgba(56,189,248,.15);transform:scale(1.12)}
-@media(hover:hover){.vp-chat-msg .vp-chat-react-trigger{opacity:.72}.vp-chat-msg:hover .vp-chat-react-trigger,.vp-chat-msg:focus-within .vp-chat-react-trigger{opacity:1}}
-@media(max-width:600px){.vp-chat-react-trigger{min-height:32px;opacity:1}.vp-chat-react-picker{max-width:min(290px,85vw);flex-wrap:wrap}}
-</style>
-
-<style id="vp-chat-reaction-identity-fix">
-#communityChatMessagesFeed .vp-chat-reaction-area{align-items:flex-start;gap:10px;margin-top:10px}
-#communityChatMessagesFeed .vp-chat-reactions{align-items:flex-start;gap:9px}
-#communityChatMessagesFeed .vp-chat-reaction-item{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:48px;max-width:100%}
-#communityChatMessagesFeed .vp-chat-reaction-item .chat-react-pill{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:6px 10px!important;font-size:14px!important}
-#communityChatMessagesFeed .vp-chat-reactor-list{display:flex;flex-wrap:wrap;gap:4px;max-width:220px}
-#communityChatMessagesFeed .vp-chat-reactor-name{display:inline-block;padding:2px 6px;border-radius:7px;background:rgba(56,189,248,.12);color:#c8eaff;font-size:9px;line-height:1.4;overflow-wrap:anywhere}
-#communityChatMessagesFeed .vp-chat-reactor-unknown{color:var(--text-muted);font-size:9px;line-height:1.4}
-#communityChatMessagesFeed .vp-chat-reaction-remove{border:0;background:transparent;color:#fb7185;font-size:9px;font-weight:800;padding:2px 0;cursor:pointer;text-decoration:underline}
-#communityChatMessagesFeed .vp-chat-reaction-item .chat-react-pill.reacted-by-me{outline:1px solid #38bdf8;background:rgba(14,165,233,.24)!important}
-</style>
-
-
-<style id="vp-neon-nodes-responsive-layout-v1">
-/* Nodes page: consistent neon-red / electric-blue visual system and responsive spacing. */
-html body #pageNodes{
-  --vp-neon-red:#ff3f68;
-  --vp-neon-red-soft:rgba(255,63,104,.13);
-  --vp-electric-blue:#55c8ff;
-  --vp-blue-border:rgba(65,157,235,.30);
-  padding:0 0 calc(112px + env(safe-area-inset-bottom))!important;
-}
-html body #pageNodes .vp-more-page-head{
-  width:auto!important;max-width:1080px!important;margin:16px auto 18px!important;
-  padding:19px!important;border:1px solid var(--vp-blue-border)!important;border-radius:20px!important;
-  background:linear-gradient(145deg,rgba(17,34,58,.98),rgba(7,16,31,.98))!important;
-  box-shadow:0 12px 32px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.025)!important;
-}
-html body #pageNodes .vp-more-page-head .vp-command-eyebrow{color:var(--vp-neon-red)!important;letter-spacing:1.1px!important}
-html body #pageNodes .vp-more-page-head h2{font-size:clamp(21px,5vw,27px)!important;line-height:1.2!important;letter-spacing:-.5px!important}
-html body #pageNodes .vp-more-page-head p{font-size:12px!important;line-height:1.6!important}
-html body #pageNodes #vpNodesPageContent{width:100%!important;max-width:1080px!important;margin:0 auto!important;padding:0 0 24px!important}
-html body #pageNodes #myActiveNodesOverview,
-html body #pageNodes #userLeasesDetailedCard,
-html body #pageNodes #savedPayoutAccountsCard,
-html body #pageNodes #miningYieldEstimatorCard,
-html body #pageNodes #accountSecurityQuickActionsCard{
-  width:auto!important;max-width:100%!important;margin:0 16px 14px!important;
-  border:1px solid var(--vp-blue-border)!important;border-radius:19px!important;
-  background:linear-gradient(150deg,rgba(18,36,60,.97),rgba(9,20,37,.97))!important;
-  box-shadow:0 9px 25px rgba(0,0,0,.17)!important;
-}
-html body #pageNodes #myActiveNodesOverview{border-color:rgba(255,63,104,.32)!important;background:linear-gradient(145deg,rgba(43,20,39,.56),rgba(10,24,42,.97))!important}
-html body #pageNodes #myActiveNodesOverview>div:first-child>span:first-child,
-html body #pageNodes #userLeasesDetailedCard>div:first-child>span:first-child{color:var(--vp-neon-red)!important}
-html body #pageNodes #userLeasesDetailedCard #userLeasesExpiryList>div{min-width:0!important;overflow-wrap:anywhere!important}
-html body #pageNodes #miningYieldEstimatorCard{padding:16px!important}
-html body #pageNodes #miningYieldEstimatorCard>div:first-child{
-  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
-  align-items:center!important;gap:10px!important;margin-bottom:13px!important;
-}
-html body #pageNodes #miningYieldEstimatorCard>div:first-child>span{color:var(--vp-electric-blue)!important;font-size:13px!important;line-height:1.4!important}
-html body #pageNodes #miningYieldEstimatorCard>div:first-child>label{
-  min-width:0!important;max-width:155px!important;line-height:1.35!important;justify-content:flex-end!important;
-}
-html body #pageNodes #miningYieldEstimatorCard>div:first-child input{flex:0 0 auto!important;accent-color:var(--vp-neon-red)!important}
-html body #pageNodes #miningYieldEstimatorCard>div:nth-child(2){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important;align-items:stretch!important}
-html body #pageNodes #miningYieldEstimatorCard #yieldCalcBudgetInput{
-  min-width:0!important;width:100%!important;min-height:54px!important;padding:12px 14px!important;
-  border:1px solid rgba(116,157,195,.48)!important;border-radius:14px!important;
-  background:rgba(4,13,26,.82)!important;font-size:clamp(17px,4vw,22px)!important;
-}
-html body #pageNodes #miningYieldEstimatorCard #yieldCalcDailyBadge{
-  display:flex!important;align-items:center!important;justify-content:center!important;min-height:50px!important;
-  padding:10px 13px!important;border:1px solid rgba(255,63,104,.42)!important;border-radius:13px!important;
-  background:linear-gradient(135deg,rgba(255,63,104,.17),rgba(22,76,112,.3))!important;
-  color:#ff7891!important;font-size:13px!important;
-}
-html body #pageNodes #miningYieldEstimatorCard>div:last-child{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;line-height:1.5!important;font-size:11px!important}
-html body #pageNodes #miningYieldEstimatorCard>div:last-child>span:last-child{text-align:right!important}
-html body #pageNodes #vpUserSessionStrip{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;
-  width:auto!important;margin:0 16px 14px!important;
-}
-html body #pageNodes .vp-session-pill{
-  display:flex!important;min-width:0!important;min-height:94px!important;padding:13px 8px!important;
-  flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;
-  border:1px solid var(--vp-blue-border)!important;border-radius:17px!important;
-  background:linear-gradient(155deg,rgba(19,37,62,.98),rgba(9,19,35,.98))!important;
-  text-align:center!important;overflow-wrap:anywhere!important;
-}
-html body #pageNodes .vp-session-pill b{font-size:clamp(15px,4vw,19px)!important;line-height:1.2!important}
-html body #pageNodes .vp-session-pill span{font-size:10px!important;line-height:1.3!important;font-weight:800!important;text-transform:uppercase!important;color:#aabbd0!important}
-html body #pageNodes #vpSmartNodeAdvisorCard{
-  width:auto!important;margin:0 16px 20px!important;padding:17px!important;min-width:0!important;
-  border:1px solid rgba(65,157,235,.34)!important;border-radius:20px!important;
-  background:linear-gradient(135deg,rgba(12,42,61,.98),rgba(25,18,43,.98))!important;
-  box-shadow:0 12px 28px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.03)!important;
-}
-html body #pageNodes #vpSmartNodeAdvisorCard>div{
-  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:14px!important;
-}
-html body #pageNodes #vpSmartNodeAdvisorCard>div>div{min-width:0!important}
-html body #pageNodes #vpSmartNodeAdvisorCard>div>div>span{color:var(--vp-electric-blue)!important;font-size:12px!important;line-height:1.5!important}
-html body #pageNodes #vpSmartAdvisorText{font-size:12px!important;line-height:1.65!important;overflow-wrap:anywhere!important}
-html body #pageNodes #vpSmartNodeAdvisorCard .buy-plan-btn{
-  min-width:112px!important;min-height:44px!important;padding:10px 13px!important;
-  border:1px solid rgba(255,255,255,.12)!important;border-radius:13px!important;
-  background:linear-gradient(120deg,#ff4168,#d91f50)!important;
-  box-shadow:0 7px 20px rgba(255,50,95,.23)!important;font-size:12px!important;white-space:nowrap!important;
-}
-html body #pageNodes .section-title{margin:20px 16px 13px!important;color:#f4f7ff!important;font-size:18px!important;line-height:1.35!important}
-html body #pageNodes .section-title i{color:var(--vp-neon-red)!important;margin-right:7px!important}
-html body #pageNodes .plan-tabs-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0 16px 14px!important;padding:0!important}
-html body #pageNodes .plan-tab-trigger{min-width:0!important;min-height:46px!important;padding:9px 6px!important;border:1px solid var(--vp-blue-border)!important;border-radius:12px!important;text-align:center!important;white-space:normal!important;line-height:1.3!important;font-size:11px!important}
-html body #pageNodes .plan-tab-trigger.active-tab{border-color:rgba(255,63,104,.62)!important;background:linear-gradient(120deg,#ff4168,#d91f50)!important;box-shadow:0 5px 17px rgba(255,63,104,.2)!important}
-html body #pageNodes .plans-grid{width:auto!important;margin:0 16px!important;padding:0!important;gap:13px!important}
-html body #pageNodes .plan-card{min-width:0!important;border-color:var(--vp-blue-border)!important;border-radius:17px!important;background:linear-gradient(150deg,rgba(19,37,62,.98),rgba(8,18,33,.98))!important}
-html body #pageNodes .plan-card .buy-plan-btn{background:linear-gradient(120deg,#ff4168,#d91f50)!important;box-shadow:0 5px 14px rgba(255,50,95,.18)!important}
-@media(max-width:520px){
- html body #pageNodes .vp-more-page-head{margin:13px 12px 15px!important;padding:16px!important}
- html body #pageNodes #myActiveNodesOverview,
- html body #pageNodes #userLeasesDetailedCard,
- html body #pageNodes #savedPayoutAccountsCard,
- html body #pageNodes #miningYieldEstimatorCard,
- html body #pageNodes #accountSecurityQuickActionsCard{margin-left:12px!important;margin-right:12px!important}
- html body #pageNodes #vpUserSessionStrip{margin-left:12px!important;margin-right:12px!important;gap:8px!important}
- html body #pageNodes .vp-session-pill{min-height:86px!important;padding:11px 5px!important}
- html body #pageNodes #vpSmartNodeAdvisorCard{margin-left:12px!important;margin-right:12px!important;padding:15px!important}
- html body #pageNodes #vpSmartNodeAdvisorCard>div{grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important}
- html body #pageNodes #vpSmartNodeAdvisorCard .buy-plan-btn{min-width:98px!important;padding:9px 10px!important;font-size:11px!important}
- html body #pageNodes .section-title{margin-left:12px!important;margin-right:12px!important;font-size:17px!important}
- html body #pageNodes .plan-tabs-row{margin-left:12px!important;margin-right:12px!important;gap:6px!important}
- html body #pageNodes .plans-grid{margin-left:12px!important;margin-right:12px!important}
-}
-@media(max-width:370px){
- html body #pageNodes #miningYieldEstimatorCard>div:first-child{grid-template-columns:1fr!important}
- html body #pageNodes #miningYieldEstimatorCard>div:first-child>label{justify-content:flex-start!important;max-width:none!important}
- html body #pageNodes #miningYieldEstimatorCard>div:nth-child(2){grid-template-columns:minmax(0,1fr)!important}
- html body #pageNodes #miningYieldEstimatorCard #yieldCalcDailyBadge{justify-self:start!important}
- html body #pageNodes #vpSmartNodeAdvisorCard>div{grid-template-columns:1fr!important}
- html body #pageNodes #vpSmartNodeAdvisorCard .buy-plan-btn{width:100%!important}
-}
-@media(min-width:900px){
- html body #pageNodes #vpUserSessionStrip{max-width:1048px!important;margin-left:auto!important;margin-right:auto!important}
- html body #pageNodes #vpSmartNodeAdvisorCard,
- html body #pageNodes #myActiveNodesOverview,
- html body #pageNodes #userLeasesDetailedCard,
- html body #pageNodes #savedPayoutAccountsCard,
- html body #pageNodes #miningYieldEstimatorCard,
- html body #pageNodes #accountSecurityQuickActionsCard{max-width:1048px!important;margin-left:auto!important;margin-right:auto!important}
-}
-</style>
 
 
 
-<style id="vp-nodes-spacing-collision-audit-v1">
-/* Remove stacked page/section gutters: each Nodes card owns its own horizontal spacing. */
-html body #pageNodes{
-  padding-left:0!important;
-  padding-right:0!important;
-}
-html body #pageNodes #vpNodesPageContent{
-  padding-left:0!important;
-  padding-right:0!important;
-}
-html body #pageNodes #vpNodesPageContent #vpMoreNodesSection{
-  box-sizing:border-box!important;
-  width:100%!important;
-  max-width:1080px!important;
-  margin:12px auto 24px!important;
-  padding:0 0 22px!important;
-}
-html body #pageNodes #vpMoreNodesSection>.section-title{
-  box-sizing:border-box!important;
-  width:auto!important;
-}
-html body #pageNodes #vpMoreNodesSection #myActiveNodesOverview,
-html body #pageNodes #vpMoreNodesSection #userLeasesDetailedCard,
-html body #pageNodes #vpMoreNodesSection #savedPayoutAccountsCard,
-html body #pageNodes #vpMoreNodesSection #miningYieldEstimatorCard,
-html body #pageNodes #vpMoreNodesSection #accountSecurityQuickActionsCard,
-html body #pageNodes #vpMoreNodesSection #vpSmartNodeAdvisorCard,
-html body #pageNodes #vpMoreNodesSection #vpUserSessionStrip{
-  box-sizing:border-box!important;
-  max-width:calc(100% - 32px)!important;
-}
-html body #pageNodes #vpMoreNodesSection .plan-tabs-row,
-html body #pageNodes #vpMoreNodesSection .plans-grid{
-  box-sizing:border-box!important;
-  width:auto!important;
-  max-width:calc(100% - 24px)!important;
-}
-@media(max-width:520px){
-  html body #pageNodes #vpMoreNodesSection{
-    margin-top:10px!important;
-    padding-bottom:18px!important;
-  }
-  html body #pageNodes #vpMoreNodesSection #myActiveNodesOverview,
-  html body #pageNodes #vpMoreNodesSection #userLeasesDetailedCard,
-  html body #pageNodes #vpMoreNodesSection #savedPayoutAccountsCard,
-  html body #pageNodes #vpMoreNodesSection #miningYieldEstimatorCard,
-  html body #pageNodes #vpMoreNodesSection #accountSecurityQuickActionsCard,
-  html body #pageNodes #vpMoreNodesSection #vpSmartNodeAdvisorCard,
-  html body #pageNodes #vpMoreNodesSection #vpUserSessionStrip{
-    max-width:calc(100% - 24px)!important;
-  }
-  html body #pageNodes #vpMoreNodesSection .plan-tabs-row,
-  html body #pageNodes #vpMoreNodesSection .plans-grid{
-    max-width:calc(100% - 24px)!important;
-  }
-}
-</style>
+
+
+
+
+
+
+
 
 </body>
 </html>
