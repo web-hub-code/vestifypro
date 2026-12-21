@@ -5123,13 +5123,33 @@ let cachedBonusHistoryLogs = [];
             const name = select.selectedOptions[0]?.text.replace(/\s+—\s+PKR$/, '').replace(/\s+\(.*\)$/, '') || code;
             const currency = code === 'PK' ? 'PKR' : 'USDT';
             const user = pendingCountryUser;
-            db.collection('users').doc(user.uid).set({ countryCode: code, countryName: name, walletCurrency: currency, currencySelectedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).then(() => {
+            const userRef = db.collection('users').doc(user.uid);
+
+            // Country is write-once: never overwrite a country already stored on the account.
+            db.runTransaction(async transaction => {
+                const profile = await transaction.get(userRef);
+                const saved = profile.exists ? (profile.data() || {}) : {};
+                if (saved.countryCode) return false;
+                transaction.set(userRef, {
+                    countryCode: code,
+                    countryName: name,
+                    walletCurrency: currency,
+                    currencySelectedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+                return true;
+            }).then(saved => {
+                if (!saved) {
+                    pendingCountryUser = null;
+                    triggerToastDisplay('Your country is already locked and cannot be changed.');
+                    window.location.reload();
+                    return;
+                }
                 pendingCountryUser = null;
                 const screen = document.getElementById('authScreen'); if (screen) screen.style.display = 'none';
                 const save = document.getElementById('vpSaveCountryBtn'); if (save) save.style.display = 'none';
                 const submit = document.querySelector('.vp-auth-submit:not(#vpSaveCountryBtn)'); if (submit) submit.style.display = '';
                 const googleBtn = document.querySelector('[onclick*="executeGoogleAuthenticationLink"]'); if (googleBtn) googleBtn.style.display = '';
-                triggerToastDisplay('Country saved successfully! Reloading your account...');
+                triggerToastDisplay('Country saved permanently! Reloading your account...');
                 window.location.reload();
             }).catch(err => triggerToastDisplay(err.message || 'Could not save country.'));
         };
